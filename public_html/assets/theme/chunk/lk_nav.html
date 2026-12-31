@@ -1,0 +1,23 @@
+<div class="lk-nav">
+    <div class="lk-nav__select-wrap">
+        <label class="lk-nav__select-label" for="lkNavSelect">Раздел кабинета</label>
+        <div class="lk-nav__select-field">
+            <i class="fas fa-th-large" aria-hidden="true"></i>
+            <select id="lkNavSelect" class="lk-nav__select" aria-label="Раздел личного кабинета">
+                <option value="profile">Профиль</option>
+                <option value="objects" selected>Мои поиски</option>
+                <option value="publish">Опубликовать пропавшего</option>
+                <option value="password">Изменить пароль</option>
+                [[!isAdmin? &then=`<option value="admin">Администратор</option>`]]
+            </select>
+            <i class="fas fa-chevron-down" aria-hidden="true"></i>
+        </div>
+    </div>
+    <ul class="lk-nav-items">
+        <li class="lk-nav-item"><a href="#" class="lk-nav-link" data-tab="profile"><i class="fas fa-user-circle"></i> <span>Профиль</span></a></li>
+        <li class="lk-nav-item"><a href="#" class="lk-nav-link active" data-tab="objects"><i class="fas fa-folder-open"></i> <span>Мои поиски</span></a></li>
+        <li class="lk-nav-item"><a href="#" class="lk-nav-link" data-tab="publish"><i class="fas fa-plus-circle"></i> <span>Опубликовать пропавшего</span></a></li>
+        <li class="lk-nav-item"><a href="#" class="lk-nav-link" data-tab="password"><i class="fas fa-key"></i> <span>Изменить пароль</span></a></li>
+        [[!isAdmin? &then=`<li class="lk-nav-item"><a href="#" class="lk-nav-link" data-tab="admin"><i class="fas fa-shield-alt"></i> <span>Администратор</span></a></li>`]]
+    </ul>
+</div>

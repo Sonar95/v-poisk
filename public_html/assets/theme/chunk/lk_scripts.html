@@ -1,0 +1,1307 @@
+<script src="[[++assets_url]]theme/js/report-photos.js?v=1.2"></script>
+<script>
+// ========== ПЕРЕКЛЮЧЕНИЕ ВКЛАДОК ==========
+document.addEventListener('DOMContentLoaded', function() {
+    
+    // ========== ВОССТАНОВЛЕНИЕ ПОСЛЕДНЕЙ АКТИВНОЙ ВКЛАДКИ ==========
+    var savedTab = localStorage.getItem('activeTab');
+    
+    if (sessionStorage.getItem('showObjectsTab') === 'true') {
+        sessionStorage.removeItem('showObjectsTab');
+        savedTab = 'objects';
+    }
+    
+    var urlParams = new URLSearchParams(window.location.search);
+    var tabParam = urlParams.get('tab');
+    if (tabParam === 'objects' || tabParam === 'admin' || tabParam === 'publish') {
+        savedTab = tabParam;
+    }
+    
+    if (savedTab) {
+        var savedTabLink = document.querySelector('.lk-nav-link[data-tab="' + savedTab + '"]');
+        if (savedTabLink) {
+            setTimeout(function() {
+                savedTabLink.click();
+            }, 50);
+        }
+    }
+    
+    var navLinks = document.querySelectorAll('.lk-nav-link');
+    var mobileNavSelect = document.getElementById('lkNavSelect');
+    var initialActiveLink = document.querySelector('.lk-nav-link.active');
+    if (mobileNavSelect && initialActiveLink) mobileNavSelect.value = initialActiveLink.getAttribute('data-tab');
+    if (navLinks.length > 0) {
+        navLinks.forEach(function(link) {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                var tabId = this.getAttribute('data-tab');
+                if (!tabId) return;
+                
+                localStorage.setItem('activeTab', tabId);
+                
+                navLinks.forEach(function(l) { l.classList.remove('active'); });
+                this.classList.add('active');
+                if (mobileNavSelect) mobileNavSelect.value = tabId;
+                
+                var tabs = document.querySelectorAll('.lk-tab');
+                tabs.forEach(function(tab) { tab.classList.remove('active'); });
+                var activeTab = document.getElementById('tab-' + tabId);
+                if (activeTab) activeTab.classList.add('active');
+                
+                if (tabId === 'admin') {
+                    loadAdminData();
+                }
+                
+                // Загружаем заявки пользователя при переключении на вкладку "Мои поиски"
+                if (tabId === 'objects') {
+                    // Обновляем лимит
+                    updateUserLimit();
+                    
+                    // Проверяем, нужно ли обновить данные
+                    if (sessionStorage.getItem('refreshObjectsTab') === 'true') {
+                        sessionStorage.removeItem('refreshObjectsTab');
+                        setTimeout(function() {
+                            loadUserReports();
+                        }, 300);
+                    } else {
+                        setTimeout(function() {
+                            loadUserReports();
+                        }, 200);
+                    }
+                }
+              
+            });
+        });
+    }
+    if (mobileNavSelect) {
+        mobileNavSelect.addEventListener('change', function() {
+            var selectedTab = this.value;
+            var matchingLink = Array.prototype.find.call(navLinks, function(link) {
+                return link.getAttribute('data-tab') === selectedTab;
+            });
+            if (matchingLink) matchingLink.click();
+        });
+    }
+    // Смена статуса пользователем
+    window.userChangeStatus = async function(id, newStatus) {
+        var statusText = newStatus === 'found' ? 'Найден' : 'В поиске';
+        var confirmMsg = 'Вы уверены, что хотите изменить статус на "' + statusText + '"?';
+        
+        if (!confirm(confirmMsg)) return;
+        
+        try {
+            var response = await fetch('/assets/handlers/user_change_status.php', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                body: 'id=' + id + '&status=' + newStatus
+            });
+            var result = await response.json();
+            alert(result.message);
+            if (result.success) {
+                location.reload();
+            }
+        } catch (error) {
+            alert('Ошибка: ' + error.message);
+        }
+    };
+    
+    // ========== ЗАГРУЗКА ЗАЯВОК ПОЛЬЗОВАТЕЛЯ ==========
+    window.loadUserReports = function() {
+    var container = document.getElementById('userReportsList');
+    if (!container) {
+        console.warn('userReportsList container not found');
+        return;
+    }
+    
+    console.log('Loading user reports...');
+    container.innerHTML = '<div style="text-align:center;padding:20px;"><i class="fas fa-spinner fa-spin"></i> Загрузка...</div>';
+    
+    fetch(window.location.href, {
+        method: 'POST',
+        headers: { 
+            'X-Requested-With': 'XMLHttpRequest', 
+            'Content-Type': 'application/x-www-form-urlencoded' 
+        },
+        body: 'action=get_user_reports'
+    })
+    .then(function(response) { 
+        if (!response.ok) {
+            throw new Error('HTTP error! status: ' + response.status);
+        }
+        return response.json(); 
+    })
+    .then(function(data) {
+        console.log('User reports response:', data);
+        if (data.success && data.html) {
+            container.innerHTML = data.html;
+        } else if (data.html) {
+            container.innerHTML = data.html;
+        } else {
+            container.innerHTML = '<div class="empty-state"><p>У вас пока нет заявок</p></div>';
+        }
+    })
+    .catch(function(error) { 
+        console.error('Error loading user reports:', error);
+        container.innerHTML = '<div class="empty-state"><p>Ошибка загрузки заявок</p></div>';
+    });
+};
+
+// Загружаем заявки при первой загрузке, если вкладка active
+document.addEventListener('DOMContentLoaded', function() {
+    var objectsTab = document.getElementById('tab-objects');
+    if (objectsTab && objectsTab.classList.contains('active')) {
+        setTimeout(function() {
+            loadUserReports();
+        }, 300);
+    }
+});
+
+// Добавляем обработчик события для обновления
+document.addEventListener('refreshUserReports', function() {
+    loadUserReports();
+});
+
+
+
+// ========== ЛЕНТА ==========
+var feedPage = 0;
+var feedType = 'all';
+var isLoading = false;
+var hasMore = true;
+
+function loadFeed(type, page) {
+    if (isLoading) return;
+    isLoading = true;
+    
+    var content = document.getElementById('feedContent');
+    var loader = document.getElementById('feedLoader');
+    var end = document.getElementById('feedEnd');
+    
+    if (loader) loader.style.display = 'block';
+    
+    var formData = new FormData();
+    formData.append('action', 'get_feed');
+    formData.append('type', type);
+    formData.append('page', page);
+    formData.append('limit', 12);
+    
+    fetch(window.location.href, {
+        method: 'POST',
+        headers: { 'X-Requested-With': 'XMLHttpRequest' },
+        body: formData
+    })
+    .then(function(response) { return response.json(); })
+    .then(function(data) {
+        if (loader) loader.style.display = 'none';
+        
+        if (data.success && data.html) {
+            if (data.html.trim() === '') {
+                if (page === 0 && content) {
+                    content.innerHTML = '<div class="empty-state" style="grid-column:1/-1;padding:60px;text-align:center;"><i class="fas fa-inbox" style="font-size:48px;color:#ddd;"></i><p style="color:#999;margin-top:15px;">Заявок не найдено</p></div>';
+                }
+                hasMore = false;
+                if (end) end.style.display = 'block';
+            } else {
+                if (content) content.innerHTML += data.html;
+                hasMore = data.has_more || false;
+                feedPage = page;
+                
+                if (!hasMore && end) {
+                    end.style.display = 'block';
+                }
+            }
+        }
+    })
+    .catch(function(error) {
+        console.error('Error:', error);
+        if (loader) loader.style.display = 'none';
+    })
+    .finally(function() {
+        isLoading = false;
+    });
+}
+
+// Функция для переключения вкладок ленты
+function switchFeedTab(tab) {
+    var tabs = document.querySelectorAll('.feed-tab');
+    tabs.forEach(function(el) {
+        el.classList.toggle('active', el.dataset.tab === tab);
+    });
+    
+    feedType = tab;
+    feedPage = 0;
+    hasMore = true;
+    
+    var content = document.getElementById('feedContent');
+    var end = document.getElementById('feedEnd');
+    if (content) content.innerHTML = '';
+    if (end) end.style.display = 'none';
+    
+    loadFeed(tab, 0);
+}
+
+// Инициализация ленты
+document.addEventListener('DOMContentLoaded', function() {
+    var activeTab = document.querySelector('.feed-tab.active');
+    if (activeTab) {
+        feedType = activeTab.dataset.tab || 'all';
+        feedPage = 0;
+        hasMore = true;
+        loadFeed(feedType, 0);
+    }
+});
+
+
+
+    // ========== ЗАГРУЗКА ДАННЫХ ДЛЯ АДМИНКИ ==========
+    window.loadAdminData = function() {
+        var reportsContainer = document.getElementById('allReportsList');
+        if (reportsContainer && reportsContainer.innerHTML.indexOf('Заявок не найдено') !== -1) {
+            loadReports();
+        }
+        var usersContainer = document.getElementById('usersList');
+        if (usersContainer && usersContainer.innerHTML.indexOf('Пользователи не найдены') !== -1) {
+            loadUsers();
+        }
+        loadStatistics();
+    };
+    
+    window.loadReports = function() {
+        var category = document.getElementById('filterCategory') ? document.getElementById('filterCategory').value : '';
+        var status = document.getElementById('filterStatus') ? document.getElementById('filterStatus').value : '';
+        var search = document.getElementById('filterSearch') ? document.getElementById('filterSearch').value : '';
+        
+        fetch(window.location.href, {
+            method: 'POST',
+            headers: { 'X-Requested-With': 'XMLHttpRequest', 'Content-Type': 'application/x-www-form-urlencoded' },
+            body: 'action=get_all_reports&category=' + encodeURIComponent(category) + '&status=' + encodeURIComponent(status) + '&search=' + encodeURIComponent(search)
+        })
+        .then(function(response) { return response.json(); })
+        .then(function(data) {
+            var container = document.getElementById('allReportsList');
+            if (container && data.html) {
+                container.innerHTML = data.html;
+            }
+        })
+        .catch(function(error) { console.error('Error:', error); });
+    };
+    
+    window.loadUsers = function() {
+        var search = document.getElementById('userSearch') ? document.getElementById('userSearch').value : '';
+        
+        fetch(window.location.href, {
+            method: 'POST',
+            headers: { 'X-Requested-With': 'XMLHttpRequest', 'Content-Type': 'application/x-www-form-urlencoded' },
+            body: 'action=get_all_users&search=' + encodeURIComponent(search)
+        })
+        .then(function(response) { return response.json(); })
+        .then(function(data) {
+            var container = document.getElementById('usersList');
+            if (container && data.html) {
+                container.innerHTML = data.html;
+            }
+        })
+        .catch(function(error) { console.error('Error:', error); });
+    };
+
+    window.loadStatistics = function() {
+        fetch(window.location.href, {
+            method: 'POST',
+            headers: { 'X-Requested-With': 'XMLHttpRequest', 'Content-Type': 'application/x-www-form-urlencoded' },
+            body: 'action=get_statistics'
+        })
+        .then(function(response) { return response.json(); })
+        .then(function(data) {
+            if (data.success) {
+                var totalEl = document.getElementById('totalReports');
+                var searchingEl = document.getElementById('searchingReports');
+                var foundEl = document.getElementById('foundReports');
+                var usersEl = document.getElementById('totalUsers');
+                if (totalEl) totalEl.innerText = data.total || 0;
+                if (searchingEl) searchingEl.innerText = data.searching || 0;
+                if (foundEl) foundEl.innerText = data.found || 0;
+                if (usersEl) usersEl.innerText = data.users || 0;
+            }
+        })
+        .catch(function(error) { console.error('Error:', error); });
+    };
+    
+    
+    
+    
+    
+    
+    
+    // ========== ОБНОВЛЕНИЕ ПРОФИЛЯ ==========
+    var profileForm = document.getElementById('profileForm');
+    if (profileForm) {
+        profileForm.addEventListener('submit', async function(e) {
+            e.preventDefault();
+            var formData = new FormData(profileForm);
+            formData.append('action', 'update_profile');
+            try {
+                var response = await fetch(window.location.href, {
+                    method: 'POST',
+                    headers: { 'X-Requested-With': 'XMLHttpRequest' },
+                    body: formData
+                });
+                var result = await response.json();
+                var msgDiv = document.getElementById('profileMessage');
+                if (msgDiv) {
+                    msgDiv.className = result.success ? 'form-message success' : 'form-message error';
+                    msgDiv.innerHTML = result.message;
+                }
+                if (result.success) setTimeout(function() { location.reload(); }, 1500);
+            } catch (error) {
+                var msgDiv = document.getElementById('profileMessage');
+                if (msgDiv) {
+                    msgDiv.className = 'form-message error';
+                    msgDiv.innerHTML = 'Ошибка соединения';
+                }
+            }
+        });
+    }
+    
+    
+    // ========== ПОДНЯТИЕ ЗАЯВКИ ==========
+    window.bumpReport = async function(id) {
+        if (!confirm('Вы уверены, что хотите поднять эту заявку? Она будет перемещена в начало списка.')) {
+            return;
+        }
+        
+        try {
+            var response = await fetch('/assets/handlers/bump_report.php', {
+                method: 'POST',
+                headers: { 
+                    'Content-Type': 'application/x-www-form-urlencoded'
+                },
+                body: 'id=' + id
+            });
+            
+            var result = await response.json();
+            alert(result.message);
+            
+            if (result.success) {
+                // Перезагружаем список заявок
+                loadUserReports();
+                // Обновляем лимит
+                updateUserLimit();
+            }
+        } catch (error) {
+            console.error('Error:', error);
+            alert('Ошибка соединения: ' + error.message);
+        }
+    };
+    
+    // ========== СМЕНА ПАРОЛЯ ==========
+    var passwordForm = document.getElementById('passwordForm');
+    if (passwordForm) {
+        passwordForm.addEventListener('submit', async function(e) {
+            e.preventDefault();
+            var newPassInput = document.querySelector('[name="new_password"]');
+            var confirmPassInput = document.querySelector('[name="confirm_password"]');
+            if (!newPassInput || !confirmPassInput) return;
+            
+            var newPass = newPassInput.value;
+            var confirmPass = confirmPassInput.value;
+            
+            if (newPass !== confirmPass) {
+                var msgDiv = document.getElementById('passwordMessage');
+                if (msgDiv) {
+                    msgDiv.className = 'form-message error';
+                    msgDiv.innerHTML = 'Новый пароль и подтверждение не совпадают';
+                }
+                return;
+            }
+            
+            var formData = new FormData(passwordForm);
+            formData.append('action', 'change_password');
+            try {
+                var response = await fetch(window.location.href, {
+                    method: 'POST',
+                    headers: { 'X-Requested-With': 'XMLHttpRequest' },
+                    body: formData
+                });
+                var result = await response.json();
+                var msgDiv = document.getElementById('passwordMessage');
+                if (msgDiv) {
+                    msgDiv.className = result.success ? 'form-message success' : 'form-message error';
+                    msgDiv.innerHTML = result.message;
+                }
+                if (result.success && passwordForm) passwordForm.reset();
+            } catch (error) {
+                var msgDiv = document.getElementById('passwordMessage');
+                if (msgDiv) {
+                    msgDiv.className = 'form-message error';
+                    msgDiv.innerHTML = 'Ошибка соединения';
+                }
+            }
+        });
+    }
+    
+    
+    
+    
+    window.loadUserReports = function() {
+    var container = document.getElementById('userReportsList');
+    if (!container) {
+        console.warn('userReportsList container not found');
+        return;
+    }
+    
+    console.log('Loading user reports...');
+    container.innerHTML = '<div style="text-align:center;padding:20px;"><i class="fas fa-spinner fa-spin"></i> Загрузка...</div>';
+    
+    fetch(window.location.href, {
+        method: 'POST',
+        headers: { 
+            'X-Requested-With': 'XMLHttpRequest', 
+            'Content-Type': 'application/x-www-form-urlencoded' 
+        },
+        body: 'action=get_user_reports'
+    })
+    .then(function(response) { 
+        if (!response.ok) {
+            throw new Error('HTTP error! status: ' + response.status);
+        }
+        return response.json(); 
+    })
+    .then(function(data) {
+        console.log('User reports response:', data);
+        if (data.success && data.html) {
+            container.innerHTML = data.html;
+        } else if (data.html) {
+            container.innerHTML = data.html;
+        } else {
+            container.innerHTML = '<div class="empty-state"><p>У вас пока нет заявок</p></div>';
+        }
+        
+        // После загрузки заявок обновляем лимит и статистику
+        setTimeout(function() {
+            updateUserLimit();
+        }, 300);
+    })
+    .catch(function(error) { 
+        console.error('Error loading user reports:', error);
+        container.innerHTML = '<div class="empty-state"><p>Ошибка загрузки заявок</p></div>';
+    });
+};
+    
+    
+    // ============================================================
+    // ========== КАРТЫ И УПРАВЛЕНИЕ ФОРМАМИ (НОВАЯ ВЕРСИЯ) ==========
+    // ============================================================
+    
+    // ========== КАРТЫ ==========
+    var militaryMap = null;
+    var civilMap = null;
+    var militaryPlacemark = null;
+    var civilPlacemark = null;
+    
+    function initMilitaryMap() {
+        // Уничтожаем старую карту если есть
+        if (militaryMap) {
+            try {
+                militaryMap.destroy();
+            } catch(e) {}
+            militaryMap = null;
+        }
+        
+        var container = document.getElementById('militaryMap');
+        if (!container) {
+            console.error('Container militaryMap not found');
+            return;
+        }
+        
+        // Проверяем, что контейнер видимый
+        var isVisible = container.offsetParent !== null || container.style.display !== 'none';
+        if (!isVisible) {
+            console.log('Military map container is hidden, skipping init');
+            return;
+        }
+        
+        // Очищаем контейнер
+        container.innerHTML = '';
+        container.style.height = '300px';
+        container.style.border = '1px solid #ddd';
+        container.style.borderRadius = '12px';
+        container.style.marginBottom = '10px';
+        
+        // Проверяем наличие API
+        window.loadYandexMaps().then(function (ymaps) {
+            if (!container.getClientRects().length || militaryMap) return;
+            try {
+                militaryMap = new ymaps.Map(container, {
+                    center: [55.751574, 37.573856],
+                    zoom: 10,
+                    controls: ['zoomControl']
+                });
+                
+                militaryMap.events.add('click', function(e) {
+                    var coords = e.get('coords');
+                    if (militaryPlacemark) {
+                        militaryMap.geoObjects.remove(militaryPlacemark);
+                    }
+                    militaryPlacemark = new ymaps.Placemark(coords, {}, { 
+                        preset: 'islands#redCircleIcon' 
+                    });
+                    militaryMap.geoObjects.add(militaryPlacemark);
+                    var coordsInput = document.getElementById('mil_coordinates');
+                    if (coordsInput) {
+                        coordsInput.value = coords[0].toFixed(6) + ', ' + coords[1].toFixed(6);
+                    }
+                });
+                
+                console.log('Military map initialized successfully');
+            } catch(e) {
+                console.error('Military map error:', e);
+            }
+        }).catch(function () {
+            container.textContent = 'Не удалось загрузить карту. Выберите категорию повторно.';
+        });
+    }
+    
+    function initCivilMap() {
+        if (civilMap) {
+            try {
+                civilMap.destroy();
+            } catch(e) {}
+            civilMap = null;
+        }
+        
+        var container = document.getElementById('civilMap');
+        if (!container) {
+            console.error('Container civilMap not found');
+            return;
+        }
+        
+        container.innerHTML = '';
+        container.style.height = '300px';
+        container.style.border = '1px solid #ddd';
+        container.style.borderRadius = '12px';
+        container.style.marginBottom = '10px';
+        
+        window.loadYandexMaps().then(function (ymaps) {
+            if (!container.getClientRects().length || civilMap) return;
+            try {
+                civilMap = new ymaps.Map(container, {
+                    center: [55.751574, 37.573856],
+                    zoom: 10,
+                    controls: ['zoomControl']
+                });
+                
+                civilMap.events.add('click', function(e) {
+                    var coords = e.get('coords');
+                    if (civilPlacemark) {
+                        civilMap.geoObjects.remove(civilPlacemark);
+                    }
+                    civilPlacemark = new ymaps.Placemark(coords, {}, { 
+                        preset: 'islands#redCircleIcon' 
+                    });
+                    civilMap.geoObjects.add(civilPlacemark);
+                    var coordsInput = document.getElementById('civ_coordinates');
+                    if (coordsInput) {
+                        coordsInput.value = coords[0].toFixed(6) + ', ' + coords[1].toFixed(6);
+                    }
+                });
+                
+                console.log('Civil map initialized successfully');
+            } catch(e) {
+                console.error('Civil map error:', e);
+            }
+        }).catch(function () {
+            container.textContent = 'Не удалось загрузить карту. Выберите категорию повторно.';
+        });
+    }
+    
+    // ========== УПРАВЛЕНИЕ ФОРМАМИ ==========
+    var publishType = document.getElementById('publishType');
+    var militaryForm = document.getElementById('militaryForm');
+    var civilForm = document.getElementById('civilForm');
+    
+    // Счетчики символов
+    function initCharCounters() {
+        document.querySelectorAll('#militaryForm input[maxlength], #militaryForm textarea[maxlength], #civilForm input[maxlength], #civilForm textarea[maxlength]').forEach(function(field) {
+            var maxLength = parseInt(field.getAttribute('maxlength'));
+            var counter = field.parentNode.querySelector('.char-counter');
+            if (!counter) return;
+            
+            function updateCounter() {
+                var length = field.value.length;
+                var countSpan = counter.querySelector('.count');
+                if (countSpan) {
+                    countSpan.textContent = length;
+                }
+                if (length > maxLength * 0.9) {
+                    counter.classList.add('warning');
+                } else {
+                    counter.classList.remove('warning');
+                }
+            }
+            
+            field.addEventListener('input', updateCounter);
+            updateCounter();
+        });
+    }
+    
+    function resetAllForms() {
+        if (militaryForm) {
+            militaryForm.style.display = 'none';
+            militaryForm.style.visibility = '';
+            militaryForm.style.opacity = '';
+            militaryForm.classList.remove('active');
+        }
+        if (civilForm) {
+            civilForm.style.display = 'none';
+            civilForm.style.visibility = '';
+            civilForm.style.opacity = '';
+            civilForm.classList.remove('active');
+        }
+        console.log('All forms hidden');
+    }
+    
+    function showMilitaryForm(show) {
+        if (!militaryForm) return;
+        if (show) {
+            militaryForm.removeAttribute('style');
+            militaryForm.style.display = 'block';
+            militaryForm.style.visibility = 'visible';
+            militaryForm.style.opacity = '1';
+            militaryForm.classList.add('active');
+            console.log('Military form displayed');
+            
+            // Инициализируем карту с задержкой
+            setTimeout(function() {
+                initMilitaryMap();
+            }, 300);
+        } else {
+            militaryForm.style.display = 'none';
+            militaryForm.style.visibility = '';
+            militaryForm.style.opacity = '';
+            militaryForm.classList.remove('active');
+        }
+    }
+    
+    function showCivilForm(show) {
+        if (!civilForm) return;
+        if (show) {
+            civilForm.removeAttribute('style');
+            civilForm.style.display = 'block';
+            civilForm.style.visibility = 'visible';
+            civilForm.style.opacity = '1';
+            civilForm.classList.add('active');
+            console.log('Civil form displayed');
+            
+            // Инициализируем карту с задержкой
+            setTimeout(function() {
+                initCivilMap();
+            }, 300);
+        } else {
+            civilForm.style.display = 'none';
+            civilForm.style.visibility = '';
+            civilForm.style.opacity = '';
+            civilForm.classList.remove('active');
+        }
+    }
+    
+    // Обработчик изменения категории
+    if (publishType) {
+        publishType.addEventListener('change', function() {
+            var type = this.value;
+            console.log('=== CATEGORY CHANGED ===', type);
+            
+            resetAllForms();
+            
+            if (type === 'svo') {
+                showMilitaryForm(true);
+            } else if (type === 'children' || type === 'civilian') {
+                showCivilForm(true);
+            }
+        });
+    }
+    
+    // Если уже выбрано значение - применяем
+    if (publishType && publishType.value) {
+        console.log('Initial value:', publishType.value);
+        setTimeout(function() {
+            publishType.dispatchEvent(new Event('change'));
+        }, 100);
+    }
+    
+    // Инициализируем счетчики
+    initCharCounters();
+
+    // Загружаем регионы, сохранённые в настройках администратора.
+    var directionSelect = document.getElementById('mil_direction');
+    if (directionSelect) {
+        directionSelect.disabled = true;
+        fetch(window.location.href, {
+            method: 'POST',
+            credentials: 'same-origin',
+            headers: {
+                'Content-Type': 'application/x-www-form-urlencoded',
+                'X-Requested-With': 'XMLHttpRequest'
+            },
+            body: 'action=get_missing_directions'
+        })
+        .then(function(response) { return response.json(); })
+        .then(function(result) {
+            if (!result.success || !Array.isArray(result.directions) || !result.directions.length) return;
+            var selected = directionSelect.value;
+            directionSelect.replaceChildren(new Option('-- Выберите направление --', ''));
+            result.directions.forEach(function(direction) {
+                directionSelect.add(new Option(direction, direction));
+            });
+            if (result.directions.indexOf(selected) !== -1) directionSelect.value = selected;
+        })
+        .catch(function(error) { console.error('Не удалось загрузить регионы пропажи:', error); })
+        .finally(function() { directionSelect.disabled = false; });
+    }
+    
+    // ========== ОБРАБОТКА КНОПОК УДАЛЕНИЯ ТОЧЕК ==========
+    (function() {
+        var clearMilCoords = document.getElementById('clearMilCoords');
+        if (clearMilCoords) {
+            clearMilCoords.addEventListener('click', function() {
+                document.getElementById('mil_coordinates').value = '';
+                if (militaryPlacemark && militaryMap) {
+                    militaryMap.geoObjects.remove(militaryPlacemark);
+                    militaryPlacemark = null;
+                }
+            });
+        }
+        
+        var clearCivCoords = document.getElementById('clearCivCoords');
+        if (clearCivCoords) {
+            clearCivCoords.addEventListener('click', function() {
+                document.getElementById('civ_coordinates').value = '';
+                if (civilPlacemark && civilMap) {
+                    civilMap.geoObjects.remove(civilPlacemark);
+                    civilPlacemark = null;
+                }
+            });
+        }
+    })();
+    
+    
+    // ========== ОБНОВЛЕНИЕ ЛИМИТА ==========
+// ========== ОБНОВЛЕНИЕ ЛИМИТА ==========
+window.updateUserLimit = function() {
+    var limitCard = document.querySelector('.lk-limit-card');
+    if (limitCard) {
+        limitCard.classList.add('updating');
+        setTimeout(function() {
+            limitCard.classList.remove('updating');
+        }, 800);
+    }
+    
+    fetch(window.location.href, {
+        method: 'POST',
+        headers: { 
+            'X-Requested-With': 'XMLHttpRequest', 
+            'Content-Type': 'application/x-www-form-urlencoded' 
+        },
+        body: 'action=get_user_limit'
+    })
+    .then(function(response) { 
+        if (!response.ok) {
+            throw new Error('HTTP error! status: ' + response.status);
+        }
+        return response.json(); 
+    })
+    .then(function(data) {
+        console.log('Limit update response:', data);
+        if (data.success) {
+            // Обновляем прогресс-бар
+            var progressBar = document.querySelector('.limit-progress-bar');
+            if (progressBar) {
+                progressBar.style.width = data.percentage + '%';
+                // Добавляем анимацию обновления
+                progressBar.classList.add('updating');
+                setTimeout(function() {
+                    progressBar.classList.remove('updating');
+                }, 500);
+            }
+            
+            // Обновляем использовано и осталось
+            var limitItems = document.querySelectorAll('.limit-item');
+            if (limitItems.length >= 2) {
+                // Использовано
+                var usedLabel = limitItems[0].querySelector('.limit-value');
+                if (usedLabel) {
+                    usedLabel.textContent = data.used + ' из ' + data.limit;
+                }
+                
+                // Осталось
+                var remainingLabel = limitItems[1].querySelector('.limit-value');
+                if (remainingLabel) {
+                    if (data.remaining === 0 || data.remaining === '0') {
+                        remainingLabel.innerHTML = '0 <i class="fas fa-exclamation-triangle"></i> лимит исчерпан';
+                        remainingLabel.className = 'limit-value limit-warning';
+                    } else if (data.remaining === '∞' || data.remaining === 'бесконечность') {
+                        remainingLabel.innerHTML = '<i class="fas fa-infinity"></i> ∞';
+                        remainingLabel.className = 'limit-value infinity';
+                    } else {
+                        remainingLabel.textContent = data.remaining;
+                        remainingLabel.className = 'limit-value';
+                    }
+                }
+            }
+            
+            console.log('Limit updated successfully');
+        }
+    })
+    .catch(function(error) { 
+        console.error('Error updating limit:', error); 
+    });
+};
+
+// Обновляем лимит при загрузке страницы
+document.addEventListener('DOMContentLoaded', function() {
+    setTimeout(function() {
+        updateUserLimit();
+    }, 500);
+});
+    
+// ========== ОТПРАВКА ФОРМЫ ==========
+(function() {
+    var publishForm = document.getElementById('publishForm');
+    var submitBtn = document.getElementById('submitPublish');
+    var isSubmitting = false;
+    
+    if (!publishForm) return;
+    var photoEditor = window.ReportPhotoEditor ? window.ReportPhotoEditor.init(document.getElementById('publishPhotoEditor'), function(message) { showPublishMessage(message, 'error'); }) : null;
+    
+    publishForm.addEventListener('submit', async function(e) {
+        e.preventDefault();
+        
+        if (isSubmitting) {
+            showPublishMessage('Подождите, запрос уже обрабатывается...', 'error');
+            return;
+        }
+        
+        var type = document.getElementById('publishType').value;
+        if (!type) {
+            showPublishMessage('Выберите категорию', 'error');
+            return;
+        }
+        
+        // Собираем данные вручную
+        var formData = new FormData();
+        formData.append('action', 'create_missing');
+        formData.append('type', type);
+        
+        // Получаем данные в зависимости от типа
+        if (type === 'svo') {
+            var fullName = document.getElementById('mil_full_name') ? document.getElementById('mil_full_name').value : '';
+            var birthDate = document.getElementById('mil_birth_date') ? document.getElementById('mil_birth_date').value : '';
+            var militaryUnit = document.getElementById('mil_unit') ? document.getElementById('mil_unit').value : '';
+            var callSign = document.getElementById('mil_call_sign') ? document.getElementById('mil_call_sign').value : '';
+            var lastContact = document.getElementById('mil_last_contact') ? document.getElementById('mil_last_contact').value : '';
+            var missingSince = document.getElementById('mil_missing_since') ? document.getElementById('mil_missing_since').value : '';
+            var troopType = document.getElementById('mil_troop_type') ? document.getElementById('mil_troop_type').value : '';
+            var direction = document.getElementById('mil_direction') ? document.getElementById('mil_direction').value : '';
+            var coordinates = document.getElementById('mil_coordinates') ? document.getElementById('mil_coordinates').value : '';
+            var features = document.getElementById('mil_features') ? document.getElementById('mil_features').value : '';
+            var specialFeatures = document.getElementById('mil_special_features') ? document.getElementById('mil_special_features').value : '';
+            var clothing = document.getElementById('mil_clothing') ? document.getElementById('mil_clothing').value : '';
+            var citizenship = document.getElementById('mil_citizenship') ? document.getElementById('mil_citizenship').value : '';
+            var description = document.getElementById('mil_description') ? document.getElementById('mil_description').value : '';
+            if (!fullName) {
+                showPublishMessage('Заполните ФИО', 'error');
+                return;
+            }
+            
+            formData.append('full_name', fullName);
+            formData.append('birth_date', birthDate);
+            formData.append('military_unit', militaryUnit);
+            formData.append('call_sign', callSign);
+            formData.append('last_contact_date', lastContact);
+            formData.append('missing_since_date', missingSince);
+            formData.append('troop_type', troopType);
+            formData.append('direction', direction);
+            formData.append('coordinates', coordinates);
+            formData.append('features', features);
+            formData.append('special_features', specialFeatures);
+            formData.append('clothing', clothing);
+            formData.append('citizenship', citizenship);
+            formData.append('description_full', description);
+        } else if (type === 'children' || type === 'civilian') {
+            var fullName = document.getElementById('civ_full_name') ? document.getElementById('civ_full_name').value : '';
+            var birthDate = document.getElementById('civ_birth_date') ? document.getElementById('civ_birth_date').value : '';
+            var missingDate = document.getElementById('civ_missing_date') ? document.getElementById('civ_missing_date').value : '';
+            var city = document.getElementById('civ_city') ? document.getElementById('civ_city').value : '';
+            var coordinates = document.getElementById('civ_coordinates') ? document.getElementById('civ_coordinates').value : '';
+            var features = document.getElementById('civ_features') ? document.getElementById('civ_features').value : '';
+            var specialFeatures = document.getElementById('civ_special_features') ? document.getElementById('civ_special_features').value : '';
+            var clothing = document.getElementById('civ_clothing') ? document.getElementById('civ_clothing').value : '';
+            var citizenship = document.getElementById('civ_citizenship') ? document.getElementById('civ_citizenship').value : '';
+            var description = document.getElementById('civ_description') ? document.getElementById('civ_description').value : '';
+            
+            if (!fullName) {
+                showPublishMessage('Заполните ФИО', 'error');
+                return;
+            }
+            
+            if (!missingDate) {
+                showPublishMessage('Укажите дату пропажи', 'error');
+                return;
+            }
+            
+            if (!city) {
+                showPublishMessage('Укажите город пропажи', 'error');
+                return;
+            }
+            
+            formData.append('full_name', fullName);
+            formData.append('birth_date', birthDate);
+            formData.append('missing_date', missingDate);
+            formData.append('city', city);
+            formData.append('coordinates', coordinates);
+            formData.append('features', features);
+            formData.append('special_features', specialFeatures);
+            formData.append('clothing', clothing);
+            formData.append('citizenship', citizenship);
+            formData.append('description_full', description);
+        }
+        
+        // Догруженные файлы отправляем в выбранном порядке.
+        if (photoEditor) photoEditor.appendTo(formData);
+        else {
+            var photoInput = document.getElementById('photo');
+            if (photoInput && photoInput.files) {
+                Array.prototype.forEach.call(photoInput.files, function(file) { formData.append('photos[]', file); });
+            }
+        }
+        
+        isSubmitting = true;
+        if (submitBtn) {
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Отправка...';
+        }
+        
+        try {
+            var response = await fetch(window.location.href, {
+                method: 'POST',
+                headers: { 'X-Requested-With': 'XMLHttpRequest' },
+                body: formData
+            });
+            
+            if (!response.ok) {
+                throw new Error('HTTP error! status: ' + response.status);
+            }
+            
+            var result = await response.json();
+            console.log('Response:', result);
+            
+           if (result.success) {
+    showPublishMessage('✅ ' + result.message, 'success');
+    
+    // ОБНОВЛЯЕМ ЛИМИТ
+    updateUserLimit();
+    
+    // Сохраняем состояние для переключения на вкладку "Мои поиски"
+    localStorage.setItem('activeTab', 'objects');
+    sessionStorage.setItem('forceObjectsTab', 'true');
+    sessionStorage.setItem('showObjectsTab', 'true');
+    sessionStorage.setItem('refreshObjectsTab', 'true');
+    
+    setTimeout(function() {
+        var objectsTab = document.querySelector('.lk-nav-link[data-tab="objects"]');
+        if (objectsTab) {
+            objectsTab.click();
+            setTimeout(function() {
+                loadUserReports();
+                // Еще раз обновляем лимит после переключения
+                setTimeout(function() {
+                    updateUserLimit();
+                }, 300);
+            }, 500);
+        } else {
+            location.reload();
+        }
+    }, 1500);
+} else {
+                showPublishMessage('❌ ' + result.message, 'error');
+                isSubmitting = false;
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = 'Опубликовать заявку';
+            }
+        } catch (error) {
+            console.error('Error:', error);
+            showPublishMessage('Ошибка соединения: ' + error.message, 'error');
+            isSubmitting = false;
+            submitBtn.disabled = false;
+            submitBtn.innerHTML = 'Опубликовать заявку';
+        }
+    });
+})();
+
+
+
+    function showPublishMessage(msg, type) {
+        var msgDiv = document.getElementById('publishMessage');
+        if (msgDiv) {
+            msgDiv.className = 'form-message ' + type;
+            msgDiv.innerHTML = msg;
+            setTimeout(function() {
+                msgDiv.className = 'form-message';
+                msgDiv.innerHTML = '';
+            }, 5000);
+        }
+    }
+    
+    // ========== СОХРАНЕНИЕ ЛИМИТА ПОЛЬЗОВАТЕЛЯ ==========
+    window.saveUserLimit = async function(userId) {
+        var limitInput = document.querySelector('.limit-input[data-user-id="' + userId + '"]');
+        var newLimit = limitInput ? limitInput.value : 3;
+        
+        var formData = new URLSearchParams();
+        formData.append('user_id', userId);
+        formData.append('limit', newLimit);
+        
+        try {
+            var response = await fetch('/assets/handlers/save_limit.php', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                body: formData.toString()
+            });
+            var result = await response.json();
+            alert(result.message);
+            
+            if (result.success) {
+                if (limitInput) {
+                    limitInput.value = newLimit;
+                }
+                loadUsers();
+            }
+        } catch (error) {
+            alert('Ошибка: ' + error.message);
+        }
+    };
+    
+    // ========== БЛОКИРОВКА ПОЛЬЗОВАТЕЛЯ ==========
+    window.toggleUserStatus = async function(userId, currentActive) {
+        var newActive = currentActive === 1 ? 0 : 1;
+        var confirmMsg = currentActive === 1 ? 'Заблокировать пользователя? Сессия будет завершена.' : 'Разблокировать пользователя?';
+        
+        if (!confirm(confirmMsg)) return;
+        
+        var formData = new URLSearchParams();
+        formData.append('id', userId);
+        formData.append('active', newActive);
+        
+        try {
+            var response = await fetch('/assets/handlers/toggle_user.php', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                body: formData.toString()
+            });
+            
+            var text = await response.text();
+            console.log('Response text:', text);
+            
+            if (!text || text.trim() === '') {
+                throw new Error('Пустой ответ от сервера');
+            }
+            
+            var result = JSON.parse(text);
+            alert(result.message);
+            
+            if (result.success) {
+                loadUsers();
+            }
+        } catch (error) {
+            console.error('Error details:', error);
+            alert('Ошибка: ' + error.message);
+        }
+    };
+    
+    // ========== СМЕНА СТАТУСА ЗАЯВКИ ==========
+    window.changeStatus = function(id, currentStatus) {
+        var statuses = {
+            'moderation': 'Модерация',
+            'rejected': 'Отклонено',
+            'searching': 'В поиске',
+            'found': 'Найден',
+            'closed': 'Закрыта'
+        };
+        
+        var statusOptions = '';
+        for (var key in statuses) {
+            var selected = (key === currentStatus) ? 'selected' : '';
+            statusOptions += '<option value="' + key + '" ' + selected + '>' + statuses[key] + '</option>';
+        }
+        
+        var modalHtml = '<div id="statusModal" class="status-modal">' +
+            '<div class="status-modal-content">' +
+            '<h3>Смена статуса заявки</h3>' +
+            '<select id="newStatus" class="form-control">' + statusOptions + '</select>' +
+            '<div id="denyReasonField" hidden><label for="denyReasonInput">Причина отклонения</label><textarea id="denyReasonInput" class="form-control" rows="5" maxlength="5000" placeholder="Укажите, что необходимо исправить"></textarea></div>' +
+            '<div class="status-modal-buttons">' +
+            '<button class="btn btn-primary" onclick="saveStatus(' + id + ')">Сохранить</button>' +
+            '<button class="btn btn-outline" onclick="closeStatusModal()">Отмена</button>' +
+            '</div>' +
+            '</div>' +
+            '</div>';
+        
+        document.body.insertAdjacentHTML('beforeend', modalHtml);
+        var modal = document.getElementById('statusModal');
+        if (modal) modal.style.display = 'flex';
+        var reasonInput = document.getElementById('denyReasonInput');
+        var card = Array.from(document.querySelectorAll('.admin-report')).find(function(el) { return el.dataset.id === String(id); });
+        var reasonText = card && card.querySelector('.report-deny-reason__text');
+        reasonInput.value = reasonText ? reasonText.textContent : '';
+        function toggleReason() {
+            var rejected = document.getElementById('newStatus').value === 'rejected';
+            document.getElementById('denyReasonField').hidden = !rejected;
+            if (rejected) reasonInput.focus();
+        }
+        document.getElementById('newStatus').addEventListener('change', toggleReason);
+        toggleReason();
+    };
+    
+    window.closeStatusModal = function() {
+        var modal = document.getElementById('statusModal');
+        if (modal) modal.remove();
+    };
+    
+    window.saveStatus = async function(id) {
+        var newStatus = document.getElementById('newStatus').value;
+        
+        var formData = new URLSearchParams();
+        formData.append('id', id);
+        formData.append('status', newStatus);
+        var reason = document.getElementById('denyReasonInput').value.trim();
+        if (newStatus === 'rejected' && !reason) {
+            alert('Укажите причину отклонения');
+            document.getElementById('denyReasonInput').focus();
+            return;
+        }
+        if (newStatus === 'rejected') formData.append('deny_reason', reason);
+        
+        try {
+            var response = await fetch('/assets/handlers/status.php', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                body: formData.toString()
+            });
+            var result = await response.json();
+            if (result.success) location.reload();
+            else { alert(result.message || 'Не удалось сохранить статус'); return; }
+        } catch (error) {
+            alert('Ошибка: ' + error.message);
+        }
+    };
+    
+    // ========== РЕДАКТИРОВАНИЕ ЗАЯВКИ ==========
+    window.editReport = function(id) {
+        var fromAdmin = document.getElementById('tab-admin') && document.getElementById('tab-admin').classList.contains('active');
+        var returnTab = fromAdmin ? 'admin' : 'objects';
+        if (fromAdmin) {
+            var reportCard = Array.prototype.find.call(document.querySelectorAll('.admin-report'), function(card) {
+                return card.dataset.id === String(id);
+            });
+            var statusFilter = document.getElementById('filterStatus');
+            var status = statusFilter ? statusFilter.value : '';
+            var filteredModeration = !status && reportCard && reportCard.querySelector('.status-moderation, .status-rejected');
+            if (filteredModeration) status = filteredModeration.classList.contains('status-rejected') ? 'rejected' : 'moderation';
+            sessionStorage.setItem('adminReportsReturn', JSON.stringify({
+                status: status,
+                category: document.getElementById('filterCategory').value,
+                search: document.getElementById('filterSearch').value,
+                page: filteredModeration ? 1 : (typeof currentReportsPage === 'number' ? currentReportsPage : 1)
+            }));
+        } else {
+            sessionStorage.removeItem('adminReportsReturn');
+        }
+        localStorage.setItem('activeTab', returnTab);
+        window.location.href = '/index.php?id=47&report_id=' + encodeURIComponent(id) + '&return_tab=' + returnTab;
+    };
+
+    // После возврата из редактирования список должен совпадать с показанным фильтром.
+    window.addEventListener('pageshow', function() {
+        var savedState = sessionStorage.getItem('adminReportsReturn');
+        if (!savedState) return;
+        sessionStorage.removeItem('adminReportsReturn');
+        var state;
+        try { state = JSON.parse(savedState); } catch (_) { return; }
+        if (!state || !document.getElementById('tab-admin')) return;
+        setTimeout(function() {
+            var adminLink = document.querySelector('.lk-nav-link[data-tab="admin"]');
+            if (!adminLink) return;
+            var statusFilter = document.getElementById('filterStatus');
+            var categoryFilter = document.getElementById('filterCategory');
+            var searchFilter = document.getElementById('filterSearch');
+            if (statusFilter) statusFilter.value = state.status || '';
+            if (categoryFilter) categoryFilter.value = state.category || '';
+            if (searchFilter) searchFilter.value = state.search || '';
+            if (!adminLink.classList.contains('active')) adminLink.click();
+            document.querySelectorAll('.admin-subnav-btn').forEach(function(button) {
+                button.classList.toggle('active', button.dataset.adminTab === 'all-reports');
+            });
+            document.querySelectorAll('.admin-tab-content').forEach(function(tab) {
+                tab.style.display = tab.id === 'admin-all-reports' ? 'block' : 'none';
+            });
+            if (typeof loadReportsPage === 'function') loadReportsPage(Math.max(1, Number(state.page) || 1));
+            else if (typeof loadReports === 'function') loadReports();
+        }, 80);
+    });
+    
+    // ========== ФИЛЬТРЫ ДЛЯ АДМИНКИ ==========
+    var filterCategory = document.getElementById('filterCategory');
+    var filterStatus = document.getElementById('filterStatus');
+    var filterSearch = document.getElementById('filterSearch');
+    var resetFilters = document.getElementById('resetFilters');
+    var userSearch = document.getElementById('userSearch');
+    
+    if (filterCategory) filterCategory.addEventListener('change', function() { loadReports(); });
+    if (filterStatus) filterStatus.addEventListener('change', function() { loadReports(); });
+    if (filterSearch) {
+        var timeout;
+        filterSearch.addEventListener('input', function() {
+            clearTimeout(timeout);
+            timeout = setTimeout(function() { loadReports(); }, 500);
+        });
+    }
+    if (resetFilters) {
+        resetFilters.addEventListener('click', function() {
+            if (filterCategory) filterCategory.value = '';
+            if (filterStatus) filterStatus.value = '';
+            if (filterSearch) filterSearch.value = '';
+            loadReports();
+        });
+    }
+    if (userSearch) {
+        var userTimeout;
+        userSearch.addEventListener('input', function() {
+            clearTimeout(userTimeout);
+            userTimeout = setTimeout(function() { loadUsers(); }, 500);
+        });
+    }
+    
+    // ========== ПЕРЕКЛЮЧЕНИЕ ВКЛАДОК АДМИНКИ ==========
+    var adminNavLinks = document.querySelectorAll('.admin-subnav-btn');
+    if (adminNavLinks.length > 0) {
+        adminNavLinks.forEach(function(link) {
+            link.addEventListener('click', function() {
+                var tabId = this.getAttribute('data-admin-tab');
+                if (!tabId) return;
+                
+                adminNavLinks.forEach(function(l) { l.classList.remove('active'); });
+                this.classList.add('active');
+                
+                var adminTabs = document.querySelectorAll('.admin-tab-content');
+                adminTabs.forEach(function(tab) { tab.style.display = 'none'; });
+                
+                var activeTab = document.getElementById('admin-' + tabId);
+                if (activeTab) activeTab.style.display = 'block';
+                
+                if (tabId === 'all-reports') loadReports();
+                if (tabId === 'users') loadUsers();
+                if (tabId === 'statistics') loadStatistics();
+            });
+        });
+    }
+});
+</script>

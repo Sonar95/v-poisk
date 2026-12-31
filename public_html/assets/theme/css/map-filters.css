@@ -1,0 +1,67 @@
+/* The map uses the same segmented control as the feed, with shorter labels on phones. */
+#mapFilterGroup {
+    display: grid;
+    grid-template-columns: auto auto auto;
+    gap: 2px;
+    width: fit-content;
+    max-width: 100%;
+    margin-bottom: 20px;
+    padding: 4px;
+    border-radius: 14px;
+    background: #e5ebf3;
+}
+#mapFilterGroup label {
+    display: grid;
+    place-items: center;
+    min-width: 0;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+}
+#mapFilterGroup .filter-btn {
+    grid-area: 1 / 1;
+    appearance: none;
+    -webkit-appearance: none;
+    width: 100%;
+    height: 100%;
+    min-height: 38px;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 10px;
+    background: transparent;
+    box-shadow: none;
+    transform: none;
+    transition: background-color .18s ease, box-shadow .18s ease;
+}
+#mapFilterGroup span {
+    grid-area: 1 / 1;
+    z-index: 1;
+    padding: 6px 16px;
+    color: #617386;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.2;
+    text-align: center;
+    pointer-events: none;
+    transition: color .18s ease;
+}
+@media (hover: hover) {
+    #mapFilterGroup .filter-btn:hover { background: rgba(255, 255, 255, .48); }
+    #mapFilterGroup .filter-btn:hover ~ span { color: #194e78; }
+}
+#mapFilterGroup .filter-btn:checked {
+    background: #fff;
+    box-shadow: 0 2px 5px rgba(30, 58, 91, .12), 0 1px 2px rgba(30, 58, 91, .06);
+}
+#mapFilterGroup .filter-btn:checked ~ span { color: var(--orange); }
+#mapFilterGroup .filter-btn:focus-visible { outline: 2px solid #194e78; outline-offset: -2px; }
+#mapFilterGroup .map-filter-short { display: none; }
+@media (max-width: 780px) {
+    #mapFilterGroup { width: 100%; grid-template-columns: 1fr 1fr 1.5fr; }
+    #mapFilterGroup .filter-btn { min-height: 44px; }
+    #mapFilterGroup .map-filter-full { display: none; }
+    #mapFilterGroup .map-filter-short { display: block; padding-inline: 4px; white-space: nowrap; }
+}
+@media (prefers-reduced-motion: reduce) {
+    #mapFilterGroup .filter-btn, #mapFilterGroup span { transition: none; }
+}

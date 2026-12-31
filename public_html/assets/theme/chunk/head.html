@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+[[*template:is=`6`:then=`<html lang="ru" prefix="article: https://ogp.me/ns/article#">`:else=`<html lang="ru">`]]
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <script>if (document.cookie.split(';').some(function(part) { return part.trim() === 'vpoisk_ticker_closed=1'; })) document.documentElement.classList.add('ticker-dismissed');</script>
+    <base href="[[!++site_url]]">
+        
+    <!-- Основные мета-теги -->
+    [[*template:is=`2`:then=`[[!ReportMeta]]`:else=`[[*template:in=`5,6`:then=`[[!NewsMeta]]`:else=`
+    <title>[[*pagetitle]] | ППЛ - Поиск пропавших людей</title>
+    <meta name="description" content="[[*description:default=`Поиск пропавших людей. Единая база данных, координация волонтеров и помощь семьям. Сообщить о пропавшем, посмотреть ориентировки, присоединиться к поиску.`]]">
+    <meta property="og:title" content="[[*pagetitle]] | ППЛ - Поиск пропавших людей">
+    <meta property="og:description" content="[[*description:default=`Поиск пропавших людей. Единая база данных, координация волонтеров и помощь семьям.`]]">
+    `]]`]]
+    [[*template:in=`1,2,3,4,5,6`:then=`[[!Canonical]]`:else=`<meta property="og:url" content="[[++site_url]][[*uri]]">`]]
+    [[*template:in=`5,6`:then=`<meta property="og:site_name" content="V-POISK">
+    <meta property="og:locale" content="ru_RU">`:else=`<meta property="og:type" content="website">
+    <meta property="og:image" content="[[++assets_url]]theme/images/og-image.jpg">
+    <meta property="og:site_name" content="ППЛ - Поиск пропавших людей">`]]
+    
+    <!-- Мета-теги для скриптов -->
+    <meta name="login-url" content="[[~2]]">
+    <meta name="logout-url" content="index.php?id=2&action=logout">
+    <meta name="profile-url" content="[[~3]]">
+    <meta name="site-url" content="[[++site_url]]">
+    <meta name="assets-url" content="[[++assets_url]]">
+    
+    <!-- Технические мета-теги -->
+    <meta name="robots" content="[[*hide_from_menus:is=`1`:then=`noindex`:else=`[[*id:is=`342`:then=`[[!+vpoisk.newsRobots]]`:else=`index`]]`]], follow">
+    <meta name="author" content="ППЛ - Поиск пропавших людей">
+    <meta name="copyright" content="ППЛ - Поиск пропавших людей">
+    <meta name="format-detection" content="telephone=no">
+    <meta name="theme-color" content="#023E8A">
+
+    <!-- Favicon -->
+    <link rel="apple-touch-icon" sizes="180x180" href="[[++assets_url]]theme/css/images/284.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="[[++assets_url]]theme/css/images/32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="[[++assets_url]]theme/css/images/16.png">
+    <link rel="icon" type="image/x-icon" href="[[++assets_url]]theme/css/images/284.png">
+    <link rel="shortcut icon" href="[[++assets_url]]theme/css/images/284.png">
+    <meta name="theme-color" content="#023E8A">
+    
+    <meta name="yandex-verification" content="999c90461193bd18" />
+    
+    [[*id:is=`1`:then=`
+    <link rel="preload" as="image" type="image/webp" href="[[++assets_url]]theme/css/images/hero-search-traveler.webp" media="(max-width: 780px)" fetchpriority="high">
+    <link rel="preload" as="image" type="image/webp" href="[[++assets_url]]images/hero.webp" media="(width > 780px)" fetchpriority="high">
+    `]]
+    <!-- Yandex Maps API -->
+    <script src="[[++assets_url]]theme/js/yandex-maps.js?v=20261214.lazy1" data-api-url="https://api-maps.yandex.ru/2.1/?apikey=[[++yandex_map_api_key]]&lang=ru_RU&load=package.standard" defer></script>
+    
+    <!-- Swiper JS -->
+    <link rel="stylesheet" href="[[++assets_url]]theme/vendor/swiper-11.2.10/swiper-bundle.min.css" />
+    <script src="[[++assets_url]]theme/vendor/swiper-11.2.10/swiper-bundle.min.js"></script>
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="[[++assets_url]]theme/vendor/fontawesome-6.0.0-beta3/css/all.min.css">
+    
+    <!-- Основные стили -->
+    <link rel="stylesheet" href="[[++assets_url]]theme/css/style.css?v=20261231.nav1">
+    <link rel="stylesheet" href="[[++assets_url]]theme/css/report-photos.css?v=1.1">
+
+</head>
+<body>

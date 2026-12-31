@@ -1,0 +1,35 @@
+# MODX supports Friendly URLs via this .htaccess file. You must serve web
+# pages via Apache with mod_rewrite to use this functionality, and you must
+# change the file name from ht.access to .htaccess.
+
+RewriteEngine On
+RewriteBase /
+
+# Prevent rewrite the .well-known directory
+RewriteRule "^\.well-known/" - [L]
+
+# Prevent dot directories (hidden directories like .git)
+RewriteRule "/\.|^\.(?!well-known/)" - [F]
+
+# Разрешить доступ к manager
+RewriteRule ^manager - [L]
+
+# Old news permalinks. Keep inbound queries and redirect in one step.
+RewriteRule ^novosti/novost-1797863303-59d306ef0c/?$ https://v-poisk.ru/novosti/ukraina-otkryla-front-370 [R=301,L]
+RewriteRule ^novosti/novost-1798567228-a14bc3c3ce/?$ https://v-poisk.ru/novosti/obmen-plennymi-407 [R=301,L]
+RewriteRule ^novosti/novost-1798651256-3b2bd57992/?$ https://v-poisk.ru/novosti/350-boytsov-osvobozhdeny-414 [R=301,L]
+
+# WWW to non-WWW redirect
+RewriteCond %{HTTP_HOST} .
+RewriteCond %{HTTP_HOST} ^www.(.*)$ [NC]
+RewriteRule ^(.*)$ https://%1/$1 [R=301,L]
+
+# Force HTTPS
+RewriteCond %{HTTPS} !=on [OR]
+RewriteCond %{SERVER_PORT} !^443
+RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+# Friendly URLs
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^(.*)$ index.php?q=$1 [L,QSA]

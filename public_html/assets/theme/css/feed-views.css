@@ -1,0 +1,275 @@
+/* The only feed layout: photo on the left, stacked on narrow screens. */
+.feed-page .feed-stream { container-type: inline-size; container-name: feed-cards; }
+.feed-page .feed-post-content { display: flex; flex-direction: column; min-width: 0; }
+.feed-page .feed-card-actions { flex-wrap: wrap; }
+.feed-page .feed-post-facts p:last-child { grid-column: auto; }
+.feed-page .feed-gallery { align-self: start; min-width: 0; }
+.feed-page .feed-button { gap: 6px; min-width: 0; padding-inline: 10px; }
+.feed-page .feed-post-description { min-width: 0; }
+.feed-page .feed-post-description p { min-width: 0; }
+
+/* Photo on the left, information on the right. */
+.feed-page .feed-card { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); gap: 18px; }
+.feed-page .feed-post-header {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto auto;
+    align-items: center;
+    margin: 0;
+    padding-bottom: 12px;
+    border-bottom: 1px solid #edf0f4;
+}
+.feed-page .feed-post-avatar { border: 0; border-radius: 0; }
+.feed-page .feed-post-title {
+    min-width: 0;
+    max-width: 100%;
+    font-size: 18px;
+    font-weight: 600;
+    text-wrap: balance;
+}
+.feed-page .feed-post-labels { display: flex; gap: 5px; align-items: center; }
+.feed-page .feed-post-content > :first-child { margin-top: 0; }
+
+@media (max-width: 780px) {
+    .feed-page .feed-post-title { font-size: 16px; }
+}
+
+/* On tight cards keep the labels with the actions, leaving room for the full name. */
+@container feed-cards (max-width: 540px) {
+    .feed-page .feed-post-labels { flex-direction: column; }
+}
+@container feed-cards (max-width: 430px) {
+    .feed-page .feed-post-header {
+        grid-template-columns: auto minmax(0, 1fr) auto;
+        grid-template-rows: auto auto;
+        row-gap: 5px;
+    }
+    .feed-page .feed-post-avatar, .feed-page .feed-post-author { grid-row: 1 / -1; }
+    .feed-page .feed-post-labels, .feed-page .feed-post-tools { grid-column: 3; justify-self: center; margin: 0; }
+}
+@container feed-cards (min-width: 360px) and (max-width: 430px) {
+    .feed-page .feed-post-header:not(:has(.feed-badge-found, .feed-badge-civilian)) {
+        grid-template-columns: auto minmax(0, 1fr) auto auto;
+        grid-template-rows: auto;
+    }
+    .feed-page .feed-post-header:not(:has(.feed-badge-found, .feed-badge-civilian)) .feed-post-tools { grid-column: 4; }
+}
+.feed-page .feed-photo-link { height: 320px; }
+.feed-page .feed-post-content { padding: 0; }
+.feed-page .feed-post-facts { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+
+@container feed-cards (max-width: 520px) {
+    .feed-page .feed-card { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+    .feed-page .feed-photo-link { height: 260px; }
+    .feed-page .feed-post-content { background: #f4f8fc; border-radius: 12px; padding: 14px; }
+}
+
+/* Smaller controls inside feed cards. */
+.feed-page .feed-post-buttons {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 7px;
+    margin-top: auto;
+    padding-top: 8px;
+}
+.feed-page .feed-post-time {
+    color: #91979d;
+    font-size: 12px;
+    line-height: 1;
+    white-space: nowrap;
+    text-align: right;
+}
+.feed-page .feed-post-buttons .feed-button {
+    /* Previous 1fr / 1.65fr split plus 25px for the details link. */
+    flex: 0 1 calc((100% - 7px) / 2.65 + 25px);
+    min-width: max-content;
+    min-height: 36px;
+    padding: 7px 10px;
+    gap: 6px;
+    border-radius: 8px;
+    font-size: 13px;
+    line-height: 1.3;
+}
+.feed-page .feed-gallery__arrow {
+    width: 30px;
+    height: 50px;
+    border-radius: 0 8px 8px 0;
+    background: rgba(2, 35, 74, .45);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, .12);
+    font-size: 15px;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, .35);
+    transition: background-color .2s ease;
+}
+.feed-page .feed-gallery__arrow--next { border-radius: 8px 0 0 8px; }
+.feed-page .feed-gallery__arrow:hover { width: 30px; background: rgba(255, 109, 0, .88); }
+.feed-page .feed-gallery__zoom-hint {
+    left: 8px;
+    bottom: 8px;
+    gap: 4px;
+    padding: 4px 6px;
+    border-radius: 6px;
+    background: rgba(2, 35, 74, .58);
+    font-size: 10px;
+    line-height: 1.3;
+}
+.feed-page .feed-gallery__count {
+    right: 8px;
+    bottom: 8px;
+    padding: 3px 6px;
+    border-radius: 6px;
+    background: rgba(2, 35, 74, .58);
+    font-size: 10px;
+    line-height: 1.4;
+}
+@media (max-width: 520px) {
+    .feed-page .feed-post-time { font-size: 11px; }
+}
+@media (max-width: 780px) {
+    .feed-page .feed-post-buttons .feed-button { min-height: 40px; }
+    .feed-page .feed-gallery__arrow,
+    .feed-page .feed-gallery__arrow:hover { width: 32px; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .feed-page .feed-gallery__arrow { transition: none; }
+}
+/* Tablet: the sidebar needs a grid area as tall as the feed to stick. */
+@media (min-width: 781px) and (max-width: 1200px) {
+    .feed-page .feed-layout { grid-template-rows: auto auto; }
+    .feed-page .feed-sidebar {
+        grid-column: 1;
+        grid-row: 1 / span 2;
+        position: sticky;
+        top: calc(16px + var(--ticker-stack-offset, 0px));
+        align-self: start;
+    }
+    body:has(header.site-header:not(.is-hidden)) .feed-page .feed-sidebar {
+        top: calc(116px + var(--ticker-stack-offset, 0px));
+    }
+    .feed-page .feed-stream { grid-column: 2; grid-row: 1; }
+    .feed-page .feed-support { grid-column: 2; grid-row: 2; }
+}
+/* Feed switch: two options for guests, three when signed in. */
+.feed-page .feed-tabs {
+    gap: 2px;
+    padding: 4px;
+    border: 0;
+    border-radius: 14px;
+    background: #e5ebf3;
+}
+.feed-page .feed-tab {
+    min-width: max-content;
+    gap: 5px;
+    padding: 6px 8px;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 600;
+    transition: background-color .18s ease, color .18s ease, box-shadow .18s ease;
+}
+.feed-page .feed-tab[data-tab="saved"] { flex-grow: 1.6; }
+.feed-page .feed-tab::after { content: none; }
+.feed-page .feed-tab:hover { background: rgba(255, 255, 255, .48); }
+.feed-page .feed-tab.active {
+    color: var(--feed-accent);
+    background: #fff;
+    box-shadow: 0 2px 5px rgba(30, 58, 91, .12), 0 1px 2px rgba(30, 58, 91, .06);
+}
+@media (min-width: 781px) {
+    .feed-page .feed-tab { min-height: 38px; padding-inline: 4px; gap: 3px; }
+    .feed-page .feed-tabs:has([data-tab="my"]) .feed-tab[data-tab="saved"] { flex-grow: 2.2; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .feed-page .feed-tab { transition: none; }
+}
+
+/* Category menu: rounded outline icons shared by desktop and mobile. */
+.feed-search svg { flex: none; }
+.feed-categories button { gap: 12px; padding-inline: 13px; }
+.feed-categories button svg { flex: none; color: var(--feed-ink); }
+.feed-categories button.is-active svg { color: inherit; }
+@media (prefers-reduced-motion: no-preference) {
+    .feed-categories button { transition: color .14s, background-color .14s; }
+}
+@media (max-width: 520px) {
+    .feed-categories button { min-height: 44px; gap: 8px; padding-inline: 10px; }
+}
+@media (max-width: 359px) {
+    .feed-categories button { gap: 6px; padding-inline: 5px; }
+}
+
+/* Card actions and filter controls use the same outline as the category menu. */
+.feed-page .feed-post-tools svg,
+.feed-page .feed-mobile-filters svg { flex: none; }
+.feed-page [data-feed-save][aria-pressed="true"] svg path { fill-opacity: 1; }
+.feed-page .feed-picker-trigger::after {
+    right: 0;
+    top: 50%;
+    width: 16px;
+    height: 16px;
+    border: 0;
+    transform: translateY(-50%);
+    background: center / contain no-repeat var(--filter-chevron);
+}
+
+/* Both pickers use this dialog outside .feed-page. */
+.feed-picker__head [data-close] {
+    display: grid;
+    place-items: center;
+    padding: 0;
+}
+
+/* Feed help: a single panel with two full-width actions at every breakpoint. */
+.feed-page .feed-support.feed-panel {
+    display: block;
+    padding: 0;
+    border-color: #e9eef4;
+    border-radius: 18px;
+    box-shadow: 0 8px 24px #2545650b;
+}
+.feed-page .feed-support-action {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    width: 100%;
+    min-height: 55px;
+    padding: 0 12px;
+    border: 0;
+    background: transparent;
+    color: var(--feed-ink);
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 19px;
+    letter-spacing: -.12px;
+    text-align: left;
+}
+.feed-support .feed-support-action:focus-visible { outline-offset: -4px; border-radius: 14px; }
+.feed-support-icon {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 32px;
+    height: 32px;
+    border-radius: 11px;
+    background: #ebf3fb;
+}
+.feed-support [data-feed-contact] .feed-support-icon { color: var(--feed-accent); background: #fff1e5; }
+.feed-support-arrow { flex: none; margin-left: auto; }
+.feed-support summary.feed-support-action { position: relative; padding-top: 1px; }
+.feed-support summary::before {
+    content: "";
+    position: absolute;
+    inset: 0 12px auto;
+    height: 1px;
+    background: #e4eaf1;
+}
+.feed-support details[open] .feed-support-arrow { transform: rotate(90deg); }
+.feed-support .feed-help-content { margin: 0 12px; padding: 13px 1px; border-color: #e4eaf1; }
+.feed-support .feed-help-content p { margin-top: 0; color: #495e71; line-height: 1.52; }
+.feed-support .feed-help-content p + p { margin-top: 10px; }
+@media (hover: hover) {
+    .feed-support .feed-support-action:hover { color: var(--feed-accent); }
+}
+@media (prefers-reduced-motion: no-preference) {
+    .feed-support-action { transition: color .15s; }
+    .feed-support-arrow { transition: transform .16s ease; }
+}

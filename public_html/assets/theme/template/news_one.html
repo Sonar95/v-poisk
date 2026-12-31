@@ -1,0 +1,20 @@
+[[$head]]
+<link rel="stylesheet" href="[[++assets_url]]theme/css/news.css?v=20261231.sheet1">
+<button class="ticker-restore" type="button" aria-label="Вернуть бегущую строку" title="Вернуть бегущую строку">&#8634;</button>
+<div class="ticker-slot">
+    <div class="ticker">
+        <div class="ticker-content" style="--ticker-duration: [[++ticker_speed:default=`42`]]s;">
+            <span data-ticker-text>[[++ticker_text:default=`⚠️ ВАЖНАЯ ИНФОРМАЦИЯ: Если вы видели человека с ориентировки, немедленно сообщите 112 · 📢 Новые методы поиска | Волонтеры требуются в каждый регион · 🆘 Будьте внимательны, каждая минута на счету`:htmlent]]</span>
+        </div>
+        <button class="ticker-close" type="button" aria-label="Закрыть бегущую строку" title="Закрыть">&times;</button>
+    </div>
+</div>
+
+[[$header]]
+<main class="container portal-news">
+    <nav aria-label="Хлебные крошки"><a href="[[~1]]">Главная</a> / <a href="[[~342]]">Новости</a> / <span aria-current="page">[[*pagetitle:htmlent]]</span></nav>
+    [[!VpoiskNews? &articlePage=`1`]]
+    <a class="portal-news__back" href="[[~342]]">← Все новости</a>
+    <script src="[[++assets_url]]theme/js/news.js?v=20261231.sheet1" defer></script>
+</main>
+[[$footer]]

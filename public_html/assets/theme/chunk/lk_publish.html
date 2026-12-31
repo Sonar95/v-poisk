@@ -1,0 +1,550 @@
+<div id="tab-publish" class="lk-tab">
+    <div class="lk-card">
+        <h3><i class="fas fa-plus-circle"></i> Создание ориентировки</h3>
+        
+        <form id="publishForm" enctype="multipart/form-data">
+            <input type="hidden" name="action" value="create_missing">
+            
+            <!-- Выбор категории -->
+            <div class="form-group">
+                <label>Категория *</label>
+                <select id="publishType" name="type" required>
+                    <option value="">-- Выберите категорию --</option>
+                    <option value="svo">Пропавшие на СВО</option>
+                    <option value="children">Пропавшие дети</option>
+                    <option value="civilian">Пропавшие гражданские</option>
+                </select>
+            </div>
+            
+            <!-- ===== ФОРМА ДЛЯ ВОЕННЫХ (СВО) ===== -->
+            <div id="militaryForm" style="display:none;">
+                <h4>Данные пропавшего</h4>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>ФИО *</label>
+                        <input type="text" id="mil_full_name" name="full_name" placeholder="Иванов Иван Иванович" maxlength="200">
+                        <span class="char-counter"><span class="count">0</span>/200</span>
+                    </div>
+                    <div class="form-group">
+                        <label>Дата рождения</label>
+                        <input type="date" id="mil_birth_date" name="birth_date">
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Воинская часть</label>
+                        <input type="text" id="mil_unit" name="military_unit" placeholder="Номер части" maxlength="200">
+                        <span class="char-counter"><span class="count">0</span>/200</span>
+                    </div>
+                    <div class="form-group">
+                        <label>Позывной</label>
+                        <input type="text" id="mil_call_sign" name="call_sign" placeholder="Позывной" maxlength="200">
+                        <span class="char-counter"><span class="count">0</span>/200</span>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Дата последней связи</label>
+                        <input type="date" id="mil_last_contact" name="last_contact_date">
+                    </div>
+                    <div class="form-group">
+                        <label>Без вести пропавший с</label>
+                        <input type="date" id="mil_missing_since" name="missing_since_date">
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Род войск</label>
+                        <input type="text" id="mil_troop_type" name="troop_type" placeholder="Род войск" maxlength="200">
+                        <span class="char-counter"><span class="count">0</span>/200</span>
+                    </div>
+                    <div class="form-group">
+                        <label>Направление пропажи</label>
+                        <select id="mil_direction" name="direction">
+                            <option value="">-- Выберите направление --</option>
+                            <option value="Белгородская область">Белгородская область</option>
+                            <option value="Брянская область">Брянская область</option>
+                            <option value="Курская область">Курская область</option>
+                            <option value="Сумская область">Сумская область</option>
+                            <option value="Харьковская область">Харьковская область</option>
+                            <option value="Луганская область (ЛНР)">Луганская область (ЛНР)</option>
+                            <option value="Донецкая область (ДНР)">Донецкая область (ДНР)</option>
+                            <option value="Днепропетровская область">Днепропетровская область</option>
+                            <option value="Запорожская область">Запорожская область</option>
+                            <option value="Херсонская область">Херсонская область</option>
+                            <option value="Николаевская область">Николаевская область</option>
+                            <option value="Черниговская область">Черниговская область</option>
+                            <option value="Крым">Крым</option>
+                            <option value="Другой регион">Другой регион</option>
+                            <option value="Регион неизвестен">Регион неизвестен</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <!-- Карта для выбора места -->
+                <!-- <div class="form-group">
+                    <label>Место пропажи на карте</label>
+                    <div id="militaryMap" style="height: 300px; border-radius: 12px; margin-bottom: 10px;"></div>
+                    <div style="display: flex; gap: 10px; margin-top: 10px;">
+                        <input type="text" id="mil_coordinates" name="coordinates" placeholder="Координаты (выберите на карте)" readonly style="flex: 1; padding: 10px; border: 1px solid #ddd; border-radius: 8px;">
+                        <button type="button" id="clearMilCoords" class="btn btn-secondary" style="padding: 10px 16px; white-space: nowrap;">
+                            <i class="fas fa-times"></i> Удалить точку
+                        </button>
+                    </div>
+                </div> -->
+                <div class="form-group">
+                    <label>Приметы</label>
+                    <textarea id="mil_features" name="features" rows="2" placeholder="Рост, вес, цвет волос, глаз..." maxlength="1000"></textarea>
+                    <span class="char-counter"><span class="count">0</span>/1000</span>
+                </div>
+                <div class="form-group">
+                    <label>Особые приметы</label>
+                    <textarea id="mil_special_features" name="special_features" rows="2" placeholder="Родинки, шрамы, тату..." maxlength="1000"></textarea>
+                    <span class="char-counter"><span class="count">0</span>/1000</span>
+                </div>
+                <div class="form-group">
+                    <label>Гражданство</label>
+                    <input type="text" id="mil_citizenship" name="citizenship" placeholder="Россия" maxlength="200">
+                    <span class="char-counter"><span class="count">0</span>/200</span>
+                </div>
+                <div class="form-group">
+                    <label>Описание обстоятельств</label>
+                    <textarea id="mil_description" name="description_full" rows="3" placeholder="Подробное описание..." maxlength="1000"></textarea>
+                    <span class="char-counter"><span class="count">0</span>/1000</span>
+                </div>
+            </div>
+            
+            <!-- ===== ФОРМА ДЛЯ ДЕТЕЙ И ГРАЖДАНСКИХ ===== -->
+            <div id="civilForm" style="display:none;">
+                <h4>Основные данные</h4>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>ФИО *</label>
+                        <input type="text" id="civ_full_name" name="full_name" placeholder="Иванов Иван Иванович" maxlength="200">
+                        <span class="char-counter"><span class="count">0</span>/200</span>
+                    </div>
+                    <div class="form-group">
+                        <label>Дата рождения</label>
+                        <input type="date" id="civ_birth_date" name="birth_date">
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Дата пропажи *</label>
+                        <input type="date" id="civ_missing_date" name="missing_date">
+                    </div>
+                    <div class="form-group">
+                        <label>Город пропажи *</label>
+                        <input type="text" id="civ_city" name="city" placeholder="Город" maxlength="200">
+                        <span class="char-counter"><span class="count">0</span>/200</span>
+                    </div>
+                </div>
+                
+                <!-- Карта -->
+                <div class="form-group">
+                    <label>Место пропажи на карте</label>
+                    <div id="civilMap" style="height: 300px; border-radius: 12px; margin-bottom: 10px;"></div>
+                    <div style="display: flex; gap: 10px; margin-top: 10px;">
+                        <input type="text" id="civ_coordinates" name="coordinates" placeholder="Координаты (выберите на карте)" readonly style="flex: 1; padding: 10px; border: 1px solid #ddd; border-radius: 8px;">
+                        <button type="button" id="clearCivCoords" class="btn btn-secondary" style="padding: 10px 16px; white-space: nowrap;">
+                            <i class="fas fa-times"></i> Удалить точку
+                        </button>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Приметы *</label>
+                        <textarea id="civ_features" name="features" rows="2" placeholder="Рост, вес, цвет волос, глаз..." maxlength="1000"></textarea>
+                        <span class="char-counter"><span class="count">0</span>/1000</span>
+                    </div>
+                    <div class="form-group">
+                        <label>Особые приметы</label>
+                        <textarea id="civ_special_features" name="special_features" rows="2" placeholder="Родинки, шрамы, тату..." maxlength="1000"></textarea>
+                        <span class="char-counter"><span class="count">0</span>/1000</span>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Был одет</label>
+                        <textarea id="civ_clothing" name="clothing" rows="2" placeholder="Во что был одет..." maxlength="1000"></textarea>
+                        <span class="char-counter"><span class="count">0</span>/1000</span>
+                    </div>
+                    <div class="form-group">
+                        <label>Гражданство</label>
+                        <input type="text" id="civ_citizenship" name="citizenship" placeholder="Россия" maxlength="200">
+                        <span class="char-counter"><span class="count">0</span>/200</span>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Описание обстоятельств</label>
+                    <textarea id="civ_description" name="description_full" rows="3" placeholder="Подробное описание..." maxlength="1000"></textarea>
+                    <span class="char-counter"><span class="count">0</span>/1000</span>
+                </div>
+            </div>
+            
+            <!-- Загрузка фото -->
+            <div class="form-group">
+                <label for="photo">Фотографии</label>
+                <div class="report-photo-editor" id="publishPhotoEditor" data-max="12">
+                    <input class="rpe-input" type="file" id="photo" name="photos[]" accept="image/jpeg,image/png,image/webp,image/gif" multiple>
+                    <div class="rpe-drop">
+                        <div class="rpe-drop__text"><strong>Перетащите фотографии сюда</strong><span>или добавьте их с устройства</span></div>
+                        <button class="rpe-add" type="button">+ Добавить фото</button>
+                    </div>
+                    <div class="rpe-meta"><span>Меняйте порядок перетаскиванием. Первое фото — главное.</span><span class="rpe-count">0 из 12</span></div>
+                    <div class="rpe-list"></div>
+                </div>
+            </div>
+            
+            <button type="submit" class="btn btn-primary" id="submitPublish">Опубликовать заявку</button>
+            <div id="publishMessage" class="form-message"></div>
+        </form>
+    </div>
+</div>
+
+<!--script>
+
+console.log('=== DEBUG ===');
+console.log('publishType element:', document.getElementById('publishType'));
+console.log('militaryForm element:', document.getElementById('militaryForm'));
+console.log('civilForm element:', document.getElementById('civilForm'));
+console.log('Selected value:', document.getElementById('publishType').value);
+
+// ========== СЧЕТЧИКИ СИМВОЛОВ ==========
+function initCharCounters() {
+    document.querySelectorAll('#militaryForm input[maxlength], #militaryForm textarea[maxlength], #civilForm input[maxlength], #civilForm textarea[maxlength]').forEach(function(field) {
+        var maxLength = parseInt(field.getAttribute('maxlength'));
+        var counter = field.parentNode.querySelector('.char-counter');
+        if (!counter) return;
+        
+        function updateCounter() {
+            var length = field.value.length;
+            var countSpan = counter.querySelector('.count');
+            if (countSpan) {
+                countSpan.textContent = length;
+            }
+            if (length > maxLength * 0.9) {
+                counter.classList.add('warning');
+            } else {
+                counter.classList.remove('warning');
+            }
+        }
+        
+        field.addEventListener('input', updateCounter);
+        updateCounter();
+    });
+}
+
+// ========== КАРТЫ ==========
+var militaryMap = null;
+var civilMap = null;
+var militaryPlacemark = null;
+var civilPlacemark = null;
+
+function initMilitaryMap() {
+    // Уничтожаем старую карту если есть
+    if (militaryMap) {
+        try {
+            militaryMap.destroy();
+        } catch(e) {}
+        militaryMap = null;
+    }
+    
+    var container = document.getElementById('militaryMap');
+    if (!container) {
+        console.error('Container militaryMap not found');
+        return;
+    }
+    
+    // Проверяем, что контейнер видимый
+    var isVisible = container.offsetParent !== null || container.style.display !== 'none';
+    if (!isVisible) {
+        console.log('Military map container is hidden, skipping init');
+        return;
+    }
+    
+    // Очищаем контейнер
+    container.innerHTML = '';
+    container.style.height = '300px';
+    container.style.border = '1px solid #ddd';
+    container.style.borderRadius = '12px';
+    container.style.marginBottom = '10px';
+    
+    // Проверяем наличие API
+    window.loadYandexMaps().then(function (ymaps) {
+        if (!container.getClientRects().length || militaryMap) return;
+        try {
+            militaryMap = new ymaps.Map(container, {
+                center: [55.751574, 37.573856],
+                zoom: 10,
+                controls: ['zoomControl']
+            });
+            
+            militaryMap.events.add('click', function(e) {
+                var coords = e.get('coords');
+                if (militaryPlacemark) {
+                    militaryMap.geoObjects.remove(militaryPlacemark);
+                }
+                militaryPlacemark = new ymaps.Placemark(coords, {}, { 
+                    preset: 'islands#redCircleIcon' 
+                });
+                militaryMap.geoObjects.add(militaryPlacemark);
+                var coordsInput = document.getElementById('mil_coordinates');
+                if (coordsInput) {
+                    coordsInput.value = coords[0].toFixed(6) + ', ' + coords[1].toFixed(6);
+                }
+            });
+            
+            console.log('Military map initialized successfully');
+        } catch(e) {
+            console.error('Military map error:', e);
+        }
+    }).catch(function () {
+        container.textContent = 'Не удалось загрузить карту. Выберите категорию повторно.';
+    });
+}
+
+function initCivilMap() {
+    if (civilMap) {
+        try {
+            civilMap.destroy();
+        } catch(e) {}
+        civilMap = null;
+    }
+    
+    var container = document.getElementById('civilMap');
+    if (!container) {
+        console.error('Container civilMap not found');
+        return;
+    }
+    
+    container.innerHTML = '';
+    container.style.height = '300px';
+    container.style.border = '1px solid #ddd';
+    container.style.borderRadius = '12px';
+    container.style.marginBottom = '10px';
+    
+    window.loadYandexMaps().then(function (ymaps) {
+        if (!container.getClientRects().length || civilMap) return;
+        try {
+            civilMap = new ymaps.Map(container, {
+                center: [55.751574, 37.573856],
+                zoom: 10,
+                controls: ['zoomControl']
+            });
+            
+            civilMap.events.add('click', function(e) {
+                var coords = e.get('coords');
+                if (civilPlacemark) {
+                    civilMap.geoObjects.remove(civilPlacemark);
+                }
+                civilPlacemark = new ymaps.Placemark(coords, {}, { 
+                    preset: 'islands#redCircleIcon' 
+                });
+                civilMap.geoObjects.add(civilPlacemark);
+                var coordsInput = document.getElementById('civ_coordinates');
+                if (coordsInput) {
+                    coordsInput.value = coords[0].toFixed(6) + ', ' + coords[1].toFixed(6);
+                }
+            });
+            
+            console.log('Civil map initialized successfully');
+        } catch(e) {
+            console.error('Civil map error:', e);
+        }
+    }).catch(function () {
+        container.textContent = 'Не удалось загрузить карту. Выберите категорию повторно.';
+    });
+}
+
+// ========== ОБРАБОТКА КНОПОК УДАЛЕНИЯ ТОЧЕК ==========
+document.addEventListener('DOMContentLoaded', function() {
+    var clearMilCoords = document.getElementById('clearMilCoords');
+    if (clearMilCoords) {
+        clearMilCoords.addEventListener('click', function() {
+            document.getElementById('mil_coordinates').value = '';
+            if (militaryPlacemark && militaryMap) {
+                militaryMap.geoObjects.remove(militaryPlacemark);
+                militaryPlacemark = null;
+            }
+        });
+    }
+    
+    var clearCivCoords = document.getElementById('clearCivCoords');
+    if (clearCivCoords) {
+        clearCivCoords.addEventListener('click', function() {
+            document.getElementById('civ_coordinates').value = '';
+            if (civilPlacemark && civilMap) {
+                civilMap.geoObjects.remove(civilPlacemark);
+                civilPlacemark = null;
+            }
+        });
+    }
+});
+
+// ========== ГЛАВНЫЙ ОБРАБОТЧИК ВЫБОРА КАТЕГОРИИ ==========
+document.addEventListener('DOMContentLoaded', function() {
+    console.log('=== INITIALIZATION ===');
+    
+    var publishType = document.getElementById('publishType');
+    var militaryForm = document.getElementById('militaryForm');
+    var civilForm = document.getElementById('civilForm');
+    
+    if (!publishType) {
+        console.error('publishType not found!');
+        return;
+    }
+    
+    function resetAllForms() {
+        if (militaryForm) {
+            // Удаляем инлайн-стиль полностью
+            militaryForm.style.display = 'none';
+            militaryForm.style.visibility = '';
+            militaryForm.style.opacity = '';
+        }
+        if (civilForm) {
+            civilForm.style.display = 'none';
+            civilForm.style.visibility = '';
+            civilForm.style.opacity = '';
+        }
+        console.log('All forms hidden');
+    }
+    
+    function showMilitaryForm(show) {
+        if (!militaryForm) return;
+        if (show) {
+            // ВАЖНО: удаляем атрибут style полностью
+            militaryForm.removeAttribute('style');
+            // Затем устанавливаем нужные стили
+            militaryForm.style.display = 'block';
+            militaryForm.style.visibility = 'visible';
+            militaryForm.style.opacity = '1';
+            console.log('Military form displayed');
+            console.log('militaryForm.style.display:', militaryForm.style.display);
+        } else {
+            militaryForm.style.display = 'none';
+            militaryForm.style.visibility = '';
+            militaryForm.style.opacity = '';
+        }
+    }
+    
+    function showCivilForm(show) {
+        if (!civilForm) return;
+        if (show) {
+            // ВАЖНО: удаляем атрибут style полностью
+            civilForm.removeAttribute('style');
+            // Затем устанавливаем нужные стили
+            civilForm.style.display = 'block';
+            civilForm.style.visibility = 'visible';
+            civilForm.style.opacity = '1';
+            console.log('Civil form displayed');
+        } else {
+            civilForm.style.display = 'none';
+            civilForm.style.visibility = '';
+            civilForm.style.opacity = '';
+        }
+    }
+    
+    // Обработчик изменения категории
+    publishType.addEventListener('change', function() {
+        var type = this.value;
+        console.log('=== CATEGORY CHANGED ===', type);
+        
+        // Сначала скрываем все
+        resetAllForms();
+        
+        if (type === 'svo') {
+            showMilitaryForm(true);
+            // Инициализация карты...
+        } else if (type === 'children' || type === 'civilian') {
+            showCivilForm(true);
+            // Инициализация карты...
+        }
+    });
+    
+    // Если уже выбрано значение - применяем
+    if (publishType.value) {
+        console.log('Initial value:', publishType.value);
+        // Запускаем событие
+        var event = new Event('change');
+        publishType.dispatchEvent(event);
+    }
+});
+
+// ========== ОТПРАВКА ФОРМЫ ==========
+document.addEventListener('DOMContentLoaded', function() {
+    var publishForm = document.getElementById('publishForm');
+    var submitBtn = document.getElementById('submitPublish');
+    var isSubmitting = false;
+    
+    if (publishForm) {
+        publishForm.addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            if (isSubmitting) {
+                showPublishMessage('Подождите, запрос уже обрабатывается...', 'error');
+                return;
+            }
+            
+            var type = document.getElementById('publishType').value;
+            if (!type) {
+                showPublishMessage('Выберите категорию', 'error');
+                return;
+            }
+            
+            var formData = new FormData(this);
+            var fullName = formData.get('full_name');
+            
+            if (!fullName) {
+                showPublishMessage('Заполните ФИО', 'error');
+                return;
+            }
+            
+            isSubmitting = true;
+            if (submitBtn) {
+                submitBtn.disabled = true;
+                submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Отправка...';
+            }
+            
+            try {
+                var response = await fetch(window.location.href, {
+                    method: 'POST',
+                    headers: { 'X-Requested-With': 'XMLHttpRequest' },
+                    body: formData
+                });
+                var result = await response.json();
+                showPublishMessage(result.message, result.success ? 'success' : 'error');
+                if (result.success) {
+                    localStorage.setItem('activeTab', 'objects');
+                    sessionStorage.setItem('forceObjectsTab', 'true');
+                    setTimeout(function() {
+                        location.reload();
+                    }, 1500);
+                }
+            } catch (error) {
+                showPublishMessage('Ошибка соединения: ' + error.message, 'error');
+                console.error('Submit error:', error);
+            } finally {
+                if (submitBtn) {
+                    isSubmitting = false;
+                    submitBtn.disabled = false;
+                    submitBtn.innerHTML = 'Опубликовать заявку';
+                }
+            }
+        });
+    }
+});
+
+function showPublishMessage(msg, type) {
+    var msgDiv = document.getElementById('publishMessage');
+    if (msgDiv) {
+        msgDiv.className = 'form-message ' + type;
+        msgDiv.innerHTML = msg;
+        setTimeout(function() {
+            msgDiv.className = 'form-message';
+            msgDiv.innerHTML = '';
+        }, 5000);
+    }
+}
+</script-->

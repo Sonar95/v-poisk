@@ -1,0 +1,46 @@
+<div class="swiper-slide">
+    <a href="[[++base_url]][[+uri]]" class="missing-card">
+        <div class="missing-card__media">
+            <img class="missing-card__backdrop" src="[[+tv.photo:default=`[[++assets_url]]images/i1.webp`:VpoiskWebp:htmlent]]" alt="" loading="lazy" decoding="async" aria-hidden="true">
+            <img class="missing-card__photo" src="[[+tv.photo:default=`[[++assets_url]]images/i1.webp`:VpoiskWebp:htmlent]]" alt="[[+tv.full_name:default=`[[+pagetitle]]`]]" loading="lazy" decoding="async">
+            [[#[[#[[+id]].parent]].parent:is=`5`:then=`
+                <span class="category-badge category-svo">СВО</span>
+            `:else=`
+                [[#[[#[[+id]].parent]].parent:is=`6`:then=`
+                    <span class="category-badge category-children">Дети</span>
+                `:else=`
+                    [[#[[#[[+id]].parent]].parent:is=`25`:then=`
+                        <span class="category-badge category-civilian">Гражданские</span>
+                    `:else=``]]
+                `]]
+            `]]
+        </div>
+
+        <div class="missing-card__content">
+            <div>
+                <h3>[[+tv.full_name:default=`[[+pagetitle]]`]]</h3>
+                [[+tv.call_sign:notempty=`<p class="missing-card__callsign">Позывной: [[+tv.call_sign]]</p>`]]
+            </div>
+
+            <div class="missing-card__facts">
+                [[+tv.direction:notempty=`
+                    <p><i class="fas fa-map-marker-alt" aria-hidden="true"></i><span>[[+tv.direction]]</span></p>
+                `]]
+                [[+tv.missing_since_date:notempty=`
+                    <p><i class="far fa-calendar-alt" aria-hidden="true"></i><span>Пропал(а) [[+tv.missing_since_date:date=`%d.%m.%Y`]]</span></p>
+                `:else=`
+                    [[+tv.missing_date:notempty=`
+                        <p><i class="far fa-calendar-alt" aria-hidden="true"></i><span>Пропал(а) [[+tv.missing_date:date=`%d.%m.%Y`]]</span></p>
+                    `]]
+                `]]
+                [[+tv.birth_date:notempty=`
+                    <p><i class="far fa-user" aria-hidden="true"></i><span>Дата рождения: [[+tv.birth_date:date=`%d.%m.%Y`]]</span></p>
+                `]]
+            </div>
+
+            [[+tv.features:notempty=`<p class="missing-card__description">[[+tv.features]]</p>`]]
+
+            <span class="missing-card__more">Открыть объявление <i class="fas fa-arrow-right" aria-hidden="true"></i></span>
+        </div>
+    </a>
+</div>

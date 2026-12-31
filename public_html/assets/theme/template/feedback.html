@@ -1,0 +1,48 @@
+[[$head]]
+<link rel="stylesheet" href="[[++assets_url]]theme/css/feedback.css?v=2">
+[[$header]]
+
+<main class="container feedback-page">
+    <nav class="feedback-breadcrumb" aria-label="Хлебные крошки"><a href="[[~1]]">Главная</a> / <span aria-current="page">Обратная связь</span></nav>
+    <h1>Обратная связь</h1>
+    <p class="feedback-intro">Найдите подсказку или напишите команде проекта.</p>
+    <div class="feedback-grid">
+        <aside class="feedback-panel feedback-guide" aria-labelledby="feedbackGuide">
+            <h2 id="feedbackGuide">Если вопрос о карточке</h2>
+            <ul>
+                <li><strong>Укажите, о ком речь</strong><p>Приложите ссылку на карточку или укажите ФИО.</p></li>
+                <li><strong>Опишите, что нужно изменить</strong><p>Напишите, где ошибка или какие сведения появились.</p></li>
+                <li><strong>Приложите файл, если он поможет</strong><p>Добавьте фото или документ к обращению.</p></li>
+            </ul>
+            <div class="feedback-email"><i class="fas fa-envelope" aria-hidden="true"></i><div>Можно написать на почту<br><a href="mailto:support@v-poisk.ru">support@v-poisk.ru</a></div></div>
+        </aside>
+        <section class="feedback-panel" aria-labelledby="feedbackTitle">
+            <h2 id="feedbackTitle">Написать нам</h2>
+            <form id="feedbackForm" action="[[++assets_url]]theme/feedback-handler.php" method="post" enctype="multipart/form-data">
+                <label>Ваше имя<input name="name" autocomplete="name" maxlength="100" placeholder="Например, Алексей" required></label>
+                <label>Электронная почта<input type="email" name="email" autocomplete="email" maxlength="254" placeholder="Например, example@mail.ru" required></label>
+                <label class="feedback-wide">Тема обращения<select name="topic" required>
+                    <option value="">Выберите тему из списка</option>
+                    <option value="card">Публикация или исправление карточки</option>
+                    <option value="found">Передать сведения о человеке</option>
+                    <option value="technical">Проблема со входом в аккаунт</option>
+                    <option value="news">Предложить новость</option>
+                    <option value="cooperation">Предложение о сотрудничестве</option>
+                    <option value="other">Другое обращение</option>
+                </select></label>
+                <label class="feedback-wide">Сообщение<textarea name="message" rows="5" maxlength="5000" placeholder="Опишите ваш вопрос или ситуацию" required></textarea></label>
+                <div class="feedback-wide"><label class="feedback-file"><i class="fas fa-paperclip" aria-hidden="true"></i> Прикрепить файл<input type="file" name="attachment" accept=".jpg,.jpeg,.png,.webp,.pdf"></label><small id="feedbackFileName">JPG, PNG, WebP или PDF до 5 МБ</small></div>
+                <div class="feedback-wide feedback-captcha">
+                    <label>Код с картинки<input name="captcha" inputmode="numeric" autocomplete="off" pattern="[0-9]{5}" maxlength="5" required></label>
+                    <img id="feedbackCaptcha" src="[[++assets_url]]theme/feedback-handler.php" width="136" height="46" alt="Пять цифр для проверки">
+                    <button id="feedbackCaptchaRefresh" type="button" class="feedback-refresh" aria-label="Обновить код"><i class="fas fa-sync-alt" aria-hidden="true"></i></button>
+                </div>
+                <label class="feedback-wide feedback-consent"><input type="checkbox" name="consent" value="1" required><span>Согласен на <a href="/assets/theme/legal/personal-data-policy.html" target="_blank" rel="noopener">обработку персональных данных</a></span></label>
+                <div class="feedback-wide"><button class="feedback-submit" type="submit">Отправить сообщение</button><p id="feedbackResult" role="status" aria-live="polite"></p></div>
+                <noscript><p class="feedback-wide">Для отправки формы включите JavaScript или напишите на указанную почту.</p></noscript>
+            </form>
+        </section>
+    </div>
+</main>
+<script src="[[++assets_url]]theme/js/feedback.js?v=2" defer></script>
+[[$footer]]

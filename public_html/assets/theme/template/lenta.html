@@ -1,0 +1,201 @@
+[[$head?]]
+<link rel="stylesheet" href="[[++assets_url]]theme/css/feed-views.css?v=20261226.timealign1">
+<link rel="stylesheet" href="[[++assets_url]]theme/css/filter-panel.css?v=20261222.1">
+<button class="ticker-restore" type="button" aria-label="Вернуть бегущую строку" title="Вернуть бегущую строку">&#8634;</button>
+<div class="ticker-slot">
+    <div class="ticker">
+        <div class="ticker-content" style="--ticker-duration: [[++ticker_speed:default=`42`]]s;">
+            <span data-ticker-text>[[++ticker_text:default=`⚠️ ВАЖНАЯ ИНФОРМАЦИЯ: Если вы видели человека с ориентировки, немедленно сообщите 112 · 📢 Новые методы поиска | Волонтеры требуются в каждый регион · 🆘 Будьте внимательны, каждая минута на счету`:htmlent]]</span>
+        </div>
+        <button class="ticker-close" type="button" aria-label="Закрыть бегущую строку" title="Закрыть">&times;</button>
+    </div>
+</div>
+
+[[$header?]]
+
+<main class="feed-page container" id="feedPage" data-user-id="[[!+modx.user.id]]">
+    <div class="feed-page-heading">
+        <h1>Лента пропавших</h1>
+        <button type="button" id="feedToggleFilters" class="feed-mobile-filters" aria-controls="feedSidebar" aria-expanded="false" aria-label="Поиск и фильтры" hidden><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h2.5 M10.5 7H21 M3 17h10.5 M18.5 17H21"/><g fill="currentColor" fill-opacity=".11"><circle cx="8" cy="7" r="2.5"/><circle cx="16" cy="17" r="2.5"/></g></svg> Фильтры</button>
+        <script>
+        (function () {
+            var page = document.getElementById('feedPage');
+            var button = document.getElementById('feedToggleFilters');
+            function setOpen(open) {
+                page.classList.toggle('feed-filters-collapsed', !open);
+                button.setAttribute('aria-expanded', String(open));
+            }
+            setOpen(location.hash === '#feedSearch');
+            button.addEventListener('click', function () {
+                setOpen(page.classList.contains('feed-filters-collapsed'));
+            });
+            button.hidden = false;
+        })();
+        </script>
+        <div class="feed-tabs" role="group" aria-label="Выбор ленты">
+            <button type="button" class="feed-tab active" data-tab="all" aria-pressed="true">Все</button>
+            <button type="button" class="feed-tab" data-tab="saved" aria-pressed="false">Сохранённые <span id="feedSavedCount" class="feed-tab-count" hidden>0</span></button>
+            [[!+modx.user.id:isloggedin:is=`1`:then=`
+            <button type="button" class="feed-tab" data-tab="my" aria-pressed="false">Мои</button>
+            `]]
+        </div>
+    </div>
+
+    <div class="feed-layout">
+        <aside id="feedSidebar" class="feed-sidebar" aria-label="Поиск и фильтры">
+            <div class="feed-panel">
+                <form id="feedSearchForm" role="search">
+                    <label class="feed-search">
+                        <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+                            <circle cx="10.4" cy="10.4" r="6.9"/>
+                            <path d="m15.5 15.5 5 5"/>
+                        </svg>
+                        <input id="feedSearch" type="search" name="search" placeholder="Поиск" aria-label="Поиск по имени, позывному или месту" maxlength="120">
+                    </label>
+                </form>
+                <div class="feed-categories" role="group" aria-label="Категории публикаций">
+                    <button type="button" class="is-active" data-category="all" aria-pressed="true">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M5 3h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2h-3a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2Z M5 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2h-3a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2Z M16 3h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2h-3a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2Z M16 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2h-3a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2Z" fill="currentColor" fill-opacity=".11" fill-rule="evenodd" stroke="none"/>
+                            <path d="M5 3h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2h-3a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2Z M5 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2h-3a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2Z M16 3h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2h-3a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2Z M16 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2h-3a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2Z"/>
+                        </svg>
+                        Все публикации
+                    </button>
+                    <button type="button" data-category="svo" aria-pressed="false">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M11 2.9a2.4 2.4 0 0 1 2 0l6 2.5c.8.3 1.2.9 1.2 1.7v3.5c0 4.9-3.1 8.4-7.3 10.4a2 2 0 0 1-1.8 0c-4.2-2-7.3-5.5-7.3-10.4V7.1c0-.8.4-1.4 1.2-1.7Z" fill="currentColor" fill-opacity=".11" fill-rule="evenodd" stroke="none"/>
+                            <path d="M11 2.9a2.4 2.4 0 0 1 2 0l6 2.5c.8.3 1.2.9 1.2 1.7v3.5c0 4.9-3.1 8.4-7.3 10.4a2 2 0 0 1-1.8 0c-4.2-2-7.3-5.5-7.3-10.4V7.1c0-.8.4-1.4 1.2-1.7Z"/>
+                        </svg>
+                        СВО
+                    </button>
+                    <button type="button" data-category="children" aria-pressed="false">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M4.1 10.4a8.1 8.1 0 0 1 15.8 0 2.3 2.3 0 0 1-.2 4.5 8.2 8.2 0 0 1-15.4 0 2.3 2.3 0 0 1-.2-4.5Z" fill="currentColor" fill-opacity=".11" fill-rule="evenodd" stroke="none"/>
+                            <path d="M4.1 10.4a8.1 8.1 0 0 1 15.8 0 2.3 2.3 0 0 1-.2 4.5 8.2 8.2 0 0 1-15.4 0 2.3 2.3 0 0 1-.2-4.5Z M11.8 4.1c-2.1 2.1-.9 4.4 1.4 3.6 M9 12v.2 M15 12v.2 M10 15.4q2 1.9 4 0"/>
+                        </svg>
+                        Дети
+                    </button>
+                    <button type="button" data-category="civilian" aria-pressed="false">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M13.2 7.8a3.6 3.6 0 1 1-7.2 0 3.6 3.6 0 0 1 7.2 0Z M2.7 19.8v-1.2c0-3 3-4.9 6.9-4.9s6.9 1.9 6.9 4.9v1.2Z" fill="currentColor" fill-opacity=".11" fill-rule="evenodd" stroke="none"/>
+                            <path d="M13.2 7.8a3.6 3.6 0 1 1-7.2 0 3.6 3.6 0 0 1 7.2 0Z M2.7 19.8v-1.2c0-3 3-4.9 6.9-4.9s6.9 1.9 6.9 4.9v1.2 M16.2 4.7a3.4 3.4 0 0 1 0 6.5 M18.2 14.7c2.1.7 3.1 2.1 3.1 4.2v.9"/>
+                        </svg>
+                        Гражданские
+                    </button>
+                    <button type="button" data-category="found" aria-pressed="false">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" fill="currentColor" fill-opacity=".11" fill-rule="evenodd" stroke="none"/>
+                            <path d="M21 11.5v.5a9 9 0 1 1-5.3-8.2 M8 11.7l3 3L21 5.3"/>
+                        </svg>
+                        Найденные
+                    </button>
+                </div>
+            </div>
+            <details class="feed-panel feed-filter-panel" id="feedFilterPanel">
+                <summary>
+                    <h2>
+                        Фильтры
+                        <output id="feedFilterCount" class="feed-filter-count" aria-label="Активных фильтров" hidden></output>
+                        <span class="feed-filter-handle" aria-hidden="true">
+                            <svg class="feed-filter-tab" width="96" height="24" viewBox="0 0 96 24" fill="currentColor">
+                                <path d="M0 1H96C82 1 88 24 68 24H28C8 24 14 1 0 1Z"/>
+                            </svg>
+                            <svg class="feed-filter-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M5.5 8.75 12 15.25 18.5 8.75"/>
+                            </svg>
+                        </span>
+                    </h2>
+                </summary>
+                <form class="feed-filters" id="feedFilters">
+                    <label for="feedRegion">Регион или направление</label>
+                    <div class="feed-field">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path fill="currentColor" fill-opacity=".11" d="M19.5 10c0 4.25-4.1 8.9-6.34 10.88a1.75 1.75 0 0 1-2.32 0C8.6 18.9 4.5 14.25 4.5 10a7.5 7.5 0 0 1 15 0Z"/><circle cx="12" cy="10" r="2.75"/></svg>
+                        <select id="feedRegion" name="regions[]" multiple><option value="">Все регионы</option></select>
+                    </div>
+                    <label for="feedDate">Дата пропажи</label>
+                    <div class="feed-field">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path fill="currentColor" fill-opacity=".11" d="M6.5 4.5h11A3.5 3.5 0 0 1 21 8v9.5a3.5 3.5 0 0 1-3.5 3.5h-11A3.5 3.5 0 0 1 3 17.5V8a3.5 3.5 0 0 1 3.5-3.5Z"/><path d="M8 2.5v4 M16 2.5v4 M3 9.5h18 M7.8 13.5h.3 M12 13.5h.3 M16.2 13.5h.3 M7.8 17h.3 M12 17h.3"/></svg>
+                        <input id="feedDate" type="date" name="date">
+                    </div>
+                    <button type="reset" class="feed-reset"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="currentColor" fill-opacity=".11" stroke="none"/><path d="M3.6 9A9 9 0 1 1 4 16.2 M3.4 4.5v3.3A1.2 1.2 0 0 0 4.6 9h3.3"/></svg> Сбросить фильтры</button>
+                </form>
+            </details>
+        </aside>
+
+        <section id="feedContainer" class="feed-stream" aria-label="Публикации">
+            <div id="feedContent" class="feed-grid">[[!ProfileHandler? &feedInitial=`1`]]</div>
+            <div id="feedLoader" class="feed-loader" role="status"><div class="loader-spinner"></div><p>Загрузка публикаций…</p></div>
+            <div id="feedError" class="feed-feedback" role="alert" hidden>
+                <p>Не удалось загрузить публикации. Попробуйте ещё раз.</p>
+                <button type="button" class="feed-button feed-button-outline" id="feedRetry">Повторить</button>
+            </div>
+            <p id="feedEnd" class="feed-feedback" hidden>Вы просмотрели все публикации</p>
+            <button type="button" id="feedMore" class="feed-button feed-button-outline feed-more" hidden>Показать ещё</button>
+            <div id="feedSentinel" aria-hidden="true"></div>
+            <noscript><p class="feed-feedback">Для поиска, фильтрации и загрузки следующих публикаций включите JavaScript.</p></noscript>
+        </section>
+
+        <aside class="feed-support feed-panel" aria-label="Информация и помощь">
+            <button type="button" class="feed-support-action" data-feed-contact aria-haspopup="dialog" aria-controls="feedContactDialog">
+                <span class="feed-support-icon">
+                    <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M4.1 9.8 18.7 3c1.6-.7 2.9.5 2.4 2.2L17.3 20c-.4 1.6-1.8 1.8-2.8.7l-4.2-5.1-5.9-2.3c-2.2-.9-2.3-2.5-.3-3.5Z" fill="currentColor" fill-opacity=".12"/>
+                        <path d="m10.3 15.6 5.2-6"/>
+                    </svg>
+                </span>
+                Сообщить сведения
+                <svg class="feed-support-arrow" width="13" height="13" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7.5 4.5 5.4 5.5-5.4 5.5"/></svg>
+            </button>
+            <details class="feed-help" id="search-help">
+                <summary class="feed-support-action">
+                    <span class="feed-support-icon">
+                        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <circle cx="9" cy="7.5" r="3.8" fill="currentColor" fill-opacity=".11"/>
+                            <path d="M2.1 18.8c0-3.3 3.1-5.1 6.9-5.1s6.9 1.8 6.9 5.1c0 1.2-.8 1.9-2.1 1.9H4.2c-1.3 0-2.1-.7-2.1-1.9Z" fill="currentColor" fill-opacity=".11"/>
+                            <path d="M15.9 4.6a3.4 3.4 0 0 1 0 6.8m2.1 2.7c2.3.7 3.9 2.1 3.9 4.3 0 1.4-.8 2-2.5 2"/>
+                        </svg>
+                    </span>
+                    Как помочь поиску
+                    <svg class="feed-support-arrow" width="13" height="13" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7.5 4.5 5.4 5.5-5.4 5.5"/></svg>
+                </summary>
+                <div class="feed-help-content">
+                    <p>Поделитесь ссылкой на публикацию: её могут увидеть люди, у которых есть сведения.</p>
+                    <p>Если вы что-то знаете, укажите имя человека, дату и место встречи, а также способ связи с вами.</p>
+                    <p>Передавайте личные сведения напрямую команде проекта, не публикуйте их в открытых комментариях.</p>
+                </div>
+            </details>
+        </aside>
+    </div>
+
+    <dialog id="feedContactDialog" class="feed-dialog" aria-labelledby="feedContactTitle">
+        <button type="button" class="feed-dialog-close" aria-label="Закрыть"><i class="fas fa-times" aria-hidden="true"></i></button>
+        <span class="feed-dialog-eyebrow">Связаться с командой проекта</span>
+        <h2 id="feedContactTitle">Сообщить сведения</h2>
+        <p id="feedContactPerson"></p>
+        <p>Напишите, что вам известно: когда и где вы видели человека, и как с вами связаться.</p>
+        <a id="feedContactMail" class="feed-button feed-button-primary" href="mailto:support@v-poisk.ru"><i class="far fa-envelope" aria-hidden="true"></i> Написать на почту</a>
+        <p class="feed-dialog-note">Откроется ваша почтовая программа. Адрес команды: <a href="mailto:support@v-poisk.ru">support@v-poisk.ru</a>.</p>
+    </dialog>
+    <dialog id="feedShareDialog" class="feed-dialog feed-share-dialog" aria-labelledby="feedShareTitle">
+        <button type="button" class="feed-dialog-close" aria-label="Закрыть окно «Поделиться»"><i class="fas fa-times" aria-hidden="true"></i></button>
+        <span class="feed-dialog-eyebrow">Поделиться публикацией</span>
+        <h2 id="feedShareTitle">Отправить объявление</h2>
+        <p id="feedSharePerson" class="feed-share-person"></p>
+        <div class="feed-share-copy">
+            <input id="feedShareUrl" type="text" readonly aria-label="Ссылка на объявление">
+            <button id="feedShareCopy" type="button"><i class="far fa-copy" aria-hidden="true"></i><span>Копировать</span></button>
+        </div>
+        <div class="feed-share-networks" aria-label="Поделиться в социальных сетях">
+            <a data-share-network="vk" class="feed-share-network feed-share-vk" href="#" target="_blank" rel="noopener"><i class="fab fa-vk" aria-hidden="true"></i><span>ВКонтакте</span></a>
+            <a data-share-network="max" class="feed-share-network feed-share-max" href="#" target="_blank" rel="noopener"><img src="[[++assets_url]]theme/css/images/max2.png" alt=""><span>MAX</span></a>
+            <a data-share-network="telegram" class="feed-share-network feed-share-telegram" href="#" target="_blank" rel="noopener"><i class="fab fa-telegram-plane" aria-hidden="true"></i><span>Telegram</span></a>
+            <a data-share-network="ok" class="feed-share-network feed-share-ok" href="#" target="_blank" rel="noopener"><i class="fab fa-odnoklassniki" aria-hidden="true"></i><span>Одноклассники</span></a>
+        </div>
+    </dialog>
+    <p id="feedNotice" class="feed-notice" role="status" aria-live="polite" hidden></p>
+</main>
+<script src="[[++assets_url]]theme/js/feed-sticky.js?v=20261125.sticky2" defer></script>
+<script src="[[++assets_url]]theme/js/feed.js?v=20261228.filters1" defer></script>
+<script src="[[++assets_url]]theme/js/feed-filters.js?v=20261222.filters2" defer></script>
+<script src="[[++assets_url]]theme/js/filter-panel.js?v=20261222.1" defer></script>
+[[$footer?]]

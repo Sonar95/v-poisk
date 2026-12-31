@@ -1,0 +1,272 @@
+[[$head?]]
+<link rel="stylesheet" href="[[++assets_url]]theme/css/map-filters.css?v=20261224.2">
+<button class="ticker-restore" type="button" aria-label="Вернуть бегущую строку" title="Вернуть бегущую строку">&#8634;</button>
+<div class="ticker-slot">
+    <div class="ticker">
+        <div class="ticker-content" style="--ticker-duration: [[++ticker_speed:default=`42`]]s;">
+            <span data-ticker-text>[[++ticker_text:default=`⚠️ ВАЖНАЯ ИНФОРМАЦИЯ: Если вы видели человека с ориентировки, немедленно сообщите 112 · 📢 Новые методы поиска | Волонтеры требуются в каждый регион · 🆘 Будьте внимательны, каждая минута на счету`:htmlent]]</span>
+        </div>
+        <button class="ticker-close" type="button" aria-label="Закрыть бегущую строку" title="Закрыть">&times;</button>
+    </div>
+</div>
+
+[[$header?]]
+
+<main class="container">
+
+    <section class="main_hero">
+        <picture class="main_hero__bg">
+            <source media="(max-width: 780px)" srcset="[[++assets_url]]theme/css/images/hero-search-traveler.webp">
+            <img src="[[++assets_url]]images/hero.webp" alt="Человек с рюкзаком смотрит на лесистую долину" loading="eager" fetchpriority="high">
+        </picture>
+    
+        <div class="main_hero__container">
+    
+            <div class="main_hero__content">
+    
+                <!-- <div class="main_hero__eyebrow">
+                    ЛЮДИ НАХОДЯТ ЛЮДЕЙ
+                </div> -->
+    
+                <h1 class="main_hero__title">
+                    Поиск пропавших людей
+                    <span><strong>и размещение ориентировок</strong></span>
+                </h1>
+    
+                <p class="main_hero__text">
+                    V-POISK — это поисково-информационный портал, который объединяет
+                    родственников, волонтёров и неравнодушных людей. Вместе мы можем
+                    вернуть больше людей домой.
+                </p>
+    
+                <a href="/index.php?id=3&amp;tab=publish" class="main_hero__button">
+                    <!-- <span class="main_hero__button-icon">+</span> -->
+                    <span>Подать заявку</span>
+                    <!-- <span class="main_hero__button-arrow">→</span> -->
+                </a>
+    
+            </div>
+    
+            <!-- <div class="main_hero__note">
+                <span>Надежда</span>
+                <span>всегда рядом</span>
+                <i></i>
+            </div> -->
+    
+        </div>
+    </section>
+
+    <form class="mobile-discovery" action="/index.php" method="get" role="search">
+        <input type="hidden" name="id" value="119">
+        <div class="mobile-discovery__search"><i class="fas fa-search" aria-hidden="true"></i><input type="search" name="search" placeholder="Поиск по ориентировкам..." aria-label="Поиск по ориентировкам"><button type="submit" aria-label="Найти"><i class="fas fa-arrow-right" aria-hidden="true"></i></button></div>
+        <div class="mobile-discovery__categories" aria-label="Категории ориентировок">
+            <a class="is-active" href="[[~119]]">Все</a><a href="[[~119]]?category=civilian">Гражданские</a><a href="[[~119]]?category=children">Дети</a><a href="[[~119]]?category=svo">СВО</a>
+        </div>
+    </form>
+
+    <!-- Swiper секция -->
+    <section class="recent-missing" id="recent-missing">
+        <div class="recent-missing__heading">
+            <div>
+                <h2 class="section-title">Пропали недавно</h2>
+                <p>Новые ориентировки, опубликованные на портале</p>
+            </div>
+            <div class="recent-missing__actions">
+                <button type="button" class="swiper-button-prev" aria-label="Предыдущие ориентировки"></button>
+                <button type="button" class="swiper-button-next" aria-label="Следующие ориентировки"></button>
+                <a class="recent-missing__all" href="[[~119]]">Смотреть всю ленту <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+            </div>
+        </div>
+        <div class="swiper mySwiper">
+            <div class="swiper-wrapper" id="missing-cards-wrapper">
+                [[!pdoResources?
+                    &parents=`4`
+                    &depth=`10`
+                    &limit=`12`
+                    &sortby=`createdon`
+                    &sortdir=`DESC`
+                    &includeTVs=`photo,full_name,missing_date,birth_date,features,missing_since_date,last_contact_date,call_sign,direction,search_status`
+                    &tvPrefix=`tv.`
+                    &tpl=`card_missing`
+                    &includeContent=`0`
+                    &showHidden=`0`
+                    &hideContainers=`1`
+                    &tvFilters=`search_status==searching`
+                ]]
+            </div>
+            <div class="swiper-pagination"></div>
+        </div>
+    </section>
+
+    <!-- Карта -->
+    <section id="missing-map">
+        <h2 class="section-title">Карта пропавших</h2>
+        <div id="mapFilterGroup" role="radiogroup" aria-label="Категория на карте пропавших">
+            <label>
+                <input class="filter-btn active" type="radio" name="map-category" data-type="all" value="all" autocomplete="off" checked>
+                <span class="map-filter-full">Все пропавшие</span>
+                <span class="map-filter-short">Все</span>
+            </label>
+            <label>
+                <input class="filter-btn" type="radio" name="map-category" data-type="children" value="children" autocomplete="off">
+                <span class="map-filter-full">Пропавшие дети</span>
+                <span class="map-filter-short">Дети</span>
+            </label>
+            <label>
+                <input class="filter-btn" type="radio" name="map-category" data-type="adult" value="adult" autocomplete="off">
+                <span class="map-filter-full">Пропавшие гражданские</span>
+                <span class="map-filter-short">Гражданские</span>
+            </label>
+        </div>
+        <div id="yandexMap" class="map-container"></div>
+    </section>
+
+    <!-- Форма -->
+    <section class="form-box" id="start-search">
+        <h2 style="font-size: 26px; color: var(--dark-blue);">Сообщить о пропавшем без вести человеке</h2>
+        <p style="margin: 18px 0;">
+            Если ваш близкий пропал или перестал выходить на связь, подайте заявку на размещение объявления на портале «Поиск пропавших людей». Укажите имя и фамилию, возраст, дату и место исчезновения, приметы и обстоятельства пропажи. Добавьте актуальную фотографию — она поможет узнать человека.
+            <br>
+            Если вы ищете пропавшего на СВО, укажите также позывной и дату последней связи, если они известны. Подробные и достоверные сведения помогут тем, кто мог видеть человека или знать о его судьбе, сопоставить информацию.
+            <br>
+            Если вы хотите передать списки пропавших без вести людей или базы данных со сведениями о них, напишите нам на электронную почту: <strong><a href="mailto:support@v-poisk.ru">support@v-poisk.ru</a></strong>.</p>
+        <a class="btn" href="/index.php?id=3&amp;tab=publish" style="margin-top: 20px;">Подать заявку на поиск</a>
+    </section>
+
+    <!-- Hero блок -->
+    <section class="hero-orange">
+        <div class="hero-orange__content">
+            <div class="hero-orange__copy">
+                <span class="hero-orange__eyebrow">Всероссийский портал</span>
+                <h2>ПОИСК<br>ПРОПАВШИХ ЛЮДЕЙ</h2>
+                <p>Объединяем родных, волонтёров и организации, чтобы находить людей.</p>
+                <div class="hero-orange__actions">
+                    <a class="hero-orange__action hero-orange__action--report" href="/index.php?id=3&amp;tab=publish">
+                        <i class="fas fa-user-plus" aria-hidden="true"></i><span>Сообщить о пропавшем</span><b aria-hidden="true">→</b>
+                    </a>
+                    <a class="hero-orange__action hero-orange__action--found" href="[[~119]]?category=found">
+                        <i class="fas fa-check-circle" aria-hidden="true"></i><span>Найден, жив!</span><b aria-hidden="true">→</b>
+                    </a>
+                    <a class="hero-orange__action hero-orange__action--chat" href="https://max.ru/join/amtvV49q4GoxESI7axvvZ2UJXdWHO3OUWassutmYnGU" target="_blank" rel="noopener noreferrer">
+                        <i class="fas fa-comment-dots" aria-hidden="true"></i><span>Чат взаимопомощи</span><b aria-hidden="true">→</b>
+                    </a>
+                </div>
+            </div>
+            <div class="hero-orange__features" aria-label="О проекте">
+                <div class="hero-orange__feature"><i class="fas fa-users" aria-hidden="true"></i><span>Тысячи<br>неравнодушных людей</span></div>
+                <div class="hero-orange__feature"><i class="fas fa-search" aria-hidden="true"></i><span>Реальные истории<br>и результаты</span></div>
+                <div class="hero-orange__feature"><i class="fas fa-shield-alt" aria-hidden="true"></i><span>Помощь от волонтёров<br>и поисковых организаций</span></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Партнерам -->
+    <section>
+        <h2 class="section-title">Сотрудничество и помощь проекту</h2>
+        <div class="form-box">
+            <p>
+                Приглашаем к сотрудничеству поисковые отряды, волонтёров, общественные организации и СМИ. Вы можете помочь в поиске пропавших людей: распространить ориентировки, поделиться полезными материалами или предложить совместную работу над проектом.
+                <br>
+                Если вы хотите поддержать портал или обсудить другой формат участия, напишите на <strong><a href="mailto:support@v-poisk.ru">support@v-poisk.ru</a></strong>. Расскажите о себе или своей организации и о том, какую помощь готовы предложить.</p>
+        </div>
+    </section>
+
+    <!-- Новость дня -->
+    <section id="news">
+        <h2 class="section-title">Новость дня</h2>
+        <div class="news-grid">
+            [[!VpoiskNews? &homepageNews=`1`]]
+        </div>
+    </section>
+
+    <!-- СВО -->
+    <section class="soldier-block" aria-labelledby="soldierTitle">
+        <div class="soldier-block__intro">
+            <img class="soldier-block__shield" src="[[++assets_url]]theme/images/svo/ikonka_schit_z.png" alt="" width="116" height="116" loading="lazy">
+            <div class="soldier-block__copy">
+                <h2 id="soldierTitle">ПОИСК ПРОПАВШИХ НА СВО</h2>
+                <p>Если ваш близкий не выходит на связь, просмотрите объявления о пропавших или разместите свою заявку на поиск. Укажите ФИО, позывной, дату последней связи и известные обстоятельства исчезновения — эти сведения помогут другим людям узнать человека и поделиться информацией. В чате можно обсудить информацию с родственниками и сослуживцами.</p>
+            </div>
+        </div>
+        <div class="soldier-block__steps" role="list">
+            <div class="soldier-block__step" role="listitem">
+                <img src="[[++assets_url]]theme/images/svo/ikonka_obyavleniya.png" alt="" width="64" height="64" loading="lazy">
+                <span>Просмотрите объявления о пропавших</span>
+            </div>
+            <div class="soldier-block__step" role="listitem">
+                <img src="[[++assets_url]]theme/images/svo/ikonka_zayavka.png" alt="" width="64" height="64" loading="lazy">
+                <span>Разместите свою заявку на поиск</span>
+            </div>
+            <div class="soldier-block__step" role="listitem">
+                <img src="[[++assets_url]]theme/images/svo/ikonka_informaciya.png" alt="" width="64" height="64" loading="lazy">
+                <span>Укажите ФИО, позывной, дату последней связи и обстоятельства</span>
+            </div>
+            <div class="soldier-block__step" role="listitem">
+                <img src="[[++assets_url]]theme/images/svo/ikonka_chat_rodstvennikov.png" alt="" width="64" height="64" loading="lazy">
+                <span>Обсудите в чате с родственниками и сослуживцами</span>
+            </div>
+        </div>
+        <div class="soldier-block__actions">
+            <a class="soldier-block__action soldier-block__action--chat" href="https://max.ru/join/amtvV49q4GoxESI7axvvZ2UJXdWHO3OUWassutmYnGU" target="_blank" rel="noopener noreferrer"><i class="far fa-comment" aria-hidden="true"></i>Чат родственников</a>
+            <a class="soldier-block__action soldier-block__action--search" href="[[~119]]?category=svo"><i class="fas fa-search" aria-hidden="true"></i>Поиск солдата СВО</a>
+        </div>
+    </section>
+
+    <!-- Дети -->
+    <section class="child-block" aria-labelledby="childBlockTitle">
+        <div class="child-block__content">
+            <h2 id="childBlockTitle">Помочь может каждый!<br>Будь с нами!</h2>
+            <p class="child-block__tagline">Вместе мы возвращаем <span>детей домой</span></p>
+            <div class="child-block__visual">
+                <img class="child-block__mobile-photo" src="[[++assets_url]]theme/images/children/hero-mobile.webp" alt="Девочка обнимает плюшевого медведя" width="1086" height="1448" loading="lazy">
+                <span class="child-block__note">Важно<br>каждое<br>внимание <span aria-hidden="true">♡</span></span>
+            </div>
+            <p class="child-block__description">Поделитесь ориентировками о пропавших детях. Информация в ваших социальных сетях и сообществах помогает быстрее найти ребёнка. Даже небольшая деталь может быть важной.</p>
+            <a class="child-block__action" href="[[~119]]?category=children">Поиск детей 
+                <!-- <span aria-hidden="true">→</span> -->
+            </a>
+        </div>
+    </section>
+
+    <!-- Зачем нужен сайт -->
+    <section id="about-search" style="display: flex;flex-wrap: nowrap;gap: 40px;align-items: flex-start;flex-direction: row;">
+        <img src="[[++assets_url]]images/Rectangle58.webp" alt="Волонтёры обсуждают маршрут поиска у карты" loading="lazy" decoding="async" style="border-radius: 32px; width: 60%; flex:1; box-shadow: 0 8px 20px rgba(0,0,0,0.1);">
+        <div style="flex:1">
+            <h2 class="section-title" style="border-left:0; padding:0;">Зачем нужен сайт о поиске пропавших людей?</h2>
+            <p style="font-size: 1.1rem; line-height: 1.5;">
+                Портал «Поиск пропавших людей» собирает в одном месте объявления о пропавших без вести взрослых, детях и военнослужащих. Здесь можно разместить ориентировку, просмотреть фотографии и приметы разыскиваемых, а также передать сведения, которые могут помочь их близким.
+                <br>
+                У каждого объявления есть отдельная страница: ссылкой удобно делиться в социальных сетях, чатах и сообществах. Это помогает распространять информацию за пределами круга знакомых и привлекать к поиску людей, которые могли видеть пропавшего или знать об обстоятельствах его исчезновения.
+            </p>
+        </div>
+    </section>
+
+    <!-- Гордость России — волонтеры -->
+    <section class="pride-section" aria-labelledby="prideTitle">
+        <h2 class="pride-section__title" id="prideTitle">Гордость России — волонтеры</h2>
+        <div class="pride-grid" id="prideGrid">
+            <article class="pride-card">
+                <img class="pride-photo" src="[[++assets_url]]theme/images/volunteers/grigory-sergeev.webp" alt="Григорий Сергеев" width="200" height="200" loading="lazy">
+                <h3 class="pride-name">Григорий Сергеев</h3>
+                <p class="pride-desc">Председатель поисково-спасательного отряда «Лиза Алерт» из Москвы Григорий Сергеев участвовал в поиске Лизы Фомкиной в сентябре 2010 года, с которого началась история «Лиза Алерт», и был одним из создателей отряда.</p>
+            </article>
+            <article class="pride-card">
+                <img class="pride-photo" src="[[++assets_url]]theme/images/volunteers/ekaterina-zhilkina.webp" alt="Екатерина Жилкина" width="200" height="200" loading="lazy">
+                <h3 class="pride-name">Екатерина Жилкина</h3>
+                <p class="pride-desc">Командир авиационной поисковой группы ВПСО «Ангел» из Москвы Екатерина пять лет помогает в поисках пропавших людей с воздуха.</p>
+            </article>
+            <article class="pride-card">
+                <img class="pride-photo" src="[[++assets_url]]theme/images/volunteers/vladimir-kachur.webp" alt="Владимир Качур" width="200" height="200" loading="lazy">
+                <h3 class="pride-name">Владимир Качур</h3>
+                <p class="pride-desc">Бизнесмен из Москвы уже семь лет в поисковом отряде, четыре из которых занимается координационной деятельностью, покупает оборудование в отряд и берёт любые, в том числе самые сложные поиски.</p>
+            </article>
+            <article class="pride-card">
+                <img class="pride-photo" src="[[++assets_url]]theme/images/volunteers/yury-ivanov.webp" alt="Юрий Иванов" width="200" height="200" loading="lazy">
+                <h3 class="pride-name">Юрий Иванов</h3>
+                <p class="pride-desc">Спасатель из Москвы организовал общественный поисково-спасательный отряд «СпасРезерв», руководит отделом, в котором обучают спасателей-добровольцев и вместе с ними участвует в спасательных операциях.</p>
+            </article>
+        </div>
+    </section>
+</main>
+
+[[$footer?]]

@@ -1,0 +1,11 @@
+<div id="tab-objects" class="lk-tab active">
+    <div class="lk-card">
+        <h3><i class="fas fa-folder-open"></i> Мои заявки на поиск</h3>
+        <div id="userReportsList" class="reports-list">
+            [[!getUserReports? &output=`1`]] 
+        </div>
+        <button class="btn btn-outline" onclick="document.querySelector('.lk-nav-link[data-tab=\'publish\']').click();">
+            <i class="fas fa-plus"></i> Создать заявку
+        </button>
+    </div>
+</div>

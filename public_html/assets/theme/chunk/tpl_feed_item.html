@@ -1,0 +1,47 @@
+<article class="feed-card" data-id="[[+id]]">
+    <div class="feed-post-header">
+        <img class="feed-post-avatar" src="[[++assets_url]]theme/css/images/284.png" width="40" height="40" alt="">
+        <div class="feed-post-author">
+            <h2 class="feed-post-title"><a href="[[+feed.url]]">[[+feed.name]]</a></h2>
+        </div>
+        <div class="feed-post-labels">
+            <span class="feed-badge feed-badge-[[+feed.category_class]]">[[+feed.category_name]]</span>
+            [[+feed.found:notempty=`<span class="feed-badge feed-badge-found">Найден</span>`]]
+        </div>
+        <div class="feed-post-tools" aria-label="Действия с публикацией">
+            <button type="button" data-feed-share aria-label="Поделиться" title="Поделиться">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.65 10.56 15.35 6.94 M8.65 13.44 15.35 17.06"/><g fill="currentColor" fill-opacity=".11"><circle cx="6" cy="12" r="3"/><circle cx="18" cy="5.5" r="3"/><circle cx="18" cy="18.5" r="3"/></g></svg>
+            </button>
+            <button type="button" data-feed-save aria-pressed="false" aria-label="Сохранить" title="Сохранить">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path fill="currentColor" fill-opacity=".11" d="M5 6.5A3.5 3.5 0 0 1 8.5 3h7A3.5 3.5 0 0 1 19 6.5v13a1.4 1.4 0 0 1-2.14 1.19l-3.8-2.37a2 2 0 0 0-2.12 0l-3.8 2.37A1.4 1.4 0 0 1 5 19.5Z"/></svg>
+                <span class="feed-visually-hidden">Сохранить</span>
+            </button>
+        </div>
+    </div>
+    <div class="feed-gallery" data-feed-photos="[[+feed.photos_json]]">
+        <a class="feed-photo-link" href="[[+feed.url]]" data-feed-photo-open aria-label="Увеличить фото: [[+feed.name]]">
+            <img class="feed-photo-backdrop" src="[[+feed.photo]]" alt="" loading="[[+feed.photo_loading]]" decoding="async" aria-hidden="true">
+            <img class="feed-photo" src="[[+feed.photo]]" alt="[[+feed.name]]" loading="[[+feed.photo_loading]]" decoding="async">
+            <span class="detail-gallery__zoom-hint feed-gallery__zoom-hint" aria-hidden="true"><i class="fas fa-expand"></i> Увеличить</span>
+        </a>
+        [[+feed.gallery_controls]]
+    </div>
+    <div class="feed-post-content">
+        [[+feed.call_sign:notempty=`<p class="feed-call-sign">Позывной: [[+feed.call_sign]]</p>`]]
+        <div class="feed-post-facts">
+            [[+feed.missing_date:notempty=`<p><i class="far fa-calendar-alt" aria-hidden="true"></i><span>Пропал(а)<br>[[+feed.missing_date]]</span></p>`]]
+            [[+feed.region:notempty=`<p><i class="fas fa-map-marker-alt" aria-hidden="true"></i><span>[[+feed.region]]</span></p>`]]
+            [[+feed.military_unit:notempty=`<p><i class="fas fa-shield-alt" aria-hidden="true"></i><span>В/ч [[+feed.military_unit]]</span></p>`]]
+        </div>
+        [[+feed.description:notempty=`<div class="feed-post-description"><i class="fas fa-info-circle" aria-hidden="true"></i><p>[[+feed.description]]</p></div>`]]
+        <div class="feed-post-buttons">
+            <a class="feed-button feed-button-primary" href="[[+feed.url]]">Подробнее</a>
+            <time class="feed-post-time" datetime="[[+feed.published_iso]]">[[+feed.published]]</time>
+        </div>
+        <div class="feed-card-actions" data-createdby="[[+createdby]]" data-id="[[+id]]" hidden>
+            <button type="button" class="btn-edit-sm" data-feed-edit><i class="fas fa-edit" aria-hidden="true"></i> Редактировать</button>
+            <button type="button" class="btn-bump-sm btn-bump-active-sm" data-feed-bump><i class="fas fa-arrow-up" aria-hidden="true"></i> Поднять</button>
+            <button type="button" class="btn-hide-sm" data-feed-hide><i class="fas fa-eye-slash" aria-hidden="true"></i> Скрыть</button>
+        </div>
+    </div>
+</article>

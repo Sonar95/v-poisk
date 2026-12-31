@@ -1,0 +1,743 @@
+{
+  "site_snippets": [
+    {
+      "id": 5,
+      "name": "ActiveUsers",
+      "static": 0,
+      "static_file": "assets/theme/snippet/ActiveUsers.php",
+      "code": "/**\n * Login\n *\n * Copyright 2010 by Shaun McCormick <shaun+login@modx.com>\n *\n * Login is free software; you can redistribute it and/or modify it under the\n * terms of the GNU General Public License as published by the Free Software\n * Foundation; either version 2 of the License, or (at your option) any later\n * version.\n *\n * Login is distributed in the hope that it will be useful, but WITHOUT ANY\n * WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR\n * A PARTICULAR PURPOSE. See the GNU General Public License for more details.\n *\n * You should have received a copy of the GNU General Public License along with\n * Login; if not, write to the Free Software Foundation, Inc., 59 Temple\n * Place, Suite 330, Boston, MA 02111-1307 USA\n *\n * @package login\n */\n/**\n * Shows a list of active, signed-on users\n *\n * @var modX $modx\n * @var Login $login\n * @var array $scriptProperties\n *\n * @package login\n **/\nrequire_once $modx->getOption('login.core_path',null,$modx->getOption('core_path').'components/login/').'model/login/login.class.php';\n$login = new Login($modx,$scriptProperties);\n\n$controller = $login->loadController('ActiveUsers');\n$output = $controller->run($scriptProperties);\nreturn $output;"
+    },
+    {
+      "id": 6,
+      "name": "ChangePassword",
+      "static": 0,
+      "static_file": "assets/theme/snippet/ChangePassword.php",
+      "code": "/**\n * Login\n *\n * Copyright 2010 by Shaun McCormick <shaun+login@modx.com>\n *\n * Login is free software; you can redistribute it and/or modify it under the\n * terms of the GNU General Public License as published by the Free Software\n * Foundation; either version 2 of the License, or (at your option) any later\n * version.\n *\n * Login is distributed in the hope that it will be useful, but WITHOUT ANY\n * WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR\n * A PARTICULAR PURPOSE. See the GNU General Public License for more details.\n *\n * You should have received a copy of the GNU General Public License along with\n * Login; if not, write to the Free Software Foundation, Inc., 59 Temple\n * Place, Suite 330, Boston, MA 02111-1307 USA\n *\n * @package login\n */\n/**\n * ChangePassword snippet\n *\n * @var modX $modx\n * @var Login $login\n * @var array $scriptProperties\n * \n * @package login\n **/\nrequire_once $modx->getOption('login.core_path',null,$modx->getOption('core_path').'components/login/').'model/login/login.class.php';\n$login = new Login($modx,$scriptProperties);\n\n$controller = $login->loadController('ChangePassword');\n$output = $controller->run($scriptProperties);\nreturn $output;"
+    },
+    {
+      "id": 7,
+      "name": "ConfirmRegister",
+      "static": 0,
+      "static_file": "assets/theme/snippet/ConfirmRegister.php",
+      "code": "/**\n * Register\n *\n * Copyright 2010 by Shaun McCormick <shaun@modx.com>\n *\n * Register is free software; you can redistribute it and/or modify it under the\n * terms of the GNU General Public License as published by the Free Software\n * Foundation; either version 2 of the License, or (at your option) any later\n * version.\n *\n * Register is distributed in the hope that it will be useful, but WITHOUT ANY\n * WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR\n * A PARTICULAR PURPOSE. See the GNU General Public License for more details.\n *\n * You should have received a copy of the GNU General Public License along with\n * Register; if not, write to the Free Software Foundation, Inc., 59 Temple\n * Place, Suite 330, Boston, MA 02111-1307 USA\n *\n * @package login\n */\n/**\n * MODx Confirm Register Activation Snippet. Snippet to place on an activation\n * page that the user using the Register snippet would be sent to via the\n * activation email.\n *\n * @var modX $modx\n * @var Login $login\n * @var array $scriptProperties\n *\n * @package login\n */\nrequire_once $modx->getOption('login.core_path',null,$modx->getOption('core_path').'components/login/').'model/login/login.class.php';\n$login = new Login($modx,$scriptProperties);\n\n$controller = $login->loadController('ConfirmRegister');\n$output = $controller->run($scriptProperties);\nreturn $output;"
+    },
+    {
+      "id": 8,
+      "name": "ForgotPassword",
+      "static": 0,
+      "static_file": "assets/theme/snippet/ForgotPassword.php",
+      "code": "/**\n * ForgotPassword\n *\n * Copyright 2010 by Jason Coward <jason@modx.com> and Shaun McCormick\n * <shaun@modx.com>\n *\n * ForgotPassword is free software; you can redistribute it and/or modify it\n * under the terms of the GNU General Public License as published by the Free\n * Software Foundation; either version 2 of the License, or (at your option) any\n * later version.\n *\n * ForgotPassword is distributed in the hope that it will be useful, but WITHOUT ANY\n * WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR\n * A PARTICULAR PURPOSE. See the GNU General Public License for more details.\n *\n * You should have received a copy of the GNU General Public License along with\n * ForgotPassword; if not, write to the Free Software Foundation, Inc., 59 Temple\n * Place, Suite 330, Boston, MA 02111-1307 USA\n *\n * @package login\n */\n/**\n * MODx ForgotPassword Snippet. Displays a form for users who have forgotten\n * their password and gives them the ability to retrieve it.\n *\n * @package login\n */\nrequire_once $modx->getOption('login.core_path',null,$modx->getOption('core_path').'components/login/').'model/login/login.class.php';\n$login = new Login($modx,$scriptProperties);\n\n$controller = $login->loadController('ForgotPassword');\n$output = $controller->run($scriptProperties);\nreturn $output;"
+    },
+    {
+      "id": 9,
+      "name": "isLoggedIn",
+      "static": 1,
+      "static_file": "assets/theme/snippet/isLoggedIn.php",
+      "code": null
+    },
+    {
+      "id": 10,
+      "name": "Login",
+      "static": 0,
+      "static_file": "",
+      "code": "/**\n * Login\n *\n * Copyright 2010 by Jason Coward <jason@modx.com> and Shaun McCormick\n * <shaun@modx.com>\n *\n * Login is free software; you can redistribute it and/or modify it\n * under the terms of the GNU General Public License as published by the Free\n * Software Foundation; either version 2 of the License, or (at your option) any\n * later version.\n *\n * Login is distributed in the hope that it will be useful, but WITHOUT ANY\n * WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR\n * A PARTICULAR PURPOSE. See the GNU General Public License for more details.\n *\n * You should have received a copy of the GNU General Public License along with\n * Login; if not, write to the Free Software Foundation, Inc., 59 Temple\n * Place, Suite 330, Boston, MA 02111-1307 USA\n *\n * @package login\n */\n/**\n * MODx Login Snippet\n *\n * This snippet handles login POSTs, sending the user back to where they came from or to a specific\n * location if specified in the POST.\n *\n * @package login\n *\n * @property textfield actionKey The REQUEST variable containing the action to take.\n * @property textfield loginKey The actionKey for login.\n * @property textfield logoutKey The actionKey for logout.\n * @property boolean loginViaEmail Enable login via username or email address (either one!) [default: false]\n * @property list tplType The type of template to expect for the views:\n *  modChunk - name of chunk to use\n *  file - full path to file to use as tpl\n *  embedded - the tpl is embedded in the page content\n *  inline - the tpl is inline content provided directly\n * @property textfield loginTpl The template for the login view (content based on tplType)\n * @property textfield logoutTpl The template for the logout view (content based on tplType)\n * @property textfield errTpl The template for any errors that occur when processing an view\n * @property list errTplType The type of template to expect for the error messages:\n *  modChunk - name of chunk to use\n *  file - full path to file to use as tpl\n *  inline - the tpl is inline content provided directly\n * @property integer logoutResourceId An explicit resource id to redirect users to on logout\n * @property string loginMsg The string to use for the login action. Defaults to\n * the lexicon string \"login\".\n * @property string logoutMsg The string to use for the logout action. Defaults\n * to the lexicon string \"login.logout\"\n */\nrequire_once $modx->getOption('login.core_path',null,$modx->getOption('core_path').'components/login/').'model/login/login.class.php';\n$login = new Login($modx,$scriptProperties);\nif (!is_object($login) || !($login instanceof Login)) return '';\n\n$controller = $login->loadController('Login');\n$output = $controller->run($scriptProperties);\nreturn $output;"
+    },
+    {
+      "id": 11,
+      "name": "Profile",
+      "static": 0,
+      "static_file": "",
+      "code": "/**\n * Profile\n *\n * Copyright 2010 by Shaun McCormick <shaun@modx.com>\n *\n * Register is free software; you can redistribute it and/or modify it under the\n * terms of the GNU General Public License as published by the Free Software\n * Foundation; either version 2 of the License, or (at your option) any later\n * version.\n *\n * Register is distributed in the hope that it will be useful, but WITHOUT ANY\n * WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR\n * A PARTICULAR PURPOSE. See the GNU General Public License for more details.\n *\n * You should have received a copy of the GNU General Public License along with\n * Register; if not, write to the Free Software Foundation, Inc., 59 Temple\n * Place, Suite 330, Boston, MA 02111-1307 USA\n *\n * @package login\n */\n/**\n * MODx Profile Snippet. Sets Profile data for a user to placeholders\n *\n * @package login\n */\nrequire_once $modx->getOption('login.core_path',null,$modx->getOption('core_path').'components/login/').'model/login/login.class.php';\n$login = new Login($modx,$scriptProperties);\n\n$controller = $login->loadController('Profile');\nreturn $controller->run($scriptProperties);"
+    },
+    {
+      "id": 12,
+      "name": "Register",
+      "static": 0,
+      "static_file": "",
+      "code": "/**\n * Register\n *\n * Copyright 2010 by Shaun McCormick <shaun@modx.com>\n *\n * Register is free software; you can redistribute it and/or modify it under the\n * terms of the GNU General Public License as published by the Free Software\n * Foundation; either version 2 of the License, or (at your option) any later\n * version.\n *\n * Register is distributed in the hope that it will be useful, but WITHOUT ANY\n * WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR\n * A PARTICULAR PURPOSE. See the GNU General Public License for more details.\n *\n * You should have received a copy of the GNU General Public License along with\n * Register; if not, write to the Free Software Foundation, Inc., 59 Temple\n * Place, Suite 330, Boston, MA 02111-1307 USA\n *\n * @package login\n */\n/**\n * MODx Register Snippet. Handles User registrations.\n * \n * @package login\n */\nrequire_once $modx->getOption('login.core_path',null,$modx->getOption('core_path').'components/login/').'model/login/login.class.php';\n$login = new Login($modx,$scriptProperties);\n\n$controller = $login->loadController('Register');\n$output = $controller->run($scriptProperties);\nreturn $output;"
+    },
+    {
+      "id": 13,
+      "name": "ResetPassword",
+      "static": 0,
+      "static_file": "",
+      "code": "/**\n * ResetPassword\n *\n * Copyright 2010 by Shaun McCormick <shaun@modx.com>\n *\n * ResetPassword is free software; you can redistribute it and/or modify it\n * under the terms of the GNU General Public License as published by the Free\n * Software Foundation; either version 2 of the License, or (at your option) any\n * later version.\n *\n * ResetPassword is distributed in the hope that it will be useful, but WITHOUT ANY\n * WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR\n * A PARTICULAR PURPOSE. See the GNU General Public License for more details.\n *\n * You should have received a copy of the GNU General Public License along with\n * ResetPassword; if not, write to the Free Software Foundation, Inc., 59 Temple\n * Place, Suite 330, Boston, MA 02111-1307 USA\n *\n * @package login\n */\n/**\n * MODx ResetPassword Snippet. Snippet to place on an activation\n * page that the user using the ForgotPassword snippet would be sent to via the\n * reset email.\n *\n * @package login\n */\nif (empty($_REQUEST['lp']) || empty($_REQUEST['lu'])) {\n    return '';\n}\nrequire_once $modx->getOption('login.core_path',null,$modx->getOption('core_path').'components/login/').'model/login/login.class.php';\n$login = new Login($modx,$scriptProperties);\n\n$controller = $login->loadController('ResetPassword');\n$output = $controller->run($scriptProperties);\nreturn $output;"
+    },
+    {
+      "id": 14,
+      "name": "UpdateProfile",
+      "static": 0,
+      "static_file": "",
+      "code": "/**\n * Login\n *\n * Copyright 2010-2012 by Shaun McCormick <shaun+login@modx.com>\n *\n * Login is free software; you can redistribute it and/or modify it under the\n * terms of the GNU General Public License as published by the Free Software\n * Foundation; either version 2 of the License, or (at your option) any later\n * version.\n *\n * Login is distributed in the hope that it will be useful, but WITHOUT ANY\n * WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR\n * A PARTICULAR PURPOSE. See the GNU General Public License for more details.\n *\n * You should have received a copy of the GNU General Public License along with\n * Login; if not, write to the Free Software Foundation, Inc., 59 Temple\n * Place, Suite 330, Boston, MA 02111-1307 USA\n *\n * @package login\n */\n/**\n * MODx UpdateProfile Snippet. Handles updating of User Profiles.\n *\n * @var modX $modx\n * @var Login $login\n * @var array $scriptProperties\n * \n * @package login\n */\nrequire_once $modx->getOption('login.core_path',null,$modx->getOption('core_path').'components/login/').'model/login/login.class.php';\n$login = new Login($modx,$scriptProperties);\n\n$controller = $login->loadController('UpdateProfile');\nreturn $controller->run($scriptProperties);"
+    },
+    {
+      "id": 15,
+      "name": "pdoResources",
+      "static": 0,
+      "static_file": "core/components/pdotools/elements/snippets/snippet.pdoresources.php",
+      "code": "use ModxPro\\PdoTools\\Fetch;\nuse MODX\\Revolution\\modSnippet;\n\n/** @var array $scriptProperties */\n/** @var \\MODX\\Revolution\\modX $modx */\n\nif (isset($parents) && $parents === '') {\n    $scriptProperties['parents'] = $modx->resource->id;\n}\nif (!empty($returnIds)) {\n    $scriptProperties['return'] = $return = 'ids';\n} elseif (!isset($return)) {\n    $scriptProperties['return'] = $return = 'chunks';\n}\n\n// Adding extra parameters into special place so we can put them in a results\n/** @var modSnippet $snippet */\n$additionalPlaceholders = $properties = [];\nif (isset($this) && $this instanceof modSnippet && $this->get('properties')) {\n    $properties = $this->get('properties');\n} elseif ($snippet = $modx->getObject(modSnippet::class, ['name' => 'pdoResources'])) {\n    $properties = $snippet->get('properties');\n}\nif (!empty($properties)) {\n    foreach ($scriptProperties as $k => $v) {\n        if (!isset($properties[$k])) {\n            $additionalPlaceholders[$k] = $v;\n        }\n    }\n}\n$scriptProperties['additionalPlaceholders'] = $additionalPlaceholders;\n\n$modx->services['pdotools_config'] = $scriptProperties;\n$pdoFetch = $modx->services->get(Fetch::class);\n$pdoFetch->addTime('pdoTools loaded');\n$output = $pdoFetch->run();\n\nif ($modx->user->isAuthenticated('mgr') && !empty($showLog)) {\n    $modx->setPlaceholder('pdoResourcesLog', print_r($pdoFetch->getTime(), true));\n}\n\n// Return output\nif (!empty($returnIds)) {\n    if (!empty($toPlaceholder)) {\n        $modx->setPlaceholder($toPlaceholder, $output);\n    } else {\n        return $output;\n    }\n} elseif ($return === 'data') {\n    return $output;\n} elseif (!empty($toSeparatePlaceholders)) {\n    $modx->setPlaceholders($output, $toSeparatePlaceholders);\n} else {\n    if (!empty($tplWrapper) && (!empty($wrapIfEmpty) || !empty($output))) {\n        $output = $pdoFetch->getChunk($tplWrapper, array_merge($additionalPlaceholders, ['output' => $output]),\n            $pdoFetch->config('fastMode'));\n    }\n\n    if (!empty($toPlaceholder)) {\n        $modx->setPlaceholder($toPlaceholder, $output);\n    } else {\n        return $output;\n    }\n}"
+    },
+    {
+      "id": 16,
+      "name": "pdoUsers",
+      "static": 0,
+      "static_file": "core/components/pdotools/elements/snippets/snippet.pdousers.php",
+      "code": "use ModxPro\\PdoTools\\Fetch;\nuse MODX\\Revolution\\modUser;\nuse MODX\\Revolution\\modUserGroup;\nuse MODX\\Revolution\\modUserGroupMember;\nuse MODX\\Revolution\\modUserGroupRole;\nuse MODX\\Revolution\\modUserProfile;\n\n/** @var array $scriptProperties */\n/** @var \\MODX\\Revolution\\modX $modx */\n\nif (!empty($returnIds)) {\n    $scriptProperties['return'] = $return = 'ids';\n} elseif (!isset($return)) {\n    $scriptProperties['return'] = $return = 'chunks';\n}\n$modx->services['pdotools_config'] = $scriptProperties;\n$pdoFetch = $modx->services->get(Fetch::class);\n$pdoFetch->addTime('pdoTools loaded');\n\n$class = modUser::class;\n$alias_class = $modx->getAlias($class);\n$profile = modUserProfile::class;\n$alias_profile = $modx->getAlias($profile);\n$member = modUserGroupMember::class;\n$alias_member = $modx->getAlias($member);\n\n// Start building \"Where\" expression\n$where = [];\nif (empty($showInactive)) {\n    $where[$alias_class . '.active'] = 1;\n}\nif (empty($showBlocked)) {\n    $where[$alias_profile . '.blocked'] = 0;\n}\n\n// Add users profiles and groups\n$innerJoin = [\n    $profile => ['class' => $profile, 'alias' => $alias_profile, 'on' => \"$alias_class.id = $alias_profile.internalKey\"],\n];\n\n// Filter by users, groups and roles\n$tmp = [\n    'users' => [\n        'class' => $class,\n        'name' => 'username',\n        'join' => $alias_class . '.id',\n    ],\n    'groups' => [\n        'class' => modUserGroup::class,\n        'name' => 'name',\n        'join' => $alias_member . '.user_group',\n    ],\n    'roles' => [\n        'class' => modUserGroupRole::class,\n        'name' => 'name',\n        'join' => $alias_member . '.role',\n    ],\n];\nforeach ($tmp as $k => $p) {\n    if (!empty($$k)) {\n        $$k = array_map('trim', explode(',', $$k));\n        ${$k . '_in'} = ${$k . '_out'} = $fetch_in = $fetch_out = [];\n        foreach ($$k as $v) {\n            if (is_numeric($v)) {\n                if ($v[0] == '-') {\n                    ${$k . '_out'}[] = abs($v);\n                } else {\n                    ${$k . '_in'}[] = abs($v);\n                }\n            } else {\n                if ($v[0] == '-') {\n                    $fetch_out[] = $v;\n                } else {\n                    $fetch_in[] = $v;\n                }\n            }\n        }\n\n        if (!empty($fetch_in) || !empty($fetch_out)) {\n            $q = $modx->newQuery($p['class'], [$p['name'] . ':IN' => array_merge($fetch_in, $fetch_out)]);\n            $q->select('id,' . $p['name']);\n            $tstart = microtime(true);\n            if ($q->prepare() && $q->stmt->execute()) {\n                $modx->queryTime += microtime(true) - $tstart;\n                $modx->executedQueries++;\n                while ($row = $q->stmt->fetch(PDO::FETCH_ASSOC)) {\n                    if (in_array($row[$p['name']], $fetch_in)) {\n                        ${$k . '_in'}[] = $row['id'];\n                    } else {\n                        ${$k . '_out'}[] = $row['id'];\n                    }\n                }\n            }\n        }\n\n        if (!empty(${$k . '_in'})) {\n            $where[$p['join'] . ':IN'] = ${$k . '_in'};\n        }\n        if (!empty(${$k . '_out'})) {\n            $where[$p['join'] . ':NOT IN'] = ${$k . '_out'};\n        }\n    }\n}\n\nif (!empty($groups_in) || !empty($groups_out) || !empty($roles_in) || !empty($roles_out)) {\n    $innerJoin[$alias_member] = ['class' => $member, 'alias' => $alias_member, 'on' => \"$alias_class.id = $alias_member.member\"];\n}\n\n// Fields to select\n$select = [\n    $profile => implode(',', array_diff(array_keys($modx->getFieldMeta($profile)), ['sessionid'])),\n    $class => implode(',', array_diff(array_keys($modx->getFieldMeta($class)), ['password', 'cachepwd', 'salt', 'session_stale', 'remote_key', 'remote_data', 'hash_class'])),\n];\n\n// Add custom parameters\nforeach (['where', 'innerJoin', 'select'] as $v) {\n    if (!empty($scriptProperties[$v])) {\n        $tmp = $scriptProperties[$v];\n        if (!is_array($tmp)) {\n            $tmp = json_decode($tmp, true);\n        }\n        if (is_array($tmp)) {\n            $$v = array_merge($$v, $tmp);\n        }\n    }\n    unset($scriptProperties[$v]);\n}\n$pdoFetch->addTime('Conditions prepared');\n\n$default = [\n    'class' => $class,\n    'innerJoin' => $innerJoin,\n    'where' => $where,\n    'select' => $select,\n    'groupby' => $alias_class . '.id',\n    'sortby' => $alias_class . '.id',\n    'sortdir' => 'ASC',\n    'fastMode' => false,\n    'return' => $return,\n    'disableConditions' => true,\n];\n\nif (!empty($users_in) && (empty($scriptProperties['sortby']) || $scriptProperties['sortby'] == $alias_class . '.id')) {\n    $scriptProperties['sortby'] = \"find_in_set(`$alias_class`.`id`,'\" . implode(',', $users_in) . \"')\";\n    $scriptProperties['sortdir'] = '';\n}\n\n// Merge all properties and run!\n$pdoFetch->addTime('Query parameters ready');\n$pdoFetch->setConfig(array_merge($default, $scriptProperties), false);\n$output = $pdoFetch->run();\n\n$log = '';\nif ($modx->user->isAuthenticated('mgr') && !empty($showLog)) {\n    $modx->setPlaceholder('pdoUsersLog',  print_r($pdoFetch->getTime(), true));\n}\n\n// Return output\nif (!empty($returnIds)) {\n    if (!empty($toPlaceholder)) {\n        $modx->setPlaceholder($toPlaceholder, $output);\n    } else {\n        return $output;\n    }\n} elseif ($return === 'data') {\n    return $output;\n} elseif (!empty($toSeparatePlaceholders)) {\n    $modx->setPlaceholders($output, $toSeparatePlaceholders);\n} else {\n    if (!empty($tplWrapper) && (!empty($wrapIfEmpty) || !empty($output))) {\n        $output = $pdoFetch->getChunk($tplWrapper, ['output' => $output], $pdoFetch->config('fastMode'));\n    }\n\n    if (!empty($toPlaceholder)) {\n        $modx->setPlaceholder($toPlaceholder, $output);\n    } else {\n        return $output;\n    }\n}"
+    },
+    {
+      "id": 17,
+      "name": "pdoCrumbs",
+      "static": 0,
+      "static_file": "core/components/pdotools/elements/snippets/snippet.pdocrumbs.php",
+      "code": "use ModxPro\\PdoTools\\Fetch;\nuse MODX\\Revolution\\modResource;\nuse MODX\\Revolution\\modWebLink;\n\n/** @var array $scriptProperties */\n/** @var \\MODX\\Revolution\\modX $modx */\n\n\n$modx->services['pdotools_config'] = $scriptProperties;\n$pdoFetch = $modx->services->get(Fetch::class);\n\n$pdoFetch->addTime('pdoTools loaded');\n\nif (!isset($from) || $from == '') {\n    $from = 0;\n}\nif (empty($to)) {\n    $to = $modx->resource->id;\n}\nif (empty($direction)) {\n    $direction = 'ltr';\n}\nif ($outputSeparator == '&nbsp;&rarr;&nbsp;' && $direction == 'rtl') {\n    $outputSeparator = '&nbsp;&larr;&nbsp;';\n}\n$limit = $limit ?: 10;\n\n// For compatibility with BreadCrumb\nif (!empty($maxCrumbs)) {\n    $limit = $maxCrumbs;\n}\nif (!empty($containerTpl)) {\n    $tplWrapper = $containerTpl;\n}\nif (!empty($currentCrumbTpl)) {\n    $tplCurrent = $currentCrumbTpl;\n}\nif (!empty($linkCrumbTpl)) {\n    $scriptProperties['tpl'] = $linkCrumbTpl;\n}\nif (!empty($maxCrumbTpl)) {\n    $tplMax = $maxCrumbTpl;\n}\nif (isset($showBreadCrumbsAtHome)) {\n    $showAtHome = $showBreadCrumbsAtHome;\n}\nif (isset($showHomeCrumb)) {\n    $showHome = $showHomeCrumb;\n}\nif (isset($showCurrentCrumb)) {\n    $showCurrent = $showCurrentCrumb;\n}\n// --\n$fastMode = !empty($fastMode);\n$siteStart = (int)$modx->getOption('siteStart', $scriptProperties, $modx->getOption('site_start'));\n\nif (empty($showAtHome) && $modx->resource->id === $siteStart) {\n    return '';\n}\n\n$class = modResource::class;\n$alias = $modx->getAlias($class);\n// Start building \"Where\" expression\n$where = [];\nif (empty($showUnpublished) && empty($showUnPub)) {\n    $where['published'] = 1;\n}\nif (empty($showHidden)) {\n    $where['hidemenu'] = 0;\n}\nif (empty($showDeleted)) {\n    $where['deleted'] = 0;\n}\nif (!empty($hideContainers) && empty($showContainer)) {\n    $where['isfolder'] = 0;\n}\n\n$resource = ($to == $modx->resource->id)\n    ? $modx->resource\n    : $modx->getObject($class, $to);\n\nif (!$resource) {\n    $message = 'Could not build breadcrumbs to resource \"' . $to . '\"';\n\n    return '';\n}\n\nif (!empty($customParents)) {\n    $customParents = is_array($customParents) ? $customParents : array_map('trim', explode(',', $customParents));\n    $parents = is_array($customParents) ? array_reverse($customParents) : [];\n}\nif (empty($parents)) {\n    $parents = $modx->getParentIds($resource->id, $limit, ['context' => $resource->get('context_key')]);\n}\nif (!empty($showHome)) {\n    $parents[] = $siteStart;\n}\n\n$ids = [$resource->id];\nforeach ($parents as $parent) {\n    if (!empty($parent)) {\n        $ids[] = $parent;\n    }\n    if (!empty($from) && $parent == $from) {\n        break;\n    }\n}\n$where['id:IN'] = $ids;\n\nif (!empty($exclude)) {\n    $where['id:NOT IN'] = array_map('trim', explode(',', $exclude));\n}\n\n// Fields to select\n$resourceColumns = array_keys($modx->getFieldMeta($class));\n$select = [$alias => implode(',', $resourceColumns)];\n\n// Add custom parameters\nforeach (['where', 'select'] as $v) {\n    if (!empty($scriptProperties[$v])) {\n        $tmp = $scriptProperties[$v];\n        if (!is_array($tmp)) {\n            $tmp = json_decode($tmp, true);\n        }\n        if (is_array($tmp)) {\n            $$v = array_merge($$v, $tmp);\n        }\n    }\n    unset($scriptProperties[$v]);\n}\n$pdoFetch->addTime('Conditions prepared');\n\n// Default parameters\n$default = [\n    'class' => $class,\n    'where' => $where,\n    'select' => $select,\n    'groupby' => $alias . '.id',\n    'sortby' => \"find_in_set(`$alias`.`id`,'\" . implode(',', $ids) . \"')\",\n    'sortdir' => '',\n    'return' => 'data',\n    'totalVar' => 'pdocrumbs.total',\n    'disableConditions' => true,\n];\n\n// Merge all properties and run!\n$pdoFetch->addTime('Query parameters ready');\n$pdoFetch->setConfig(array_merge($default, $scriptProperties), false);\n$rows = $pdoFetch->run();\n\n$output = [];\nif (!empty($rows) && is_array($rows)) {\n    if (strtolower($direction) == 'ltr') {\n        $rows = array_reverse($rows);\n    }\n\n    foreach ($rows as $row) {\n        if (!empty($useWeblinkUrl) && $row['class_key'] === modWebLink::class) {\n            $row['link'] = is_numeric(trim($row['content'], '[]~ '))\n                ? $pdoFetch->makeUrl((int)trim($row['content'], '[]~ '), $row)\n                : $row['content'];\n        } else {\n            $row['link'] = $pdoFetch->makeUrl($row['id'], $row);\n        }\n\n        $row = array_merge(\n            $scriptProperties,\n            $row,\n            ['idx' => $pdoFetch->idx++]\n        );\n        if (empty($row['menutitle'])) {\n            $row['menutitle'] = $row['pagetitle'];\n        }\n\n        if (isset($return) && $return === 'data') {\n            $output[] = $row;\n            continue;\n        }\n        if ($row['id'] == $resource->id && empty($showCurrent)) {\n            continue;\n        } elseif ($row['id'] == $resource->id && !empty($tplCurrent)) {\n            $tpl = $tplCurrent;\n        } elseif ($row['id'] == $siteStart && !empty($tplHome)) {\n            $tpl = $tplHome;\n        } else {\n            $tpl = $pdoFetch->defineChunk($row);\n        }\n        $output[] = empty($tpl)\n            ? '<pre>' . $pdoFetch->getChunk('', $row) . '</pre>'\n            : $pdoFetch->getChunk($tpl, $row, $fastMode);\n    }\n}\nif (isset($return) && $return === 'data') {\n    return $output;\n}\n\n$pdoFetch->addTime('Chunks processed');\n\nif (count($output) == 1 && !empty($hideSingle)) {\n    $pdoFetch->addTime('The only result was hidden, because the parameter \"hideSingle\" activated');\n    $output = [];\n}\n\n$log = '';\nif ($modx->user->isAuthenticated('mgr') && (bool)$showLog) {\n    $modx->setPlaceholder('pdoCrumbsLog', print_r($pdoFetch->getTime(), true));\n}\n\nif (!empty($toSeparatePlaceholders)) {\n    $modx->setPlaceholders($output, $toSeparatePlaceholders);\n} else {\n    $output = implode($outputSeparator, $output);\n    if ($pdoFetch->idx >= $limit && !empty($tplMax) && !empty($output)) {\n        $output = ($direction == 'ltr')\n            ? $pdoFetch->getChunk($tplMax, [], $fastMode) . $output\n            : $output . $pdoFetch->getChunk($tplMax, [], $fastMode);\n    }\n    $output .= $log;\n\n    if (!empty($tplWrapper) && (!empty($wrapIfEmpty) || !empty($output))) {\n        $output = $pdoFetch->getChunk($tplWrapper, ['output' => $output, 'crumbs' => $output], $fastMode);\n    }\n\n    if (!empty($toPlaceholder)) {\n        $modx->setPlaceholder($toPlaceholder, $output);\n    } else {\n        return $output;\n    }\n}"
+    },
+    {
+      "id": 18,
+      "name": "pdoField",
+      "static": 0,
+      "static_file": "core/components/pdotools/elements/snippets/snippet.pdofield.php",
+      "code": "use ModxPro\\PdoTools\\Fetch;\nuse MODX\\Revolution\\modResource;\n\n/** @var array $scriptProperties */\n/** @var modX $modx */\n\nif (!empty($input)) {\n    $id = $input;\n}\nif (!isset($default)) {\n    $default = '';\n}\nif (!isset($output)) {\n    $output = '';\n}\n$class = $modx->getOption('class', $scriptProperties, modResource::class, true);\n$alias = $modx->getAlias($class);\n$isResource = $class === modResource::class || in_array($class, $modx->getDescendants(modResource::class));\n\nif (empty($field)) {\n    $field = 'pagetitle';\n}\n$top = isset($top) ? (int)$top : 0;\n$topLevel = isset($topLevel) ? (int)$topLevel : 0;\nif (!empty($options) && is_string($options)) {\n    $options = trim($options);\n    if ($options[0] == '{') {\n        $tmp = json_decode($options, true);\n        if (is_array($tmp)) {\n            extract($tmp, EXTR_OVERWRITE);\n            $scriptProperties = array_merge($scriptProperties, $tmp);\n        }\n    } else {\n        $field = $options;\n    }\n}\nif (empty($id)) {\n    if (!empty($modx->resource)) {\n        $id = $modx->resource->id;\n    } else {\n        return 'You must specify an id of ' . $alias;\n    }\n}\nif (!isset($context)) {\n    $context = '';\n}\n\n// Gets the parent from root of context, if specified\nif ($isResource && $id && ($top || $topLevel)) {\n    // Select needed context for parents functionality\n    if (empty($context)) {\n        $q = $modx->newQuery($class, $id);\n        $q->select('context_key');\n        $tstart = microtime(true);\n        if ($q->prepare() && $q->stmt->execute()) {\n            $modx->queryTime += microtime(true) - $tstart;\n            $modx->executedQueries++;\n            $context = $q->stmt->fetch(PDO::FETCH_COLUMN);\n        }\n    }\n    // Original pdoField logic\n    if (empty($ultimate)) {\n        if ($topLevel) {\n            $pids = $modx->getChildIds(0, $topLevel, ['context' => $context]);\n            $pid = $id;\n            while (true) {\n                $tmp = $modx->getParentIds($pid, 1, ['context' => $context]);\n                if (!$pid = current($tmp)) {\n                    break;\n                } elseif (in_array($pid, $pids)) {\n                    $id = $pid;\n                    break;\n                }\n            }\n        } elseif ($top) {\n            $pid = $id;\n            for ($i = 1; $i <= $top; $i++) {\n                $tmp = $modx->getParentIds($pid, 1, ['context' => $context]);\n                if (!$pid = current($tmp)) {\n                    break;\n                }\n                $id = $pid;\n            }\n        }\n    }\n    // UltimateParent logic\n    // https://github.com/splittingred/UltimateParent/blob/develop/core/components/ultimateparent/snippet.ultimateparent.php\n    elseif ($id != $top) {\n        $pid = $id;\n        $pids = $modx->getParentIds($id, 10, ['context' => $context]);\n        if (!$topLevel || count($pids) >= $topLevel) {\n            while ($parentIds = $modx->getParentIds($id, 1, ['context' => $context])) {\n                $pid = array_pop($parentIds);\n                if ($pid == $top) {\n                    break;\n                }\n                $id = $pid;\n                $parentIds = $modx->getParentIds($id, 10, ['context' => $context]);\n                if ($topLevel && count($parentIds) < $topLevel) {\n                    break;\n                }\n            }\n        }\n    }\n}\n\n$modx->services['pdotools_config'] = $scriptProperties;\n$pdoFetch = $modx->services->get(Fetch::class);\n$pdoFetch->addTime('pdoTools loaded');\n\n$where = [$alias . '.id' => $id];\n// Add custom parameters\nforeach (['where'] as $v) {\n    if (!empty($scriptProperties[$v])) {\n        $tmp = $scriptProperties[$v];\n        if (!is_array($tmp)) {\n            $tmp = json_decode($tmp, true);\n        }\n        if (is_array($tmp)) {\n            $$v = array_merge($$v, $tmp);\n        }\n    }\n    unset($scriptProperties[$v]);\n}\n$pdoFetch->addTime('Conditions prepared');\n\n// Fields to select\n$resourceColumns = array_keys($modx->getFieldMeta($class));\n$field = strtolower($field);\nif (in_array($field, $resourceColumns)) {\n    $scriptProperties['select'] = [$alias => $field];\n    $scriptProperties['includeTVs'] = '';\n} elseif ($isResource) {\n    $scriptProperties['select'] = [$alias => 'id'];\n    $scriptProperties['includeTVs'] = $field;\n}\n// Additional default field\nif (!empty($default)) {\n    $default = strtolower($default);\n    if (in_array($default, $resourceColumns)) {\n        $scriptProperties['select'][$alias] .= ',' . $default;\n    } elseif ($isResource) {\n        $scriptProperties['includeTVs'] = empty($scriptProperties['includeTVs'])\n            ? $default\n            : $scriptProperties['includeTVs'] . ',' . $default;\n    }\n}\n\n$scriptProperties['disableConditions'] = true;\nif ($row = $pdoFetch->getArray($class, $where, $scriptProperties)) {\n    foreach ($row as $k => $v) {\n        if (strtolower($k) == $field && $v != '') {\n            $output = $v;\n            break;\n        }\n    }\n\n    if (empty($output) && !empty($default)) {\n        foreach ($row as $k => $v) {\n            if (strtolower($k) == $default && $v != '') {\n                $output = $v;\n                break;\n            }\n        }\n    }\n}\n\nif (!empty($toPlaceholder)) {\n    $modx->setPlaceholder($toPlaceholder, $output);\n} else {\n    return $output;\n}"
+    },
+    {
+      "id": 19,
+      "name": "pdoSitemap",
+      "static": 0,
+      "static_file": "core/components/pdotools/elements/snippets/snippet.pdositemap.php",
+      "code": "use ModxPro\\PdoTools\\Fetch;\nuse MODX\\Revolution\\modResource;\nuse MODX\\Revolution\\modWebLink;\n\n/** @var array $scriptProperties */\n/** @var \\MODX\\Revolution\\modX $modx */\n\n$modx->services['pdotools_config'] = [];\n$pdoFetch = $modx->services->get(Fetch::class);\n$pdoFetch->addTime('pdoTools loaded');\n\n// Default variables\nif (empty($tpl)) {\n    $tpl = \"@INLINE \\n<url>\\n\\t<loc>[[+url]]</loc>\\n\\t<lastmod>[[+date]]</lastmod>\\n\\t<changefreq>[[+update]]</changefreq>\\n\\t<priority>[[+priority]]</priority>\\n</url>\";\n}\nif (empty($tplWrapper)) {\n    $tplWrapper = \"@INLINE <?xml version=\\\"1.0\\\" encoding=\\\"[[++modx_charset]]\\\"?>\\n<urlset xmlns=\\\"[[+schema]]\\\">\\n[[+output]]\\n</urlset>\";\n}\nif (empty($sitemapSchema)) {\n    $sitemapSchema = 'http://www.sitemaps.org/schemas/sitemap/0.9';\n}\nif (empty($outputSeparator)) {\n    $outputSeparator = \"\\n\";\n}\nif (empty($cacheKey)) {\n    $scriptProperties['cacheKey'] = 'sitemap/' . substr(md5(json_encode($scriptProperties)), 0, 6);\n}\n\n// Convert parameters from GoogleSiteMap if exists\nif (!empty($itemTpl)) {\n    $tpl = $itemTpl;\n}\nif (!empty($containerTpl)) {\n    $tplWrapper = $containerTpl;\n}\nif (!empty($allowedtemplates)) {\n    $scriptProperties['templates'] = $allowedtemplates;\n}\nif (!empty($maxDepth)) {\n    $scriptProperties['depth'] = $maxDepth;\n}\nif (isset($hideDeleted)) {\n    $scriptProperties['showDeleted'] = !$hideDeleted;\n}\nif (isset($published)) {\n    $scriptProperties['showUnpublished'] = !$published;\n}\nif (isset($searchable)) {\n    $scriptProperties['showUnsearchable'] = !$searchable;\n}\nif (!empty($googleSchema)) {\n    $sitemapSchema = $googleSchema;\n}\nif (!empty($excludeResources)) {\n    $tmp = array_map('trim', explode(',', $excludeResources));\n    foreach ($tmp as $v) {\n        if (!empty($scriptProperties['resources'])) {\n            $scriptProperties['resources'] .= ',-' . $v;\n        } else {\n            $scriptProperties['resources'] = '-' . $v;\n        }\n    }\n}\nif (!empty($excludeChildrenOf)) {\n    $tmp = array_map('trim', explode(',', $excludeChildrenOf));\n    foreach ($tmp as $v) {\n        if (!empty($scriptProperties['parents'])) {\n            $scriptProperties['parents'] .= ',-' . $v;\n        } else {\n            $scriptProperties['parents'] = '-' . $v;\n        }\n    }\n}\nif (!empty($startId)) {\n    if (!empty($scriptProperties['parents'])) {\n        $scriptProperties['parents'] .= ',' . $startId;\n    } else {\n        $scriptProperties['parents'] = $startId;\n    }\n}\nif (!empty($sortBy)) {\n    $scriptProperties['sortby'] = $sortBy;\n}\nif (!empty($sortDir)) {\n    $scriptProperties['sortdir'] = $sortDir;\n}\nif (!empty($priorityTV)) {\n    if (!empty($scriptProperties['includeTVs'])) {\n        $scriptProperties['includeTVs'] .= ',' . $priorityTV;\n    } else {\n        $scriptProperties['includeTVs'] = $priorityTV;\n    }\n}\nif (!empty($itemSeparator)) {\n    $outputSeparator = $itemSeparator;\n}\n//---\n\n\n$class = modResource::class;\n$alias = $modx->getAlias($class);\n$where = [];\nif (empty($showHidden)) {\n    $where[] = [\n        $alias . '.hidemenu' => 0,\n        'OR:' . $alias . '.class_key:IN' => ['Ticket', 'Article'],\n    ];\n}\nif (empty($context)) {\n    $scriptProperties['context'] = $modx->context->key;\n}\n\n$select = [$alias => 'id,editedon,createdon,context_key,class_key,uri'];\nif (!empty($useWeblinkUrl)) {\n    $select[$alias] .= ',content';\n}\n// Add custom parameters\nforeach (['where', 'select'] as $v) {\n    if (!empty($scriptProperties[$v])) {\n        $tmp = $scriptProperties[$v];\n        if (!is_array($tmp)) {\n            $tmp = json_decode($tmp, true);\n        }\n        if (is_array($tmp)) {\n            $$v = array_merge($$v, $tmp);\n        }\n    }\n    unset($scriptProperties[$v]);\n}\n$pdoFetch->addTime('Conditions prepared');\n\n// Default parameters\n$default = [\n    'class' => $class,\n    'where' => $where,\n    'select' => $select,\n    'sortby' => \"{$alias}.parent ASC, {$alias}.menuindex\",\n    'sortdir' => 'ASC',\n    'return' => 'data',\n    'scheme' => 'full',\n    'limit' => 0,\n];\n// Merge all properties and run!\n$pdoFetch->addTime('Query parameters ready');\n$pdoFetch->setConfig(array_merge($default, $scriptProperties), false);\n\nif (!empty($cache)) {\n    $data = $pdoFetch->getCache($scriptProperties);\n}\nif (!isset($return)) {\n    $return = 'chunks';\n}\nif (empty($data)) {\n    $now = time();\n    $data = $urls = [];\n    $rows = $pdoFetch->run();\n    foreach ($rows as $row) {\n        if (!empty($useWeblinkUrl) && $row['class_key'] == modWebLink::class) {\n            $row['url'] = is_numeric(trim($row['content'], '[]~ '))\n                ? $pdoFetch->makeUrl((int)trim($row['content'], '[]~ '), $row)\n                : $row['content'];\n        } else {\n            $row['url'] = $pdoFetch->makeUrl($row['id'], $row);\n        }\n        unset($row['content']);\n        $time = !empty($row['editedon'])\n            ? $row['editedon']\n            : $row['createdon'];\n        $row['date'] = date('c', $time);\n\n        $datediff = floor(($now - $time) / 86400);\n        if ($datediff <= 1) {\n            $row['priority'] = '1.0';\n            $row['update'] = 'daily';\n        } elseif (($datediff > 1) && ($datediff <= 7)) {\n            $row['priority'] = '0.75';\n            $row['update'] = 'weekly';\n        } elseif (($datediff > 7) && ($datediff <= 30)) {\n            $row['priority'] = '0.50';\n            $row['update'] = 'weekly';\n        } else {\n            $row['priority'] = '0.25';\n            $row['update'] = 'monthly';\n        }\n        if (!empty($priorityTV) && !empty($row[$priorityTV])) {\n            $row['priority'] = $row[$priorityTV];\n        }\n\n        // Fix possible duplicates made by modWebLink\n        if (!empty($urls[$row['url']])) {\n            if ($urls[$row['url']] > $row['date']) {\n                continue;\n            }\n        }\n        $urls[$row['url']] = $row['date'];\n\n        // Add item to output\n        if ($return === 'data') {\n            $data[$row['url']] = $row;\n        } else {\n            $data[$row['url']] = $pdoFetch->parseChunk($tpl, $row);\n            if (strpos($data[$row['url']], '[[') !== false) {\n                $modx->parser->processElementTags('', $data[$row['url']], true, true, '[[', ']]', array(), 10);\n            }\n        }\n    }\n    $pdoFetch->addTime('Rows processed');\n    if (!empty($cache)) {\n        $pdoFetch->setCache($data, $scriptProperties);\n    }\n}\n\nif ($return === 'data') {\n    $output = $data;\n} else {\n    $output = implode($outputSeparator, $data);\n    $output = $pdoFetch->getChunk($tplWrapper, [\n        'schema' => $sitemapSchema,\n        'output' => $output,\n        'items' => $output,\n    ]);\n    $pdoFetch->addTime('Rows wrapped');\n\n    if ($modx->user->isAuthenticated('mgr') && !empty($showLog)) {\n        $modx->setPlaceholder('pdoSitemapLog', print_r($pdoFetch->getTime(), true));\n    }\n}\nif (!empty($forceXML)) {\n    header(\"Content-Type:text/xml\");\n    @session_write_close();\n    exit($output);\n} else {\n    return $output;\n}"
+    },
+    {
+      "id": 20,
+      "name": "pdoNeighbors",
+      "static": 0,
+      "static_file": "core/components/pdotools/elements/snippets/snippet.pdoneighbors.php",
+      "code": "use ModxPro\\PdoTools\\Fetch;\nuse MODX\\Revolution\\modResource;\nuse MODX\\Revolution\\modWebLink;\n\n/** @var \\MODX\\Revolution\\modX $modx */\n/** @var array $scriptProperties */\n\n$modx->services['pdotools_config'] = $scriptProperties;\n$pdoFetch = $modx->services->get(Fetch::class);\n$pdoFetch->addTime('pdoTools loaded');\n\nif (empty($id)) {\n    $id = $modx->resource->id;\n}\nif (empty($limit)) {\n    $limit = 1;\n}\nif (!isset($outputSeparator)) {\n    $outputSeparator = \"\\n\";\n}\n$fastMode = !empty($fastMode);\n\n$class = modResource::class;\n$alias = $modx->getAlias($class);\n$resource = ($id == $modx->resource->id)\n    ? $modx->resource\n    : $modx->getObject($class, $id);\nif (!$resource) {\n    return '';\n}\n\n// We need to determine ids of neighbors\n$params = $scriptProperties;\n$params['select'] = 'id';\n$params['limit'] = 0;\nif (!empty($parents) && is_string($parents)) {\n    $parents = array_map('trim', explode(',', $parents));\n    if (!in_array($resource->parent, $parents)) {\n        $parents[] = $resource->parent;\n    }\n    $key = array_search($resource->parent * -1, $parents);\n    if ($key !== false) {\n        unset($parents[$key]);\n    }\n    $params['parents'] = implode(',', $parents);\n    $ids = $pdoFetch->getCollection(modResource::class, [], $params);\n    unset($scriptProperties['parents']);\n} else {\n    $ids = $pdoFetch->getCollection(modResource::class, ['parent' => $resource->parent], $params);\n}\n\n$found = false;\n$prev = $next = [];\nforeach ($ids as $v) {\n    if ($v['id'] == $id) {\n        $found = true;\n        continue;\n    } elseif (!$found) {\n        $prev[] = $v['id'];\n    } else {\n        $next[] = $v['id'];\n        if (count($next) >= $limit) {\n            break;\n        }\n    }\n}\n$prev = array_splice($prev, $limit * -1);\nif (!empty($loop)) {\n    if (!count($prev)) {\n        $v = end($ids);\n        $prev[] = $v['id'];\n    } else {\n        if (!count($next)) {\n            $v = reset($ids);\n            $next[] = $v['id'];\n        }\n    }\n}\n$ids = array_merge($prev, $next, [$resource->parent]);\n$pdoFetch->addTime('Found ids of neighbors: ' . implode(',', $ids));\n\n// Query conditions\n$where = [$alias . '.id:IN' => $ids];\n\n// Fields to select\n$resourceColumns = array_keys($modx->getFieldMeta($class));\nif (empty($includeContent) && empty($useWeblinkUrl)) {\n    $key = array_search('content', $resourceColumns);\n    unset($resourceColumns[$key]);\n}\n$select = [$alias => implode(',', $resourceColumns)];\n\n// Add custom parameters\nforeach (['where', 'select'] as $v) {\n    if (!empty($scriptProperties[$v])) {\n        $tmp = $scriptProperties[$v];\n        if (!is_array($tmp)) {\n            $tmp = json_decode($tmp, true);\n        }\n        if (is_array($tmp)) {\n            $$v = array_merge($$v, $tmp);\n        }\n    }\n    unset($scriptProperties[$v]);\n}\n$pdoFetch->addTime('Conditions prepared');\n\n// Default parameters\n$default = [\n    'class' => $class,\n    'where' => $where,\n    'select' => $select,\n    //'groupby' => $class.'.id',\n    'sortby' => $class . '.menuindex',\n    'sortdir' => 'ASC',\n    'return' => 'data',\n    'limit' => 0,\n    'totalVar' => 'pdoneighbors.total',\n];\n\n// Merge all properties and run!\nunset($scriptProperties['limit']);\n$pdoFetch->addTime('Query parameters ready');\n$pdoFetch->setConfig(array_merge($default, $scriptProperties), false);\n\n$rows = $pdoFetch->run();\n$prev = array_flip($prev);\n$next = array_flip($next);\n\nif (!isset($return)) {\n    $return = 'chunks';\n}\n$output = ['prev' => [], 'up' => [], 'next' => []];\nforeach ($rows as $row) {\n    if (empty($row['menutitle'])) {\n        $row['menutitle'] = $row['pagetitle'];\n    }\n    if (!empty($useWeblinkUrl) && $row['class_key'] === modWebLink::class) {\n        $row['link'] = is_numeric(trim($row['content'], '[]~ '))\n            ? $pdoFetch->makeUrl((int)trim($row['content'], '[]~ '), $row)\n            : $row['content'];\n    } else {\n        $row['link'] = $pdoFetch->makeUrl($row['id'], $row);\n    }\n\n    if (isset($prev[$row['id']])) {\n        if ($return === 'data') {\n            $output['prev'][] = $row;\n        } else {\n            $output['prev'][] = !empty($tplPrev)\n                ? $pdoFetch->getChunk($tplPrev, $row, $fastMode)\n                : $pdoFetch->getChunk('', $row);\n        }\n    } elseif (isset($next[$row['id']])) {\n        if ($return === 'data') {\n            $output['next'][] = $row;\n        } else {\n            $output['next'][] = !empty($tplNext)\n                ? $pdoFetch->getChunk($tplNext, $row, $fastMode)\n                : $pdoFetch->getChunk('', $row);\n        }\n    } else {\n        if ($return === 'data') {\n            $output['up'][] = $row;\n        } else {\n            $output['up'][] = !empty($tplUp)\n                ? $pdoFetch->getChunk($tplUp, $row, $fastMode)\n                : $pdoFetch->getChunk('', $row);\n        }\n    }\n}\n$pdoFetch->addTime('Chunks processed');\n\n$log = '';\nif ($modx->user->hasSessionContext('mgr') && !empty($showLog)) {\n    $log .= '<pre class=\"pdoNeighborsLog\">' . print_r($pdoFetch->getTime(), 1) . '</pre>';\n}\n\nforeach ($output as &$row) {\n    $row = implode($outputSeparator, $row);\n}\n\nif (!empty($toSeparatePlaceholders)) {\n    $output['log'] = $log;\n    $modx->setPlaceholders($output, $toSeparatePlaceholders);\n} else {\n    if (!empty($rows) || !empty($wrapIfEmpty)) {\n        $output = !empty($tplWrapper)\n            ? $pdoFetch->getChunk($tplWrapper, $output, $fastMode)\n            : $pdoFetch->getChunk('', $output);\n    } else {\n        $output = '';\n    }\n    $output .= $log;\n\n    if (!empty($toPlaceholder)) {\n        $modx->setPlaceholder($toPlaceholder, $output);\n    } else {\n        return $output;\n    }\n}"
+    },
+    {
+      "id": 21,
+      "name": "pdoPage",
+      "static": 0,
+      "static_file": "core/components/pdotools/elements/snippets/snippet.pdopage.php",
+      "code": "use ModxPro\\PdoTools\\Support\\Paginator;\nuse MODX\\Revolution\\modSnippet;\n\n/** @var array $scriptProperties */\n/** @var modX $modx */\n\n// Default variables\nif (empty($pageVarKey)) {\n    $pageVarKey = 'page';\n}\nif (empty($pageNavVar)) {\n    $pageNavVar = 'page.nav';\n}\nif (empty($pageCountVar)) {\n    $pageCountVar = 'pageCount';\n}\nif (empty($totalVar)) {\n    $totalVar = 'total';\n}\nif (empty($page)) {\n    $page = 1;\n}\nif (empty($pageLimit)) {\n    $pageLimit = 5;\n} else {\n    $pageLimit = (integer)$pageLimit;\n}\nif (!isset($plPrefix)) {\n    $plPrefix = '';\n}\nif (!empty($scriptProperties['ajaxMode'])) {\n    $scriptProperties['ajax'] = 1;\n}\n\n// Convert parameters from getPage if exists\nif (!empty($namespace)) {\n    $plPrefix = $namespace;\n}\nif (!empty($pageNavTpl)) {\n    $scriptProperties['tplPage'] = $pageNavTpl;\n}\nif (!empty($pageNavOuterTpl)) {\n    $scriptProperties['tplPageWrapper'] = $pageNavOuterTpl;\n}\nif (!empty($pageActiveTpl)) {\n    $scriptProperties['tplPageActive'] = $pageActiveTpl;\n}\nif (!empty($pageFirstTpl)) {\n    $scriptProperties['tplPageFirst'] = $pageFirstTpl;\n}\nif (!empty($pagePrevTpl)) {\n    $scriptProperties['tplPagePrev'] = $pagePrevTpl;\n}\nif (!empty($pageNextTpl)) {\n    $scriptProperties['tplPageNext'] = $pageNextTpl;\n}\nif (!empty($pageLastTpl)) {\n    $scriptProperties['tplPageLast'] = $pageLastTpl;\n}\nif (!empty($pageSkipTpl)) {\n    $scriptProperties['tplPageSkip'] = $pageSkipTpl;\n}\nif (!empty($pageNavScheme)) {\n    $scriptProperties['scheme'] = $pageNavScheme;\n}\nif (!empty($cache_expires)) {\n    $scriptProperties['cacheTime'] = $cache_expires;\n}\n//---\n$strictMode = !empty($strictMode);\n\n$isAjax = !empty($scriptProperties['ajax']) && !empty($_SERVER['HTTP_X_REQUESTED_WITH']) && $_SERVER['HTTP_X_REQUESTED_WITH'] == 'XMLHttpRequest';\nif ($isAjax && !isset($_REQUEST[$pageVarKey])) {\n    return;\n}\n\n$modx->services['pdotools_config'] = $scriptProperties;\n/** @var Paginator $paginator */\n$paginator = $modx->services->get(Paginator::class);\n$paginator->pdoTools->addTime('pdoTools loaded');\n\n// Script and styles\nif (!$isAjax && !empty($scriptProperties['ajaxMode'])) {\n    $paginator->loadJsCss();\n}\n// Removing of default scripts and styles so they do not overwrote nested snippet parameters\nif ($snippet = $modx->getObject(modSnippet::class, ['name' => 'pdoPage'])) {\n    $properties = $snippet->get('properties');\n    if ($scriptProperties['frontend_js'] == $properties['frontend_js']['value']) {\n        unset($scriptProperties['frontend_js']);\n    }\n    if ($scriptProperties['frontend_css'] == $properties['frontend_css']['value']) {\n        unset($scriptProperties['frontend_css']);\n    }\n}\n\n// Page\nif (isset($_REQUEST[$pageVarKey]) && $strictMode && (!is_numeric($_REQUEST[$pageVarKey]) || ($_REQUEST[$pageVarKey] <= 1 && !$isAjax))) {\n    return $paginator->redirectToFirst($isAjax);\n} elseif (!empty($_REQUEST[$pageVarKey])) {\n    $page = (integer)$_REQUEST[$pageVarKey];\n}\n$scriptProperties['page'] = $page;\n$scriptProperties['request'] = $_REQUEST;\n$scriptProperties['setTotal'] = true;\n// Limit\nif (isset($_REQUEST['limit'])) {\n    if (is_numeric($_REQUEST['limit']) && abs($_REQUEST['limit']) > 0) {\n        $scriptProperties['limit'] = abs($_REQUEST['limit']);\n    } elseif ($strictMode) {\n        unset($_GET['limit']);\n\n        return $paginator->redirectToFirst($isAjax);\n    }\n}\nif (!empty($maxLimit) && !empty($scriptProperties['limit']) && $scriptProperties['limit'] > $maxLimit) {\n    $scriptProperties['limit'] = $maxLimit;\n}\n\n// Offset\n$_offset = !empty($scriptProperties['offset']) && $scriptProperties['offset'] > 0\n    ? (int)$scriptProperties['offset']\n    : 0;\n$scriptProperties['offset'] = $page > 1\n    ? $scriptProperties['limit'] * ($page - 1) + $_offset\n    : $_offset;\nif (!empty($scriptProperties['offset']) && empty($scriptProperties['limit'])) {\n    $scriptProperties['limit'] = 10000000;\n}\n\n$cache = !empty($cache) || (!$modx->user->id && !empty($cacheAnonymous));\n$charset = $modx->getOption('modx_charset', null, 'UTF-8');\n$url = htmlentities($paginator->getBaseUrl(), ENT_QUOTES, $charset);\n$output = $pagination = $total = $pageCount = '';\n\n$data = $cache\n    ? $paginator->pdoTools->getCache($scriptProperties)\n    : [];\n\nif (empty($data)) {\n    $output = $paginator->pdoTools->runSnippet('!' . $scriptProperties['element'], $scriptProperties);\n    if ($output === false) {\n        return '';\n    } elseif (!empty($toPlaceholder)) {\n        $output = $modx->getPlaceholder($toPlaceholder);\n    }\n\n    // Pagination\n    $total = (int)$modx->getPlaceholder($totalVar);\n    $pageCount = !empty($scriptProperties['limit']) && $total > $_offset\n        ? ceil(($total - $_offset) / $scriptProperties['limit'])\n        : 0;\n\n    // Redirect to start if somebody specified incorrect page\n    if ($page > 1 && $page > $pageCount && $strictMode) {\n        return $paginator->redirectToFirst($isAjax);\n    }\n    if (!empty($pageCount) && $pageCount > 1) {\n        $pagination = [\n            'first' => $page > 1 && !empty($tplPageFirst)\n                ? $paginator->makePageLink($url, 1, $tplPageFirst)\n                : '',\n            'prev' => $page > 1 && !empty($tplPagePrev)\n                ? $paginator->makePageLink($url, $page - 1, $tplPagePrev)\n                : '',\n            'pages' => $pageLimit >= 7 && empty($disableModernPagination)\n                ? $paginator->buildModernPagination($page, $pageCount, $url)\n                : $paginator->buildClassicPagination($page, $pageCount, $url),\n            'next' => $page < $pageCount && !empty($tplPageNext)\n                ? $paginator->makePageLink($url, $page + 1, $tplPageNext)\n                : '',\n            'last' => $page < $pageCount && !empty($tplPageLast)\n                ? $paginator->makePageLink($url, $pageCount, $tplPageLast)\n                : '',\n        ];\n\n        if (!empty($pageCount)) {\n            foreach (['first', 'prev', 'next', 'last'] as $v) {\n                $_tpl = 'tplPage' . ucfirst($v) . 'Empty';\n                if (!empty(${$_tpl}) && empty($pagination[$v])) {\n                    $pagination[$v] = $paginator->pdoTools->getChunk(${$_tpl});\n                }\n            }\n        }\n    } else {\n        $pagination = [\n            'first' => '',\n            'prev' => '',\n            'pages' => '',\n            'next' => '',\n            'last' => '',\n        ];\n    }\n\n    $data = [\n        'output' => $output,\n        $pageVarKey => $page,\n        $pageCountVar => $pageCount,\n        $pageNavVar => !empty($tplPageWrapper)\n            ? $paginator->pdoTools->getChunk($tplPageWrapper, $pagination)\n            : $paginator->pdoTools->parseChunk('', $pagination),\n        $totalVar => $total,\n    ];\n    if ($cache) {\n        $paginator->pdoTools->setCache($data, $scriptProperties);\n    }\n}\n/** @var bool $showLog */\nif ($modx->user->isAuthenticated('mgr') && (bool)$showLog) {\n    $modx->setPlaceholder('pdoPageLog', print_r($paginator->pdoTools->getTime(), true));\n}\n\nif ($isAjax) {\n    if ($pageNavVar !== 'pagination') {\n        $data['pagination'] = $data[$pageNavVar];\n        unset($data[$pageNavVar]);\n    }\n    if ($pageCountVar !== 'pages') {\n        $data['pages'] = (int)$data[$pageCountVar];\n        unset($data[$pageCountVar]);\n    }\n    if ($pageVarKey !== 'page') {\n        $data['page'] = (int)$data[$pageVarKey];\n        unset($data[$pageVarKey]);\n    }\n    if ($totalVar !== 'total') {\n        $data['total'] = (int)$data[$totalVar];\n        unset($data[$totalVar]);\n    }\n\n    $maxIterations = (integer)$modx->getOption('parser_max_iterations', null, 10);\n    $modx->getParser()->processElementTags('', $data['output'], false, false, '[[', ']]', [], $maxIterations);\n    $modx->getParser()->processElementTags('', $data['output'], true, true, '[[', ']]', [], $maxIterations);\n\n    @session_write_close();\n    exit(json_encode($data));\n}\n\nif (!empty($setMeta)) {\n    $canurl = $paginator->pdoTools->config('scheme') !== 'full'\n        ? $paginator->getCanonicalUrl($url)\n        : $url;\n    $modx->regClientStartupHTMLBlock('<link rel=\"canonical\" href=\"' . $canurl . '\"/>');\n    if ($data[$pageVarKey] > 1) {\n        $prevUrl = $paginator->makePageLink($canurl, $data[$pageVarKey] - 1);\n        $modx->regClientStartupHTMLBlock(\n            '<link rel=\"prev\" href=\"' . $prevUrl . '\"/>'\n        );\n    }\n    if ($data[$pageVarKey] < $data[$pageCountVar]) {\n        $nextUrl = $paginator->makePageLink($canurl, $data[$pageVarKey] + 1);\n        $modx->regClientStartupHTMLBlock(\n            '<link rel=\"next\" href=\"' . $nextUrl . '\"/>'\n        );\n    }\n}\n\n$modx->setPlaceholders($data, $plPrefix);\nif (!empty($toPlaceholder)) {\n    $modx->setPlaceholder($toPlaceholder, $data['output']);\n} else {\n    return $data['output'];\n}"
+    },
+    {
+      "id": 22,
+      "name": "pdoMenu",
+      "static": 0,
+      "static_file": "core/components/pdotools/elements/snippets/snippet.pdomenu.php",
+      "code": "use ModxPro\\PdoTools\\Fetch;\nuse ModxPro\\PdoTools\\Support\\MenuBuilder;\nuse MODX\\Revolution\\modResource;\n\n/** @var \\MODX\\Revolution\\modX $modx */\n/** @var array $scriptProperties */\n\n// Convert parameters from Wayfinder if exists\nif (isset($startId)) {\n    $scriptProperties['parents'] = $startId;\n}\nif (!empty($includeDocs)) {\n    $tmp = array_map('trim', explode(',', $includeDocs));\n    foreach ($tmp as $v) {\n        if (!empty($scriptProperties['resources'])) {\n            $scriptProperties['resources'] .= ',' . $v;\n        } else {\n            $scriptProperties['resources'] = $v;\n        }\n    }\n}\nif (!empty($excludeDocs)) {\n    $tmp = array_map('trim', explode(',', $excludeDocs));\n    foreach ($tmp as $v) {\n        if (!empty($scriptProperties['resources'])) {\n            $scriptProperties['resources'] .= ',-' . $v;\n        } else {\n            $scriptProperties['resources'] = '-' . $v;\n        }\n    }\n}\n\nif (!empty($previewUnpublished) && $modx->hasPermission('view_unpublished')) {\n    $scriptProperties['showUnpublished'] = 1;\n}\n\n$scriptProperties['depth'] = empty($level) ? 100 : abs($level) - 1;\nif (!empty($contexts)) {\n    $scriptProperties['context'] = $contexts;\n}\nif (empty($scriptProperties['context'])) {\n    $scriptProperties['context'] = $modx->resource->context_key;\n}\n\n// Save original parents specified by user\n$specified_parents = array_map('trim', explode(',', $scriptProperties['parents']));\n\nif ($scriptProperties['parents'] === '') {\n    $scriptProperties['parents'] = $modx->resource->id;\n} elseif ($scriptProperties['parents'] === 0 || $scriptProperties['parents'] === '0') {\n    if ($scriptProperties['depth'] !== '' && $scriptProperties['depth'] !== 100) {\n        $contexts = array_map('trim', explode(',', $scriptProperties['context']));\n        $parents = [];\n        if (!empty($scriptProperties['showDeleted'])) {\n            /** @var Fetch $pdoFetch */\n            $pdoFetch = $modx->services->get('pdofetch');\n            foreach ($contexts as $ctx) {\n                $parents = array_merge($parents, $pdoFetch->getChildIds(modResource::class, 0, $scriptProperties['depth'], ['context' => $ctx]));\n            }\n        } else {\n            foreach ($contexts as $ctx) {\n                $parents = array_merge($parents, $modx->getChildIds(0, $scriptProperties['depth'], ['context' => $ctx]));\n            }\n        }\n        $scriptProperties['parents'] = !empty($parents) ? implode(',', $parents) : '+0';\n        $scriptProperties['depth'] = 0;\n    }\n    $scriptProperties['includeParents'] = 1;\n    $scriptProperties['displayStart'] = 0;\n} else {\n    $parents = array_map('trim', explode(',', $scriptProperties['parents']));\n    $parents_in = $parents_out = [];\n    foreach ($parents as $v) {\n        if (!is_numeric($v)) {\n            continue;\n        }\n        if ($v[0] == '-') {\n            $parents_out[] = abs($v);\n        } else {\n            $parents_in[] = abs($v);\n        }\n    }\n\n    if (empty($parents_in)) {\n        $scriptProperties['includeParents'] = 1;\n        $scriptProperties['displayStart'] = 0;\n    }\n}\n\nif (!empty($displayStart)) {\n    $scriptProperties['includeParents'] = 1;\n}\nif (!empty($ph)) {\n    $toPlaceholder = $ph;\n}\nif (!empty($sortOrder)) {\n    $scriptProperties['sortdir'] = $sortOrder;\n}\nif (!empty($sortBy)) {\n    $scriptProperties['sortby'] = $sortBy;\n}\nif (!empty($permissions)) {\n    $scriptProperties['checkPermissions'] = $permissions;\n}\nif (!empty($cacheResults)) {\n    $scriptProperties['cache'] = $cacheResults;\n}\nif (!empty($ignoreHidden)) {\n    $scriptProperties['showHidden'] = $ignoreHidden;\n}\n\n$wfTemplates = [\n    'outerTpl' => 'tplOuter',\n    'rowTpl' => 'tpl',\n    'parentRowTpl' => 'tplParentRow',\n    'parentRowHereTpl' => 'tplParentRowHere',\n    'hereTpl' => 'tplHere',\n    'innerTpl' => 'tplInner',\n    'innerRowTpl' => 'tplInnerRow',\n    'innerHereTpl' => 'tplInnerHere',\n    'activeParentRowTpl' => 'tplParentRowActive',\n    'categoryFoldersTpl' => 'tplCategoryFolder',\n    'startItemTpl' => 'tplStart',\n];\nforeach ($wfTemplates as $k => $v) {\n    if (isset(${$k})) {\n        $scriptProperties[$v] = ${$k};\n    }\n}\n//---\n\n/** @var MenuBuilder $menuBuilder */\n$modx->services['pdotools_config'] = $scriptProperties;\n$menuBuilder = $modx->services->get(MenuBuilder::class);\n$menuBuilder->pdoTools->addTime('MenuBuilder loaded');\n\n$cache = !empty($cache) || (!$modx->user->id && !empty($cacheAnonymous));\nif (empty($scriptProperties['cache_key'])) {\n    $scriptProperties['cache_key'] = 'pdomenu/' . sha1(serialize($scriptProperties));\n}\n\n$output = '';\n$tree = [];\nif ($cache) {\n    $tree = $menuBuilder->pdoTools->getCache($scriptProperties);\n}\nif (empty($tree)) {\n    $data = $menuBuilder->pdoTools->run();\n    $data = $menuBuilder->pdoTools->buildTree($data, 'id', 'parent', $specified_parents);\n    $tree = [];\n    foreach ($data as $k => $v) {\n        if (empty($v['id'])) {\n            if (!in_array($k, $specified_parents) && !$menuBuilder->checkResource($k)) {\n                continue;\n            } else {\n                $tree = array_merge($tree, $v['children']);\n            }\n        } else {\n            $tree[$k] = $v;\n        }\n    }\n    if ($cache) {\n        $menuBuilder->pdoTools->setCache($tree, $scriptProperties);\n    }\n}\nif (isset($return) && $return === 'data') {\n    return $tree;\n}\nif (!empty($tree)) {\n    $output = $menuBuilder->templateTree($tree);\n}\n\nif ($modx->user->isAuthenticated('mgr') && !empty($showLog)) {\n    $modx->setPlaceholder('pdoMenuLog', print_r($menuBuilder->pdoTools->getTime(), true));\n}\n\nif (!empty($toPlaceholder)) {\n    $modx->setPlaceholder($toPlaceholder, $output);\n} else {\n    return $output;\n}"
+    },
+    {
+      "id": 23,
+      "name": "pdoTitle",
+      "static": 0,
+      "static_file": "core/components/pdotools/elements/snippets/snippet.pdotitle.php",
+      "code": "use ModxPro\\PdoTools\\CoreTools;\nuse MODX\\Revolution\\modResource;\n\n/** @var array $scriptProperties */\n/** @var \\MODX\\Revolution\\modX $modx */\n\nif (empty($outputSeparator)) {\n    $outputSeparator = ' / ';\n}\nif (empty($titleField)) {\n    $titleField = 'longtitle';\n}\nif (!isset($pageVarKey)) {\n    $pageVarKey = 'page';\n}\nif (!isset($queryVarKey)) {\n    $queryVarKey = 'query';\n}\nif (empty($tplPages)) {\n    $tplPages = '@INLINE [[%pdopage_page]] [[+page]] [[%pdopage_from]] [[+pageCount]]';\n}\nif (empty($tplSearch)) {\n    $tplSearch = '@INLINE «[[+mse2_query]]»';\n}\nif (empty($minQuery)) {\n    $minQuery = 3;\n}\nif (empty($id)) {\n    $id = $modx->resource->id;\n}\nif (empty($cacheKey)) {\n    $cacheKey = 'title_crumbs';\n}\nif (!isset($cacheTime)) {\n    $cacheTime = 0;\n}\n/** @var CoreTools $pdoTools */\n$modx->services['pdotools_config'] = $scriptProperties;\n$pdoTools = $modx->services->get(CoreTools::class);\n$modx->lexicon->load('pdotools:pdopage');\n\n/** @var modResource $resource */\n$resource = ($id == $modx->resource->id)\n    ? $modx->resource\n    : $modx->getObject('modResource', $id);\nif (!$resource) {\n    return '';\n}\n\n$title = [];\n$pagetitle = trim($resource->get($titleField));\nif (empty($pagetitle)) {\n    $pagetitle = $resource->get('pagetitle');\n}\n\n// Add search request if exists\nif (!empty($_GET[$queryVarKey]) && strlen($_GET[$queryVarKey]) >= $minQuery && !empty($tplSearch)) {\n    $pagetitle .= ' ' . $pdoTools->getChunk($tplSearch, [\n            $queryVarKey => $modx->stripTags($_GET[$queryVarKey]),\n        ]);\n}\n$title[] = $pagetitle;\n\n// Add pagination if exists\nif (!empty($_GET[$pageVarKey]) && !empty($tplPages)) {\n    $title[] = $pdoTools->getChunk($tplPages, [\n        'page' => (int)$_GET[$pageVarKey],\n    ]);\n}\n\n// Add parents\n$cacheKey = $resource->getCacheKey() . '/' . $cacheKey;\n$cacheOptions = ['cache_key' => $modx->getOption('cache_resource_key', null, 'resource')];\n$crumbs = '';\nif (empty($cache) || !$crumbs = $modx->cacheManager->get($cacheKey, $cacheOptions)) {\n    $crumbs = $pdoTools->runSnippet('!pdoCrumbs', array_merge(\n        [\n            'to' => $resource->id,\n            'outputSeparator' => $outputSeparator,\n            'showHome' => 0,\n            'showAtHome' => 0,\n            'showCurrent' => 0,\n            'direction' => 'rtl',\n            'tpl' => '@INLINE [[+menutitle]]',\n            'tplCurrent' => '@INLINE [[+menutitle]]',\n            'tplWrapper' => '@INLINE [[+output]]',\n            'tplMax' => '',\n            'tplHome' => '',\n        ], $scriptProperties\n    ));\n}\nif (!empty($crumbs)) {\n    if (!empty($cache)) {\n        $modx->cacheManager->set($cacheKey, $crumbs, $cacheTime, $cacheOptions);\n    }\n    $title[] = $crumbs;\n}\n\nif (!empty($registerJs)) {\n    $config = [\n        'separator' => $outputSeparator,\n        'tpl' => str_replace(['[[+', ']]'], ['{', '}'], $pdoTools->getChunk($tplPages)),\n    ];\n    /** @noinspection Annotator */\n    $modx->regClientStartupScript('<script>pdoTitle = ' . json_encode($config) . ';</script>',\n        true);\n}\n\nreturn implode($outputSeparator, $title);"
+    },
+    {
+      "id": 24,
+      "name": "pdoArchive",
+      "static": 0,
+      "static_file": "core/components/pdotools/elements/snippets/snippet.pdoarchive.php",
+      "code": "use ModxPro\\PdoTools\\Fetch;\nuse MODX\\Revolution\\modSnippet;\nuse MODX\\Revolution\\modWebLink;\n\n/** @var MODX\\Revolution\\modX $modx */\n/** @var array $scriptProperties */\n\n$modx->lexicon->load('pdotools:pdoarchive');\n\n$tplWrapper = $modx->getOption('tplWrapper', $scriptProperties);\n$tplYear = $modx->getOption('tplYear', $scriptProperties);\n$tplMonth = $modx->getOption('tplMonth', $scriptProperties);\n$tplDay = $modx->getOption('tplDay', $scriptProperties);\n$tpl = $modx->getOption('tpl', $scriptProperties);\n$dateField = $modx->getOption('dateField', $scriptProperties, 'createdon', true);\n$dateFormat = $modx->getOption('dateFormat', $scriptProperties, 'H:i', true);\n$outputSeparator = $modx->getOption('outputSeparator', $scriptProperties, \"\\n\");\n\n// Adding extra parameters into special place so we can put them in a results\n/** @var modSnippet $snippet */\n$additionalPlaceholders = $properties = [];\nif (isset($this) && $this instanceof modSnippet) {\n    $properties = $this->get('properties');\n} elseif ($snippet = $modx->getObject(modSnippet::class, ['name' => 'pdoResources'])) {\n    $properties = $snippet->get('properties');\n}\nif (!empty($properties)) {\n    foreach ($scriptProperties as $k => $v) {\n        if (!isset($properties[$k])) {\n            $additionalPlaceholders[$k] = $v;\n        }\n    }\n}\n$scriptProperties['additionalPlaceholders'] = $additionalPlaceholders;\nif (isset($parents) && $parents === '') {\n    $scriptProperties['parents'] = $modx->resource->id;\n}\n$scriptProperties['return'] = 'data';\n$modx->services['pdotools_config'] = $scriptProperties;\n$pdoFetch = $modx->services->get(Fetch::class);\n$pdoFetch->addTime('pdoTools loaded');\n$rows = $pdoFetch->run();\n\n// Process rows\n$tree = [];\nforeach ($rows as $row) {\n    $tmp = $row[$dateField];\n    if (!is_numeric($tmp)) {\n        $tmp = strtotime($tmp);\n    }\n    $year = date('Y', $tmp);\n    $month = date('m', $tmp);\n    $day = date('d', $tmp);\n    $tree[$year][$month][$day][] = $row;\n}\n\n$output = '';\nforeach ($tree as $year => $months) {\n    $rows_year = '';\n    $count_year = 0;\n\n    foreach ($months as $month => $days) {\n        $rows_month = '';\n        $count_month = 0;\n\n        foreach ($days as $day => $resources) {\n            $rows_day = [];\n            $count_day = 0;\n            $idx = 1;\n\n            foreach ($resources as $resource) {\n                $resource['day'] = $day;\n                $resource['month'] = $month;\n                $resource['year'] = $year;\n                $resource['date'] = strftime($dateFormat, $resource[$dateField]);\n                $resource['idx'] = $idx++;\n                $resource['menutitle'] = !empty($resource['menutitle'])\n                    ? $resource['menutitle']\n                    : $resource['pagetitle'];\n                // Add placeholder [[+link]] if specified\n                if (!empty($scriptProperties['useWeblinkUrl'])) {\n                    if (!isset($resource['context_key'])) {\n                        $resource['context_key'] = '';\n                    }\n                    if (isset($resource['class_key']) && ($resource['class_key'] == modWebLink::class)) {\n                        $resource['link'] = isset($resource['content']) && is_numeric(trim($resource['content'], '[]~ '))\n                            ? $pdoFetch->makeUrl(intval(trim($resource['content'], '[]~ ')), $resource)\n                            : (isset($resource['content']) ? $resource['content'] : '');\n                    } else {\n                        $resource['link'] = $pdoFetch->makeUrl($resource['id'], $resource);\n                    }\n                } else {\n                    $resource['link'] = '';\n                }\n                $tpl = $pdoFetch->defineChunk($resource);\n                $rows_day[] = $pdoFetch->getChunk($tpl, $resource);\n                $count_year++;\n                $count_month++;\n                $count_day++;\n            }\n\n            $rows_month .= !empty($tplDay)\n                ? $pdoFetch->getChunk($tplDay, [\n                    'day' => $day,\n                    'month' => $month,\n                    'year' => $year,\n                    'count' => $count_day,\n                    'wrapper' => implode($outputSeparator, $rows_day),\n                ], $pdoFetch->config('fastMode'))\n                : implode($outputSeparator, $rows_day);\n        }\n\n        $rows_year .= !empty($tplMonth)\n            ? $pdoFetch->getChunk($tplMonth, [\n                'month' => $month,\n                'month_name' => $modx->lexicon('pdoarchive_month_' . $month),\n                'year' => $year,\n                'count' => $count_month,\n                'wrapper' => $rows_month,\n            ], $pdoFetch->config('fastMode'))\n            : $rows_month;\n    }\n\n    $output .= !empty($tplYear)\n        ? $pdoFetch->getChunk($tplYear, [\n            'year' => $year,\n            'count' => $count_year,\n            'wrapper' => $rows_year,\n        ], $pdoFetch->config('fastMode'))\n        : $rows_year;\n}\n$pdoFetch->addTime('Rows processed');\n\n// Return output\nif (!empty($tplWrapper) && (!empty($wrapIfEmpty) || !empty($output))) {\n    $output = $pdoFetch->getChunk(\n        $tplWrapper,\n        array_merge($additionalPlaceholders, ['output' => $output]),\n        $pdoFetch->config('fastMode')\n    );\n    $pdoFetch->addTime('Rows wrapped');\n}\n\nif ($modx->user->isAuthenticated('mgr') && (bool)$showLog) {\n    $modx->setPlaceholder('pdoArchiveLog', print_r($pdoFetch->getTime(), true));\n}\n\nif (!empty($toPlaceholder)) {\n    $modx->setPlaceholder($toPlaceholder, $output);\n} else {\n    return $output;\n}"
+    },
+    {
+      "id": 25,
+      "name": "ajaxLogin",
+      "static": 0,
+      "static_file": "core/components/ajaxlogin/elements/snippets/snippet.ajaxlogin.php",
+      "code": "if (!$ajaxLogin = $modx->getService('ajaxlogin', 'ajaxLogin', $modx->getOption('ajaxlogin_core_path', null,\n        $modx->getOption('core_path') . 'components/ajaxlogin/') . 'model/ajaxlogin/', $scriptProperties)\n) {\n    return '';\n}\n\n$tplAjax = $modx->getOption('tplAjax', $scriptProperties, 'ajaxLoginTpl');\n$tplModal = $modx->getOption('tplModal', $scriptProperties, 'ajaxLoginModalTpl');\n$loginTpl = $modx->getOption('loginTpl', $scriptProperties, 'ajaxLoginFormTpl');\n$errTpl = $modx->getOption('errTpl', $scriptProperties, 'ajaxLoginErrTpl');\n$tpl = $modx->getOption('tpl', $scriptProperties, 'ajaxLoginForgotFormTpl');\n$sentTpl = $modx->getOption('sentTpl', $scriptProperties, 'ajaxLoginForgotPassSentTpl');\n$emailTpl = $modx->getOption('emailTpl', $scriptProperties, 'ajaxLoginForgotPassEmailTpl');\n$activationEmailTpl = $modx->getOption('activationEmailTpl', $scriptProperties, 'ajaxLoginActivateEmailTpl');\n$registerTpl = $modx->getOption('registerTpl', $scriptProperties, 'ajaxLoginRegisterFormTpl');\n$frontendJs = trim($modx->getOption('frontendJs', $scriptProperties, 'components/ajaxlogin/js/web/ajaxlogin.js'));\n$frontendCss = trim($modx->getOption('frontendCss', $scriptProperties, 'components/ajaxlogin/css/web/ajaxlogin.css'));\n$logoutResourceId = $modx->getOption('logoutResourceId', $scriptProperties, '');\n$tplType = $modx->getOption('tplType', $scriptProperties, 'embedded');\n$resetResourceId = $modx->getOption('resetResourceId', $scriptProperties, '');\n$activationResourceId = $modx->getOption('activationResourceId', $scriptProperties, '');\n$loginResourceId = $modx->getOption('loginResourceId', $scriptProperties, '');\n$submittedResourceId = $modx->getOption('submittedResourceId', $scriptProperties, '');\n\nif (empty($logoutResourceId)) {\n    $scriptProperties['logoutResourceId'] = $modx->resource->id;\n}\nif (empty($resetResourceId)) {\n    $modx->log(modX::LOG_LEVEL_ERROR, $modx->lexicon('ajaxlogin_err_not_parameter') . ' &resetResourceId');\n}\nif (empty($loginResourceId)) {\n    $scriptProperties['loginResourceId'] = $modx->resource->id;\n}\nif (!empty($submittedResourceId)) {\n    $submittedResourceId = $modx->makeUrl($submittedResourceId);\n}\n\n$redirectLoginResId = $modx->makeUrl($scriptProperties['loginResourceId']);\n$chunk = '';\n$output = '';\n\n$output = $ajaxLogin->process('Login', $scriptProperties);\n\nif ($pdoTools = $modx->getService('pdoTools')) {\n    $chunk = $pdoTools->getChunk($tplAjax);\n    $modal = $pdoTools->getChunk($tplModal);\n} else {\n    $chunk = $ajaxLogin->getChunk($tplAjax);\n    $modal = $ajaxLogin->getChunk($tplModal);\n}\n\n// разбить чанк по сепаратору\nif (stripos($chunk, '<!--ajaxLogin-->')) {\n    $tmp = explode('<!--ajaxLogin-->', $chunk);\n\n    if ($modx->user->isAuthenticated($modx->context->key)) {\n\n        return $tmp[1];\n    } else {\n        $output .= $tmp[0];\n        $modx->regClientHTMLBlock($modal);\n    }\n} else {\n    $modx->log(modX::LOG_LEVEL_ERROR, $modx->lexicon('ajaxlogin_err_separator') . $tplAjax);\n\n    return false;\n}\n\nif (!isset($_SESSION['ajaxLogin'])) {\n    $_SESSION['ajaxLogin'] = [];\n}\n\nif ($_SESSION['ajaxLogin'] !== $scriptProperties) {\n    $_SESSION['ajaxLogin'] = $scriptProperties;\n}\n\nif (!empty($frontendJs)) {\n    $modx->regClientScript(MODX_ASSETS_URL . $frontendJs);\n}\nif (!empty($frontendCss)) {\n    $modx->regClientCSS(MODX_ASSETS_URL . $frontendCss);\n}\n$modx->regClientHTMLBlock('<script>AjaxLogin.initialize({ \n    \"actionUrl\":\"' . $ajaxLogin->config['actionUrl'] . '\",\n    \"loading\":\"' . $ajaxLogin->config['loading'] . '\",\n    \"redirectLoginResId\":\"' . $redirectLoginResId . '\",\n    \"redirectSubmitResId\":\"' . $submittedResourceId . '\",\n    \"ctx\":\"' . $modx->context->key . '\"});\n</script>');\n\nreturn $output;"
+    },
+    {
+      "id": 26,
+      "name": "AuthHandler",
+      "static": 1,
+      "static_file": "assets/theme/snippet/AuthHandler.php",
+      "code": null
+    },
+    {
+      "id": 27,
+      "name": "ProfileHandler",
+      "static": 1,
+      "static_file": "assets/theme/snippet/ProfileHandler.php",
+      "code": null
+    },
+    {
+      "id": 28,
+      "name": "isAdmin",
+      "static": 1,
+      "static_file": "assets/theme/snippet/isAdmin.php",
+      "code": null
+    },
+    {
+      "id": 29,
+      "name": "UserData",
+      "static": 1,
+      "static_file": "assets/theme/snippet/UserData .php",
+      "code": null
+    },
+    {
+      "id": 32,
+      "name": "getUserReports",
+      "static": 1,
+      "static_file": "assets/theme/snippet/getUserReports.php",
+      "code": null
+    },
+    {
+      "id": 33,
+      "name": "getAllReports",
+      "static": 1,
+      "static_file": "assets/theme/snippet/getAllReports.php",
+      "code": null
+    },
+    {
+      "id": 34,
+      "name": "getAllUsers",
+      "static": 1,
+      "static_file": "assets/theme/snippet/getAllUsers.php",
+      "code": null
+    },
+    {
+      "id": 35,
+      "name": "getReportsCount",
+      "static": 1,
+      "static_file": "assets/theme/snippet/getReportsCount.php",
+      "code": null
+    },
+    {
+      "id": 36,
+      "name": "getUsersCount",
+      "static": 1,
+      "static_file": "assets/theme/snippet/getUsersCount.php",
+      "code": null
+    },
+    {
+      "id": 38,
+      "name": "EditReport",
+      "static": 1,
+      "static_file": "assets/theme/snippet/EditReport.php",
+      "code": null
+    },
+    {
+      "id": 39,
+      "name": "MissingPage",
+      "static": 1,
+      "static_file": "assets/theme/snippet/MissingPage.php",
+      "code": null
+    },
+    {
+      "id": 40,
+      "name": "VpoiskWebp",
+      "static": 1,
+      "static_file": "assets/theme/snippet/VpoiskWebp.php",
+      "code": null
+    },
+    {
+      "id": 41,
+      "name": "VpoiskSeo",
+      "static": 1,
+      "static_file": "assets/theme/snippet/VpoiskSeo.php",
+      "code": null
+    },
+    {
+      "id": 42,
+      "name": "VpoiskNews",
+      "static": 1,
+      "static_file": "assets/theme/snippet/VpoiskNews.php",
+      "code": null
+    },
+    {
+      "id": 43,
+      "name": "ReportSitemap",
+      "static": 0,
+      "static_file": "",
+      "code": "return require MODX_CORE_PATH . 'components/vpoisk/snippets/ReportSitemap.php';"
+    },
+    {
+      "id": 44,
+      "name": "ReportMeta",
+      "static": 0,
+      "static_file": "",
+      "code": "return require MODX_CORE_PATH . 'components/vpoisk/snippets/ReportMeta.php';"
+    },
+    {
+      "id": 45,
+      "name": "NewsMeta",
+      "static": 0,
+      "static_file": "",
+      "code": "return require MODX_CORE_PATH . 'components/vpoisk/snippets/NewsMeta.php';"
+    },
+    {
+      "id": 46,
+      "name": "Canonical",
+      "static": 0,
+      "static_file": "",
+      "code": "return require MODX_CORE_PATH . 'components/vpoisk/snippets/Canonical.php';"
+    },
+    {
+      "id": 47,
+      "name": "NewsRss",
+      "static": 0,
+      "static_file": "",
+      "code": "return require MODX_CORE_PATH . 'components/vpoisk/snippets/NewsRss.php';"
+    }
+  ],
+  "site_plugins": [
+    {
+      "id": 1,
+      "name": "Ace",
+      "static": 0,
+      "static_file": "ace/elements/plugins/ace.plugin.php",
+      "code": "/**\n * Ace Source Editor Plugin\n *\n * Events: OnManagerPageBeforeRender, OnRichTextEditorRegister, OnSnipFormPrerender,\n * OnTempFormPrerender, OnChunkFormPrerender, OnPluginFormPrerender,\n * OnFileCreateFormPrerender, OnFileEditFormPrerender, OnDocFormPrerender\n *\n * @author Danil Kostin <danya.postfactum(at)gmail.com>\n *\n * @package ace\n *\n * @var array $scriptProperties\n * @var Ace $ace\n */\nif ($modx->event->name == 'OnRichTextEditorRegister') {\n    $modx->event->output('Ace');\n    return;\n}\n\nif ($modx->getOption('which_element_editor', null, 'Ace') !== 'Ace') {\n    return;\n}\n\n$corePath = $modx->getOption('ace.core_path', null, $modx->getOption('core_path') . 'components/ace/');\n$ace = $modx->getService('ace', 'Ace', $corePath . 'model/ace/');\n$ace->initialize();\n\n$extensionMap = array(\n    'tpl'   => 'text/x-smarty',\n    'htm'   => 'text/html',\n    'html'  => 'text/html',\n    'css'   => 'text/css',\n    'scss'  => 'text/x-scss',\n    'less'  => 'text/x-less',\n    'svg'   => 'image/svg+xml',\n    'xml'   => 'application/xml',\n    'xsl'   => 'application/xml',\n    'js'    => 'application/javascript',\n    'json'  => 'application/json',\n    'php'   => 'application/x-php',\n    'sql'   => 'text/x-sql',\n    'md'    => 'text/x-markdown',\n    'txt'   => 'text/plain',\n    'twig'  => 'text/x-twig'\n);\n\n// Define default mime for html elements(templates, chunks and html resources)\n$html_elements_mime = $modx->getOption('ace.html_elements_mime', null, false);\nif (!$html_elements_mime) {\n    // this may deprecated in future because components may set ace.html_elements_mime option now\n    switch (true) {\n        case $modx->getOption('twiggy_class'):\n            $html_elements_mime = 'text/x-twig';\n            break;\n        case $modx->getOption('pdotools_fenom_parser'):\n            $html_elements_mime = 'text/x-smarty';\n            break;\n        default:\n            $html_elements_mime = 'text/html';\n    }\n}\n\n// Defines wether we should highlight modx tags\n$modxTags = false;\nswitch ($modx->event->name) {\n    case 'OnSnipFormPrerender':\n        $field = 'modx-snippet-snippet';\n        $mimeType = 'application/x-php';\n        break;\n    case 'OnTempFormPrerender':\n        $field = 'modx-template-content';\n        $modxTags = true;\n        $mimeType = $html_elements_mime;\n        break;\n    case 'OnChunkFormPrerender':\n        $field = 'modx-chunk-snippet';\n        if ($modx->controller->chunk && $modx->controller->chunk->isStatic()) {\n            $extension = pathinfo($modx->controller->chunk->name, PATHINFO_EXTENSION);\n            if (!$extension || !isset($extensionMap[$extension])) {\n                $extension = pathinfo($modx->controller->chunk->getSourceFile(), PATHINFO_EXTENSION);\n            }\n            $mimeType = isset($extensionMap[$extension]) ? $extensionMap[$extension] : 'text/plain';\n        } else {\n            $mimeType = $html_elements_mime;\n        }\n        $modxTags = true;\n        break;\n    case 'OnPluginFormPrerender':\n        $field = 'modx-plugin-plugincode';\n        $mimeType = 'application/x-php';\n        break;\n    case 'OnFileCreateFormPrerender':\n        $field = 'modx-file-content';\n        $mimeType = 'text/plain';\n        break;\n    case 'OnFileEditFormPrerender':\n        $field = 'modx-file-content';\n        $extension = pathinfo($scriptProperties['file'], PATHINFO_EXTENSION);\n        $mimeType = isset($extensionMap[$extension])\n            ? $extensionMap[$extension]\n            : ('@FILE:' . pathinfo($scriptProperties['file'], PATHINFO_BASENAME));\n        $modxTags = $extension == 'tpl';\n        break;\n    case 'OnDocFormPrerender':\n        if (!$modx->controller || empty($modx->controller->resourceArray)) {\n            return;\n        }\n        $field = 'ta';\n        $mimeType = $modx->getObject('modContentType', $modx->controller->resourceArray['content_type'])->get('mime_type');\n\n        if ($mimeType == 'text/html') {\n            $mimeType = $html_elements_mime;\n        }\n\n        if ($modx->getOption('use_editor')) {\n            $richText = $modx->controller->resourceArray['richtext'];\n            $classKey = $modx->controller->resourceArray['class_key'];\n            if ($richText || in_array($classKey, array('modStaticResource', 'modSymLink', 'modWebLink', 'modXMLRPCResource'))) {\n                $field = false;\n            }\n        }\n        $modxTags = true;\n        break;\n    case 'OnTVInputRenderList':\n        $modx->event->output($corePath . 'elements/tv/input/');\n        break;\n    default:\n        return;\n}\n\n$modxTags = (int) $modxTags;\n$script = '';\nif (!empty($field)) {\n    $script .= \"MODx.ux.Ace.replaceComponent('$field', '$mimeType', $modxTags);\";\n}\n\nif ($modx->event->name == 'OnDocFormPrerender' && !$modx->getOption('use_editor')) {\n    $script .= \"MODx.ux.Ace.replaceTextAreas(Ext.query('.modx-richtext'));\";\n}\n\nif ($script) {\n    $modx->controller->addHtml('<script>Ext.onReady(function() {' . $script . '});</script>');\n}"
+    },
+    {
+      "id": 2,
+      "name": "pdoTools",
+      "static": 0,
+      "static_file": "core/components/pdotools/elements/plugins/plugin.pdotools.php",
+      "code": "/** @var \\MODX\\Revolution\\modX $modx */\n\nswitch ($modx->event->name) {\n    case 'OnSiteRefresh':\n        /** @var ModxPro\\PdoTools\\CoreTools $coreTools */\n        if ($coreTools = $modx->services->get('pdotools')) {\n            if ($coreTools->clearFileCache()) {\n                $modx->log(modX::LOG_LEVEL_INFO, $modx->lexicon('refresh_default') . ': pdoTools');\n            }\n        }\n        break;\n    case 'OnWebPagePrerender':\n        /** @var ModxPro\\PdoTools\\Parsing\\Parser $parser */\n        $parser = $modx->getParser();\n        if ($parser instanceof ModxPro\\PdoTools\\Parsing\\Parser) {\n            foreach ($parser->ignores as $key => $val) {\n                $modx->resource->_output = str_replace($key, $val, $modx->resource->_output);\n            }\n        }\n        break;\n}"
+    },
+    {
+      "id": 3,
+      "name": "TinyMCE Rich Text Editor",
+      "static": 0,
+      "static_file": "",
+      "code": "/**\n * TinyMCE Rich Tech Editor Plugin\n *\n * @package tinymcerte\n * @subpackage plugin\n *\n * @var modX $modx\n * @var array $scriptProperties\n */\n\n$className = 'TinyMCERTE\\Plugins\\Events\\\\' . $modx->event->name;\n\n$corePath = $modx->getOption('tinymcerte.core_path', null, $modx->getOption('core_path') . 'components/tinymcerte/');\n/** @var TinyMCERTE $tinymcerte */\n$tinymcerte = $modx->getService('tinymcerte', 'TinyMCERTE', $corePath . 'model/tinymcerte/', [\n    'core_path' => $corePath\n]);\n\nif ($tinymcerte) {\n    if (class_exists($className)) {\n        $handler = new $className($modx, $scriptProperties);\n        if (get_class($handler) == $className) {\n            $handler->run();\n        } else {\n            $modx->log(xPDO::LOG_LEVEL_ERROR, $className. ' could not be initialized!', '', 'TinyMCE RTE Plugin');\n        }\n    } else {\n        $modx->log(xPDO::LOG_LEVEL_ERROR, $className. ' was not found!', '', 'TinyMCE RTE Plugin');\n    }\n}\n\nreturn;"
+    },
+    {
+      "id": 4,
+      "name": "RobotsBuilder",
+      "static": 0,
+      "static_file": "core/components/robotsbuilder/elements/plugins/plugin.robotsbuilder.php",
+      "code": "/** @var modX $modx */\nif ($modx->context->key == 'mgr') return;\nswitch ($modx->event->name) {\n    case 'OnHandleRequest':\n        $output = '';\n        $uri = substr($_SERVER['REQUEST_URI'], 1);\n        switch ($uri) {\n            case 'robots.txt':\n            case 'sitemap.xml':\n                $modelPath = $modx->getOption('robotsbuilder_core_path',null,$modx->getOption('core_path').'components/robotsbuilder/').'model/';\n                $modx->addPackage('robotsbuilder', $modelPath);\n                if ($robots = $modx->getObject('RobotsBuilderItem', array('context' => $modx->context->key, 'type' => $uri, 'active' => true))) {\n                    $output = $robots->get('content');\n                    $maxIterations= (integer) $modx->getOption('parser_max_iterations', null, 10);\n                    $modx->getParser()->processElementTags('', $output, false, false, '[[', ']]', [], $maxIterations);\n                    $modx->getParser()->processElementTags('', $output, true, true, '[[', ']]', [], $maxIterations);\n                }\n                break;\n            default:\n                break;\n        }\n        if ($output) {\n            switch ($uri) {\n                case 'robots.txt':\n                    header('Content-Type: text/plain');\n                    break;\n                case 'sitemap.xml':\n                    header('Content-Type: text/xml');\n                    break;\n                default:\n                    return;\n                    break;\n            }\n            print $output;\n            die();\n        }\n        break;\n    default:\n        break;\n}\nreturn;"
+    },
+    {
+      "id": 5,
+      "name": "ReportAccess",
+      "static": 0,
+      "static_file": "",
+      "code": "return require MODX_CORE_PATH . 'components/vpoisk/plugins/ReportAccess.php';"
+    }
+  ],
+  "site_templates": [
+    {
+      "id": 1,
+      "name": "Главная",
+      "static": 1,
+      "static_file": "assets/theme/template/main.html",
+      "code": null
+    },
+    {
+      "id": 2,
+      "name": "Карточка пропавшего",
+      "static": 1,
+      "static_file": "assets/theme/template/lostpage.html",
+      "code": null
+    },
+    {
+      "id": 3,
+      "name": "Лента",
+      "static": 1,
+      "static_file": "assets/theme/template/lenta.html",
+      "code": null
+    },
+    {
+      "id": 4,
+      "name": "feedback",
+      "static": 1,
+      "static_file": "assets/theme/template/feedback.html",
+      "code": null
+    },
+    {
+      "id": 5,
+      "name": "Новости",
+      "static": 1,
+      "static_file": "assets/theme/template/news.html",
+      "code": null
+    },
+    {
+      "id": 6,
+      "name": "Новость",
+      "static": 1,
+      "static_file": "assets/theme/template/news_one.html",
+      "code": null
+    }
+  ],
+  "site_htmlsnippets": [
+    {
+      "id": 1,
+      "name": "lgnLoginTpl",
+      "static": 0,
+      "static_file": "",
+      "code": "<div class=\"loginForm\">\n    <div class=\"loginMessage\">[[+errors]]</div>\n    <div class=\"loginLogin\">\n        <form class=\"loginLoginForm\" action=\"[[~[[*id]]]]\" method=\"post\">\n            <fieldset class=\"loginLoginFieldset\">\n                <legend class=\"loginLegend\">[[+actionMsg]]</legend>\n                <label class=\"loginUsernameLabel\">[[%login.username]]\n                    <input class=\"loginUsername\" type=\"text\" name=\"username\" />\n                </label>\n                \n                <label class=\"loginPasswordLabel\">[[%login.password]]\n                    <input class=\"loginPassword\" type=\"password\" name=\"password\" />\n                </label>\n                <input class=\"returnUrl\" type=\"hidden\" name=\"returnUrl\" value=\"[[+request_uri]]\" />\n\n                [[+login.recaptcha_html]]\n                \n                <input class=\"loginLoginValue\" type=\"hidden\" name=\"service\" value=\"login\" />\n                <span class=\"loginLoginButton\"><input type=\"submit\" name=\"Login\" value=\"[[+actionMsg]]\" /></span>\n            </fieldset>\n        </form>\n    </div>\n</div>"
+    },
+    {
+      "id": 2,
+      "name": "lgnLogoutTpl",
+      "static": 0,
+      "static_file": "",
+      "code": "<div class=\"loginMessage\">[[+errors]]</div>\n<br />\n<div class=\"loginLogin\">\n    <div class=\"loginRegister\">\n        <a href=\"[[+logoutUrl]]\" title=\"[[+actionMsg]]\">[[+actionMsg]]</a>\n    </div>\n</div>"
+    },
+    {
+      "id": 3,
+      "name": "lgnErrTpl",
+      "static": 0,
+      "static_file": "",
+      "code": "<p class=\"error\">[[+msg]]</p>"
+    },
+    {
+      "id": 4,
+      "name": "lgnForgotPassEmail",
+      "static": 0,
+      "static_file": "",
+      "code": "[[%login.forgot_password_email_text? &username=`[[+username]]` &confirmUrl=`[[+confirmUrl]]` &password=`[[+password]]`]]\n"
+    },
+    {
+      "id": 5,
+      "name": "lgnForgotPassSentTpl",
+      "static": 0,
+      "static_file": "",
+      "code": "<h2>Your Login Information Has Been Sent</h2>\n\n<p>Your login information has been sent to the email address [[+email]].</p>"
+    },
+    {
+      "id": 6,
+      "name": "lgnForgotPassTpl",
+      "static": 0,
+      "static_file": "",
+      "code": "<div class=\"loginFPErrors\">[[+loginfp.errors]]</div>\n<div class=\"loginFP\">\n    <form class=\"loginFPForm\" action=\"[[~[[*id]]]]\" method=\"post\">\n        <fieldset class=\"loginFPFieldset\">\n            <legend class=\"loginFPLegend\">[[%login.forgot_password]]</legend>\n            <label class=\"loginFPUsernameLabel\">[[%login.username]]\n                <input class=\"loginFPUsername\" type=\"text\" name=\"username\" value=\"[[+loginfp.post.username]]\" />\n            </label>\n            \n            <p>[[%login.or_forgot_username]]</p>\n            \n            <label class=\"loginFPEmailLabel\">[[%login.email]]\n                <input class=\"loginFPEmail\" type=\"text\" name=\"email\" value=\"[[+loginfp.post.email]]\" />\n            </label>\n            \n            <input class=\"returnUrl\" type=\"hidden\" name=\"returnUrl\" value=\"[[+loginfp.request_uri]]\" />\n            \n            <input class=\"loginFPService\" type=\"hidden\" name=\"login_fp_service\" value=\"forgotpassword\" />\n            <span class=\"loginFPButton\"><input type=\"submit\" name=\"login_fp\" value=\"[[%login.reset_password]]\" /></span>\n        </fieldset>\n    </form>\n</div>"
+    },
+    {
+      "id": 7,
+      "name": "lgnResetPassTpl",
+      "static": 0,
+      "static_file": "",
+      "code": "<div class=\"loginResetPass\">\n<p class=\"loginResetPassHeader\">[[+username]],</p>\n\n<p class=\"loginResetPassText\">Your password has been reset. Please return <a href=\"[[+loginUrl]]\">here</a> to log in.</p>  \n</div>"
+    },
+    {
+      "id": 8,
+      "name": "lgnRegisterFormTpl",
+      "static": 0,
+      "static_file": "",
+      "code": "<div class=\"register\">\n    <div class=\"registerMessage\">[[+error.message]]</div>\n    \n    <form class=\"form\" action=\"[[~[[*id]]]]\" method=\"post\">\n        <input type=\"hidden\" name=\"nospam:blank\" value=\"\" />\n        \n        <label for=\"username\">[[%register.username? &namespace=`login` &topic=`register`]]\n            <span class=\"error\">[[+error.username]]</span>\n        </label>\n        <input type=\"text\" name=\"username:required:minLength=6\" id=\"username\" value=\"[[+username]]\" />\n        \n        <label for=\"password\">[[%register.password]]\n            <span class=\"error\">[[+error.password]]</span>\n        </label>\n        <input type=\"password\" name=\"password:required:minLength=6\" id=\"password\" value=\"[[+password]]\" />\n        \n        <label for=\"password_confirm\">[[%register.password_confirm]]\n            <span class=\"error\">[[+error.password_confirm]]</span>\n        </label>\n        <input type=\"password\" name=\"password_confirm:password_confirm=`password`\" id=\"password_confirm\" value=\"[[+password_confirm]]\" />\n        \n        <label for=\"fullname\">[[%register.fullname]]\n            <span class=\"error\">[[+error.fullname]]</span>\n        </label>\n        <input type=\"text\" name=\"fullname:required\" id=\"fullname\" value=\"[[+fullname]]\" />\n        \n        <label for=\"email\">[[%register.email]]\n            <span class=\"error\">[[+error.email]]</span>\n        </label>\n        <input type=\"text\" name=\"email:email\" id=\"email\" value=\"[[+email]]\" />\n        \n        <br class=\"clear\" />\n\n        [[+register.recaptcha_html]]\n        [[+error.recaptcha]]\n        \n        <div class=\"form-buttons\">\n            <input type=\"submit\" name=\"login-register-btn\" value=\"Register\" />\n        </div>\n    </form>\n</div>"
+    },
+    {
+      "id": 9,
+      "name": "lgnActivateEmailTpl",
+      "static": 0,
+      "static_file": "",
+      "code": "<p>[[+username]],</p>\n\n<p>Thanks for registering! To activate your new account, please click on the following link:</p>\n\n<p><a href=\"[[+confirmUrl]]\">[[+confirmUrl]]</a></p>\n\n<p>If you did not request this message, please ignore it.</p>\n\n<p>Thanks,<br />\n<em>Site Administrator</em></p>\n"
+    },
+    {
+      "id": 10,
+      "name": "lgnActiveUser",
+      "static": 0,
+      "static_file": "",
+      "code": "<li>[[+username]]</li>"
+    },
+    {
+      "id": 11,
+      "name": "lgnResetPassChangePassTpl",
+      "static": 0,
+      "static_file": "",
+      "code": "[[!+logcp.error_message:notempty=`<p style=\"color: red;\">[[+logcp.error_message]]</p>`]]\n\n<form class=\"form inline\" action=\"[[~[[*id]]]]\" method=\"post\">\n    <input type=\"hidden\" name=\"nospam:blank\" value=\"\" />\n    <input type=\"hidden\" name=\"lp\" value=\"[[!+logcp.lp]]\"/>\n    <input type=\"hidden\" name=\"lu\" value=\"[[!+logcp.lu]]\"/>\n\n    <div class=\"ff\">\n        <label for=\"password_new\">[[!%login.password_new]]\n            <span class=\"error\">[[+logcp.error.password_new]]</span>\n        </label>\n        <input type=\"password\" name=\"password_new:required\" id=\"password_new\" value=\"[[+logcp.password_new]]\" />\n    </div>\n\n    <div class=\"ff\">\n        <label for=\"password_new_confirm\">[[!%login.password_new_confirm]]\n            <span class=\"error\">[[+logcp.error.password_new_confirm]]</span>\n        </label>\n        <input type=\"password\" name=\"password_new_confirm:required\" id=\"password_new_confirm\" value=\"[[+logcp.password_new_confirm]]\" />\n    </div>\n\n    <br class=\"clear\" />\n\n    <div class=\"form-buttons\">\n        <input type=\"submit\" name=\"logcp-submit\" value=\"[[!%login.change_password]]\" />\n    </div>\n</form>\n"
+    },
+    {
+      "id": 12,
+      "name": "lgnExpiredTpl",
+      "static": 0,
+      "static_file": "",
+      "code": "<p><strong>Password Reset Information</strong></p>\n<p>Your password has already been reset or the link expired. If you need to reset your password again, click <a href=\"#\">here</a>.</p>"
+    },
+    {
+      "id": 13,
+      "name": "ajaxLoginTpl",
+      "static": 0,
+      "static_file": "core/components/ajaxlogin/elements/chunks/chunk.ajaxlogin.tpl",
+      "code": "<ul class=\"navbar-nav me-auto\">\n    <li class=\"nav-item first active\">\n        <a class=\"nav-link ajaxlogin-btn\" data-bs-toggle=\"modal\" data-bs-target=\"#ajaxlogin-modal\" data-ajaxlogin=\"Login\" href=\"#\">\n            [[%ajaxlogin_enter]]\n        </a>\n    </li>\n</ul>\n\n<!--ajaxLogin-->\n\n<ul class=\"navbar-nav me-auto\">\n    <li class=\"nav-item dropdown\">\n        <a id=\"ajaxlogin-menu\" class=\"nav-link dropdown-toggle\" href=\"#\" role=\"button\" data-bs-toggle=\"dropdown\" aria-expanded=\"false\">\n            [[!+modx.user.id:userinfo=`fullname`]]\n        </a>\n        <ul class=\"dropdown-menu\">\n            <li><a class=\"dropdown-item\" href=\"[[~[[*id]]? &service=`logout`]]\">[[%ajaxlogin_exit]]</a></li>\n        </ul>\n    </li>\n</ul>\n"
+    },
+    {
+      "id": 14,
+      "name": "ajaxLoginActivateEmailTpl",
+      "static": 0,
+      "static_file": "core/components/ajaxlogin/elements/chunks/chunk.ajaxloginactivateemail.tpl",
+      "code": "<!DOCTYPE html>\n<html>\n<head>\n    <meta charset=\"utf-8\">\n    <style>\n        .al-container { max-width: 780px; margin: 0 auto; padding: 30px;  border: 2px solid #d3d3d3; border-radius: 8px; background: #fff; }\n        .al-body { padding: 0 0 30px; }\n        table th, table td { padding: 7px 12px; }\n        table td { text-align: center; }\n    </style>\n</head>\n<body>\n<div class=\"al-container\">\n\n    <div>\n        <h2>[[++site_name]]</h2>\n    </div>\n\n    <h4>[[%ajaxlogin_forgot_pass_title]]</h4>\n\n    <div class=\"al-body\">\n        <p>[[+username]], [[%ajaxlogin_register_activate_email_title]]</p>\n        <p><a href=\"[[+confirmUrl]]\">[[+confirmUrl]]</a></p>\n        <p>[[%ajaxlogin_register_activate_email_body]]</p>\n\n        <p>\n            <strong>[[%ajaxlogin_login]]: <strong>[[+username]]<br />\n            <strong>[[%ajaxlogin_password]]:</strong> [[+password]]\n        </p>\n\n        <p style=\"font-size: 11px\">[[%ajaxlogin_info_email_info]]</p>\n        <p style=\"font-size: 11px\">[[%ajaxlogin_info_email_foot]]</p>\n    </div>\n\n</div>\n</body>\n</html>\n"
+    },
+    {
+      "id": 15,
+      "name": "ajaxLoginErrTpl",
+      "static": 0,
+      "static_file": "core/components/ajaxlogin/elements/chunks/chunk.ajaxloginerr.tpl",
+      "code": "<p class=\"text-danger\">[[+msg]]</p>"
+    },
+    {
+      "id": 16,
+      "name": "ajaxLoginForgotFormTpl",
+      "static": 0,
+      "static_file": "core/components/ajaxlogin/elements/chunks/chunk.ajaxloginforgotform.tpl",
+      "code": "<div class=\"ajaxlogin-form\">\n    <div class=\"alert alert-warning alert-dismissible fade show\" role=\"alert\">\n        [[%ajaxlogin_forgot_info]]\n        <button type=\"button\" class=\"btn-close\" data-bs-dismiss=\"alert\" aria-label=\"Close\"></button>\n    </div>\n    <form action=\"/\" method=\"post\" role=\"form\">\n        <legend>[[%login.forgot_password]]</legend>\n        <input type=\"hidden\" name=\"returnUrl\" value=\"[[+loginfp.request_uri]]\" />\n        <input type=\"hidden\" name=\"login_fp_service\" value=\"forgotpassword\" />\n        <div class=\"mb-3\">\n            <label for=\"ajaxlogin-username\" class=\"form-label\">[[%ajaxlogin_login]]:</label>\n            <input type=\"text\" class=\"form-control\" id=\"ajaxlogin-username\" name=\"username\" value=\"[[+loginfp.post.username]]\" placeholder=\"[[%ajaxlogin_login]]\">\n            <div class=\"invalid-feedback d-block\">[[+error.username]]</div>\n        </div>\n        <div class=\"mb-3\">\n            <label for=\"ajaxlogin-email\" class=\"form-label\">[[%ajaxlogin_email]]:</label>\n            <input type=\"email\" class=\"form-control\" id=\"ajaxlogin-email\" name=\"email\" value=\"[[+loginfp.post.email]]\" placeholder=\"[[%ajaxlogin_email]]\">\n            <div class=\"invalid-feedback d-block\">[[+error.email]]</div>\n        </div>\n        <div class=\"invalid-feedback d-block\">[[+loginfp.errors]]</div>\n        <button type=\"submit\" class=\"btn btn-primary ajaxlogin-action\">[[%ajaxlogin_reset_pass]]</button>\n    </form>\n</div>\n"
+    },
+    {
+      "id": 17,
+      "name": "ajaxLoginForgotPassEmailTpl",
+      "static": 0,
+      "static_file": "core/components/ajaxlogin/elements/chunks/chunk.chunk.ajaxloginforgotpassemail.tpl",
+      "code": ""
+    },
+    {
+      "id": 18,
+      "name": "ajaxLoginForgotPassSentTpl",
+      "static": 0,
+      "static_file": "core/components/ajaxlogin/elements/chunks/chunk.ajaxloginforgotpasssent.tpl",
+      "code": "<div class=\"my-3\">\n\t<legend>[[%ajaxlogin_forgot_sent_email_title]]</legend>\n\t<div class=\"alert alert-info\" role=\"alert\">\n\t\t[[%ajaxlogin_forgot_sent_email_body? &email=`[[+email]]`]]\n\t</div>\n</div>\n"
+    },
+    {
+      "id": 19,
+      "name": "ajaxLoginFormTpl",
+      "static": 0,
+      "static_file": "core/components/ajaxlogin/elements/chunks/chunk.ajaxloginform.tpl",
+      "code": "<div class=\"ajaxlogin-form\">\n    <form action=\"/\" method=\"post\" role=\"form\">\n        <legend>[[%ajaxlogin_auth]]</legend>\n        <input type=\"hidden\" name=\"service\" value=\"login\" />\n        <div class=\"mb-3\">\n            <label for=\"ajaxlogin-username\" class=\"form-label\">[[%ajaxlogin_login]]:</label>\n            <input type=\"text\" class=\"form-control\" id=\"ajaxlogin-username\" name=\"username\" value=\"[[+username]]\" placeholder=\"[[%ajaxlogin_login]]\" required>\n        </div>\n        <div class=\"mb-3\">\n            <label for=\"ajaxlogin-password\" class=\"form-label\">[[%login.password]]:</label>\n            <input type=\"password\" class=\"form-control\" id=\"ajaxlogin-password\" name=\"password\" value=\"[[+password]]\" placeholder=\"[[%login.password]]\" required>\n        </div>\n        <div class=\"invalid-feedback d-block\">[[+errors]]</div>\n        <button type=\"submit\" class=\"btn btn-primary ajaxlogin-action\">[[%ajaxlogin_auth]]</button>\n    </form>\n</div>\n"
+    },
+    {
+      "id": 20,
+      "name": "ajaxLoginModalTpl",
+      "static": 0,
+      "static_file": "core/components/ajaxlogin/elements/chunks/chunk.ajaxloginmodal.tpl",
+      "code": "<div class=\"modal fade\" id=\"ajaxlogin-modal\" tabindex=\"-1\" aria-labelledby=\"ajaxlogin-modal-Label\" aria-hidden=\"true\">\n    <div class=\"modal-dialog\">\n        <div class=\"modal-content\">\n            <div class=\"modal-header\">\n                <button type=\"button\" class=\"btn-close\" data-bs-dismiss=\"modal\" aria-label=\"Close\"></button>\n            </div>\n            <div class=\"modal-body\">\n                <nav class=\"nav nav-pills nav-fill gap-2\">\n                        <a href=\"#ajaxLoginForm\" class=\"nav-link ajaxlogin-btn ajaxlogin ajaxlogin-Login\" data-toggle=\"tab\" data-ajaxlogin=\"Login\">\n                            [[%ajaxlogin_auth]]\n                        </a>\n                        <a href=\"#ajaxLoginForm\" class=\"nav-link ajaxlogin-btn ajaxlogin ajaxlogin-Register\" data-toggle=\"tab\" data-ajaxlogin=\"Register\">\n                            [[%ajaxlogin_register]]\n                        </a>\n                        <a href=\"#ajaxLoginForm\" class=\"nav-link ajaxlogin-btn ajaxlogin ajaxlogin-ForgotPassword\" data-toggle=\"tab\" data-ajaxlogin=\"ForgotPassword\">\n                            [[%ajaxlogin_forgot]]\n                        </a>\n                </nav>\n\n                <div class=\"tab-content\">\n                    <div class=\"tab-pane active\" id=\"ajaxLoginForm\"></div>\n                </div>\n            </div>\n            <div class=\"modal-footer\">\n                <button type=\"button\" class=\"btn btn-secondary\" data-bs-dismiss=\"modal\">[[%ajaxlogin_close]]</button>\n            </div>\n        </div>\n    </div>\n</div>\n"
+    },
+    {
+      "id": 21,
+      "name": "ajaxLoginRegisterFormTpl",
+      "static": 0,
+      "static_file": "core/components/ajaxlogin/elements/chunks/chunk.ajaxloginregisterform.tpl",
+      "code": "<div class=\"ajaxlogin-form ajaxlogin-register\">\n    <form action=\"/\" method=\"post\" role=\"form\">\n        <legend>[[%ajaxlogin_register]]</legend>\n        <input type=\"hidden\" name=\"nospam:blank\" value=\"\" />\n        <div class=\"mb-3\">\n            <label for=\"ajaxlogin-username\" class=\"form-label\">[[%ajaxlogin_login]]:</label>\n            <input type=\"text\" class=\"form-control\" id=\"ajaxlogin-username\" name=\"username:required:minLength=3\" value=\"[[+username]]\" placeholder=\"[[%ajaxlogin_login]]\" required>\n            <div class=\"invalid-feedback d-block\">[[+error.username]]</div>\n        </div>\n        <div class=\"mb-3\">\n            <label for=\"ajaxlogin-fullname\" class=\"form-label\">[[%ajaxlogin_fullname]]:</label>\n            <input type=\"text\" class=\"form-control\" id=\"ajaxlogin-fullname\" name=\"fullname:required\" value=\"[[+fullname]]\" placeholder=\"[[%ajaxlogin_fullname]]\" required>\n            <div class=\"invalid-feedback d-block\">[[+error.fullname]]</div>\n        </div>\n        <div class=\"mb-3\">\n            <label for=\"ajaxlogin-email\" class=\"form-label\">[[%ajaxlogin_email]]:</label>\n            <input type=\"email\" class=\"form-control\" id=\"ajaxlogin-email\" name=\"email:email\" value=\"[[+email]]\" placeholder=\"[[%ajaxlogin_email]]\" required>\n            <div class=\"invalid-feedback d-block\">[[+error.email]]</div>\n        </div>\n        <div class=\"mb-3\">\n            <label for=\"ajaxlogin-password\" class=\"form-label\">[[%ajaxlogin_password]]:</label>\n            <input type=\"password\" class=\"form-control\" id=\"ajaxlogin-password\" name=\"password:required:minLength=6\" value=\"[[+password]]\" placeholder=\"[[%ajaxlogin_password]]\" required>\n            <div class=\"invalid-feedback d-block\">[[+error.password]]</div>\n        </div>\n        <div class=\"mb-3\">\n            <label for=\"ajaxlogin-password-confirm\" class=\"form-label\">[[%ajaxlogin_password_confirm]]:</label>\n            <input type=\"password\" class=\"form-control\" id=\"ajaxlogin-password-confirm\" name=\"password_confirm:password_confirm=`password`\" value=\"[[+password_confirm]]\" placeholder=\"[[%ajaxlogin_password_confirm]]\" required>\n            <div class=\"invalid-feedback d-block\">[[+error.password_confirm]]</div>\n        </div>\n        <div class=\"invalid-feedback d-block\">[[+error.message]]</div>\n        <button type=\"submit\" class=\"btn btn-primary ajaxlogin-action\">[[%ajaxlogin_register]]</button>\n    </form>\n</div>\n"
+    },
+    {
+      "id": 22,
+      "name": "head",
+      "static": 1,
+      "static_file": "assets/theme/chunk/head.html",
+      "code": null
+    },
+    {
+      "id": 23,
+      "name": "header",
+      "static": 1,
+      "static_file": "assets/theme/chunk/header.html",
+      "code": null
+    },
+    {
+      "id": 24,
+      "name": "footer",
+      "static": 1,
+      "static_file": "assets/theme/chunk/footer.html",
+      "code": null
+    },
+    {
+      "id": 25,
+      "name": "lk_profile",
+      "static": 1,
+      "static_file": "assets/theme/chunk/lk_profile.html",
+      "code": null
+    },
+    {
+      "id": 26,
+      "name": "lk_objects",
+      "static": 1,
+      "static_file": "assets/theme/chunk/lk_objects.html",
+      "code": null
+    },
+    {
+      "id": 27,
+      "name": "lk_publish",
+      "static": 1,
+      "static_file": "assets/theme/chunk/lk_publish.html",
+      "code": null
+    },
+    {
+      "id": 28,
+      "name": "lk_password",
+      "static": 1,
+      "static_file": "assets/theme/chunk/lk_password.html",
+      "code": null
+    },
+    {
+      "id": 29,
+      "name": "lk_admin",
+      "static": 1,
+      "static_file": "assets/theme/chunk/lk_admin.html",
+      "code": null
+    },
+    {
+      "id": 30,
+      "name": "lk_header",
+      "static": 1,
+      "static_file": "assets/theme/chunk/lk_header.html",
+      "code": null
+    },
+    {
+      "id": 31,
+      "name": "lk_nav",
+      "static": 1,
+      "static_file": "assets/theme/chunk/lk_nav.html",
+      "code": null
+    },
+    {
+      "id": 32,
+      "name": "lk_access_denied",
+      "static": 1,
+      "static_file": "assets/theme/chunk/lk_access_denied.html",
+      "code": null
+    },
+    {
+      "id": 33,
+      "name": "lk_scripts",
+      "static": 1,
+      "static_file": "assets/theme/chunk/lk_scripts.html",
+      "code": null
+    },
+    {
+      "id": 34,
+      "name": "card_missing",
+      "static": 1,
+      "static_file": "assets/theme/chunk/card_missing.html",
+      "code": null
+    },
+    {
+      "id": 35,
+      "name": "tpl_feed_item",
+      "static": 1,
+      "static_file": "assets/theme/chunk/tpl_feed_item.html",
+      "code": null
+    },
+    {
+      "id": 37,
+      "name": "VpoiskSitemapWrapper",
+      "static": 0,
+      "static_file": "",
+      "code": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<urlset xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\">\n[[+output]]\n<url><loc>https://v-poisk.ru/assets/theme/legal/user-agreement.html</loc></url>\n<url><loc>https://v-poisk.ru/assets/theme/legal/personal-data-policy.html</loc></url>\n</urlset>"
+    }
+  ],
+  "markup": [
+    {
+      "id": 2,
+      "uri": "login",
+      "content": "[[!AuthHandler]]\r\n<div id=\"loginFormContainer\">\r\n    <div class=\"al-container\">\r\n        <div class=\"al-tabs\">\r\n            <div class=\"al-tab active\" data-tab=\"login\">Вход</div>\r\n            <div class=\"al-tab\" data-tab=\"register\">Регистрация</div>\r\n        </div>\r\n        <form id=\"ajaxLoginForm\" class=\"al-form\" method=\"post\">\r\n            <input type=\"hidden\" name=\"action\" value=\"login\">\r\n            <div class=\"al-form-group\">\r\n                <label>Логин или Email</label>\r\n                <input type=\"text\" name=\"username\" required placeholder=\"Введите логин или email\">\r\n            </div>\r\n            <div class=\"al-form-group\">\r\n                <label>Пароль</label>\r\n                <input type=\"password\" name=\"password\" required placeholder=\"Введите пароль\">\r\n            </div>\r\n            <div class=\"al-form-group\">\r\n                <label class=\"al-checkbox\">\r\n                    <input type=\"checkbox\" name=\"rememberme\" value=\"1\"> Запомнить меня\r\n                </label>\r\n            </div>\r\n            <button type=\"submit\" class=\"al-btn\">Войти</button>\r\n            <div class=\"al-links\">\r\n                <a href=\"#\" onclick=\"alert('Для восстановления пароля обратитесь к администратору: [[++emailsender]]'); return false;\">Забыли пароль?</a>\r\n            </div>\r\n            <div id=\"loginMessage\" class=\"al-error\"></div>\r\n        </form>\r\n    </div>\r\n</div>\r\n\r\n<div id=\"registerFormContainer\" style=\"display:none;\">\r\n    <div class=\"al-container\">\r\n        <div class=\"al-tabs\">\r\n            <div class=\"al-tab\" data-tab=\"login\">Вход</div>\r\n            <div class=\"al-tab active\" data-tab=\"register\">Регистрация</div>\r\n        </div>\r\n        <form id=\"ajaxRegisterForm\" class=\"al-form\" method=\"post\">\r\n            <input type=\"hidden\" name=\"action\" value=\"register\">\r\n            <div class=\"al-form-group\">\r\n                <label>Имя и фамилия</label>\r\n                <input type=\"text\" name=\"fullname\" required placeholder=\"Иванов Иван\">\r\n            </div>\r\n            <div class=\"al-form-group\">\r\n                <label>Email</label>\r\n                <input type=\"email\" name=\"email\" required placeholder=\"ivan@example.com\">\r\n            </div>\r\n            <div class=\"al-form-group\">\r\n                <label>Телефон</label>\r\n                <input type=\"tel\" name=\"phone\" placeholder=\"+7 (999) 123-45-67\">\r\n            </div>\r\n            <div class=\"al-form-group\">\r\n                <label>Пароль</label>\r\n                <input type=\"password\" name=\"password\" required placeholder=\"Минимум 6 символов\">\r\n            </div>\r\n            <div class=\"al-form-group\">\r\n                <label>Подтверждение пароля</label>\r\n                <input type=\"password\" name=\"password_confirm\" required placeholder=\"Повторите пароль\">\r\n            </div>\r\n            <button type=\"submit\" class=\"al-btn\">Зарегистрироваться</button>\r\n            <div id=\"registerMessage\" class=\"al-error\"></div>\r\n        </form>\r\n    </div>\r\n</div>\r\n\r\n<div class=\"back-link\">\r\n    <a href=\"[[~1]]\">← Вернуться на главную</a>\r\n</div>\r\n\r\n<style>\r\n.al-container {\r\n    max-width: 450px;\r\n    margin: 50px auto;\r\n    background: white;\r\n    border-radius: 20px;\r\n    overflow: hidden;\r\n    box-shadow: 0 20px 40px rgba(0,0,0,0.1);\r\n}\r\n.al-tabs {\r\n    display: flex;\r\n    border-bottom: 2px solid #eef2f5;\r\n}\r\n.al-tab {\r\n    flex: 1;\r\n    text-align: center;\r\n    padding: 15px;\r\n    cursor: pointer;\r\n    font-weight: 600;\r\n    color: #666;\r\n    transition: 0.2s;\r\n}\r\n.al-tab.active {\r\n    color: #FF6D00;\r\n    border-bottom: 2px solid #FF6D00;\r\n    margin-bottom: -2px;\r\n}\r\n.al-form {\r\n    padding: 30px;\r\n}\r\n.al-form-group {\r\n    margin-bottom: 18px;\r\n}\r\n.al-form-group label {\r\n    display: block;\r\n    margin-bottom: 8px;\r\n    font-weight: 500;\r\n    color: #333;\r\n}\r\n.al-form-group input {\r\n    width: 100%;\r\n    padding: 12px;\r\n    border: 1px solid #ddd;\r\n    border-radius: 10px;\r\n    font-size: 16px;\r\n}\r\n.al-checkbox {\r\n    display: flex;\r\n    align-items: center;\r\n    gap: 8px;\r\n    cursor: pointer;\r\n}\r\n.al-checkbox input {\r\n    width: auto;\r\n}\r\n.al-btn {\r\n    background: #FF6D00;\r\n    color: white;\r\n    width: 100%;\r\n    padding: 14px;\r\n    border: none;\r\n    border-radius: 50px;\r\n    font-size: 16px;\r\n    font-weight: 600;\r\n    cursor: pointer;\r\n}\r\n.al-btn:hover {\r\n    background: #FF9E00;\r\n}\r\n.al-error {\r\n    color: #e74c3c;\r\n    font-size: 14px;\r\n    margin-top: 10px;\r\n    text-align: center;\r\n}\r\n.al-success {\r\n    color: #27ae60;\r\n    font-size: 14px;\r\n    margin-top: 10px;\r\n    text-align: center;\r\n}\r\n.al-links {\r\n    text-align: center;\r\n    margin-top: 15px;\r\n}\r\n.al-links a {\r\n    color: #0077B6;\r\n    text-decoration: none;\r\n}\r\n.back-link {\r\n    text-align: center;\r\n    margin-top: 20px;\r\n}\r\n.back-link a {\r\n    color: #0077B6;\r\n    text-decoration: none;\r\n}\r\n</style>\r\n\r\n<script>\r\n// Переключение табов\r\nconst loginContainer = document.getElementById('loginFormContainer');\r\nconst registerContainer = document.getElementById('registerFormContainer');\r\n\r\nfunction switchTab(tabType) {\r\n    if (tabType === 'login') {\r\n        loginContainer.style.display = 'block';\r\n        registerContainer.style.display = 'none';\r\n    } else {\r\n        loginContainer.style.display = 'none';\r\n        registerContainer.style.display = 'block';\r\n    }\r\n}\r\n\r\ndocument.querySelectorAll('.al-tab').forEach(tab => {\r\n    tab.addEventListener('click', function() {\r\n        const tabType = this.dataset.tab;\r\n        document.querySelectorAll('.al-tab').forEach(t => t.classList.remove('active'));\r\n        this.classList.add('active');\r\n        switchTab(tabType);\r\n    });\r\n});\r\n\r\n// Обработка формы входа\r\nconst loginForm = document.getElementById('ajaxLoginForm');\r\nif (loginForm) {\r\n    loginForm.addEventListener('submit', async function(e) {\r\n        e.preventDefault();\r\n        const formData = new FormData(this);\r\n        \r\n        try {\r\n            const response = await fetch('[[~2]]', {\r\n                method: 'POST',\r\n                headers: { 'X-Requested-With': 'XMLHttpRequest' },\r\n                body: formData\r\n            });\r\n            const result = await response.json();\r\n            \r\n            if (result.success) {\r\n                window.location.href = '[[~3]]';\r\n            } else {\r\n                document.getElementById('loginMessage').innerHTML = result.message || 'Ошибка входа';\r\n            }\r\n        } catch (error) {\r\n            document.getElementById('loginMessage').innerHTML = 'Ошибка соединения';\r\n        }\r\n    });\r\n}\r\n\r\n// Обработка формы регистрации\r\nconst registerForm = document.getElementById('ajaxRegisterForm');\r\nif (registerForm) {\r\n    registerForm.addEventListener('submit', async function(e) {\r\n        e.preventDefault();\r\n        const password = this.querySelector('[name=\"password\"]').value;\r\n        const confirm = this.querySelector('[name=\"password_confirm\"]').value;\r\n        \r\n        if (password !== confirm) {\r\n            document.getElementById('registerMessage').innerHTML = 'Пароли не совпадают';\r\n            return;\r\n        }\r\n        \r\n        if (password.length < 6) {\r\n            document.getElementById('registerMessage').innerHTML = 'Пароль должен быть не менее 6 символов';\r\n            return;\r\n        }\r\n        \r\n        const formData = new FormData(this);\r\n        \r\n        try {\r\n            const response = await fetch('[[~2]]', {\r\n                method: 'POST',\r\n                headers: { 'X-Requested-With': 'XMLHttpRequest' },\r\n                body: formData\r\n            });\r\n            const result = await response.json();\r\n            \r\n            if (result.success) {\r\n                const msgDiv = document.getElementById('registerMessage');\r\n                msgDiv.innerHTML = '<span class=\"al-success\">Регистрация успешна! Теперь войдите.</span>';\r\n                setTimeout(() => {\r\n                    document.querySelectorAll('.al-tab')[0].click();\r\n                    registerForm.reset();\r\n                }, 2000);\r\n            } else {\r\n                document.getElementById('registerMessage').innerHTML = result.message || 'Ошибка регистрации';\r\n            }\r\n        } catch (error) {\r\n            document.getElementById('registerMessage').innerHTML = 'Ошибка соединения';\r\n        }\r\n    });\r\n}\r\n</script>"
+    },
+    {
+      "id": 3,
+      "uri": "profile",
+      "content": "[[!ProfileHandler]]\r\n[[!UserData]]\r\n[[!getUserReports? &output=`0`]]  <!-- ТОЛЬКО статистика, без HTML -->\r\n\r\n[[$head?]]\r\n\r\n[[$header?]]\r\n\r\n<main class=\"container\">\r\n    [[!isLoggedIn?\r\n        &logged=`\r\n            <div class=\"lk-container\">\r\n                [[$lk_header]]\r\n                \r\n                [[$lk_nav]]\r\n                \r\n                [[$lk_profile]]\r\n                \r\n                [[$lk_objects]]\r\n                \r\n                [[$lk_publish]]\r\n                \r\n                [[$lk_password]]\r\n                \r\n                [[!isAdmin? &then=`[[$lk_admin]]`]]\r\n            </div>\r\n            \r\n            [[$lk_scripts]]\r\n        `\r\n        &guest=`\r\n            [[$lk_access_denied]]\r\n        `\r\n    ]]\r\n</main>\r\n\r\n[[$footer?]]"
+    },
+    {
+      "id": 47,
+      "uri": "edit-report",
+      "content": "[[!ProfileHandler]]\r\n[[!EditReport]]"
+    },
+    {
+      "id": 416,
+      "uri": "novosti/rss.xml",
+      "content": "[[!NewsRss]]"
+    }
+  ],
+  "events": [
+    {
+      "pluginid": 1,
+      "event": "OnChunkFormPrerender",
+      "priority": 0
+    },
+    {
+      "pluginid": 1,
+      "event": "OnDocFormPrerender",
+      "priority": 0
+    },
+    {
+      "pluginid": 1,
+      "event": "OnFileCreateFormPrerender",
+      "priority": 0
+    },
+    {
+      "pluginid": 1,
+      "event": "OnFileEditFormPrerender",
+      "priority": 0
+    },
+    {
+      "pluginid": 1,
+      "event": "OnManagerPageBeforeRender",
+      "priority": 0
+    },
+    {
+      "pluginid": 1,
+      "event": "OnPluginFormPrerender",
+      "priority": 0
+    },
+    {
+      "pluginid": 1,
+      "event": "OnRichTextEditorRegister",
+      "priority": 0
+    },
+    {
+      "pluginid": 1,
+      "event": "OnSnipFormPrerender",
+      "priority": 0
+    },
+    {
+      "pluginid": 1,
+      "event": "OnTempFormPrerender",
+      "priority": 0
+    },
+    {
+      "pluginid": 1,
+      "event": "OnTVInputRenderList",
+      "priority": 0
+    },
+    {
+      "pluginid": 2,
+      "event": "OnSiteRefresh",
+      "priority": 0
+    },
+    {
+      "pluginid": 2,
+      "event": "OnWebPagePrerender",
+      "priority": -101
+    },
+    {
+      "pluginid": 3,
+      "event": "OnManagerPageBeforeRender",
+      "priority": 0
+    },
+    {
+      "pluginid": 3,
+      "event": "OnRichTextBrowserInit",
+      "priority": 0
+    },
+    {
+      "pluginid": 3,
+      "event": "OnRichTextEditorInit",
+      "priority": 0
+    },
+    {
+      "pluginid": 3,
+      "event": "OnRichTextEditorRegister",
+      "priority": 0
+    },
+    {
+      "pluginid": 4,
+      "event": "OnHandleRequest",
+      "priority": 0
+    },
+    {
+      "pluginid": 5,
+      "event": "OnHandleRequest",
+      "priority": 0
+    },
+    {
+      "pluginid": 5,
+      "event": "OnLoadWebDocument",
+      "priority": 0
+    },
+    {
+      "pluginid": 5,
+      "event": "OnPageNotFound",
+      "priority": 0
+    }
+  ]
+}

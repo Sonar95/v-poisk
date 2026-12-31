@@ -1,0 +1,792 @@
+<div id="tab-admin" class="lk-tab">
+    <div class="lk-card">
+        <div class="admin-heading">
+            <h3><i class="fas fa-shield-alt"></i> Администрирование</h3>
+            <div class="admin-refresh">
+                <span id="adminRefreshStatus" role="status" aria-live="polite"></span>
+                <button id="adminRefreshButton" type="button" class="btn btn-outline">
+                    <i class="fas fa-sync-alt" aria-hidden="true"></i> Обновить данные
+                </button>
+            </div>
+        </div>
+        
+        <!-- Вкладки внутри админки -->
+        <div class="admin-subnav">
+            <button class="admin-subnav-btn active" data-admin-tab="all-reports">
+                <i class="fas fa-clipboard-list"></i> Все заявки
+            </button>
+            <button class="admin-subnav-btn" data-admin-tab="users">
+                <i class="fas fa-users"></i> Пользователи
+            </button>
+            <button class="admin-subnav-btn" data-admin-tab="statistics">
+                <i class="fas fa-chart-line"></i> Статистика
+            </button>
+            <button class="admin-subnav-btn" data-admin-tab="ticker" [[!isAdmin? &then=`` &else=`hidden`]]>
+                <i class="fas fa-bullhorn"></i> Бегущая строка
+            </button>
+
+            <button class="admin-subnav-btn" data-admin-tab="settings">
+                <i class="fas fa-cog"></i> Настройки
+            </button>
+        </div>
+        
+        <!-- Все заявки -->
+        <div id="admin-all-reports" class="admin-tab-content active">
+            <div class="admin-filters">
+                <select id="filterCategory" class="admin-filter">
+                    <option value="">Все категории</option>
+                    <option value="5">Пропавшие на СВО</option>
+                    <option value="6">Пропавшие дети</option>
+                    <option value="25">Пропавшие гражданские</option>
+                </select>
+                <select id="filterStatus" class="admin-filter">
+                    <option value="">Все статусы</option>
+                    <option value="moderation">Модерация</option>
+                    <option value="rejected">Отклонено</option>
+                    <option value="searching">В поиске</option>
+                    <option value="found">Найден</option>
+                    <option value="closed">Закрыта</option>
+                </select>
+                <input type="text" id="filterSearch" class="admin-filter" placeholder="Поиск по ФИО...">
+                <button id="resetFilters" class="btn btn-outline">Сбросить</button>
+            </div>
+            <div id="allReportsList" class="reports-list-container">
+                [[!getAllReports]]
+            </div>
+        </div>
+        
+        <!-- Пользователи -->
+        <div id="admin-users" class="admin-tab-content" style="display:none;">
+            <div class="admin-filters">
+                <input type="text" id="userSearch" class="admin-filter" placeholder="Поиск по имени или email...">
+                <button id="resetUserFilters" class="btn btn-outline">Сбросить</button>
+            </div>
+            <div id="usersList" class="users-list-container">
+                [[!getAllUsers]]
+            </div>
+        </div>
+        
+        <!-- Статистика -->
+        <div id="admin-statistics" class="admin-tab-content" style="display:none;">
+            <div class="stats-grid">
+                <div class="stats-card">
+                    <i class="fas fa-chart-simple"></i>
+                    <div class="stats-number" id="totalReports">[[!getReportsCount? &status=`all`]]</div>
+                    <div class="stats-label">Всего заявок</div>
+                </div>
+                <div class="stats-card">
+                    <i class="fas fa-spinner"></i>
+                    <div class="stats-number" id="searchingReports">[[!getReportsCount? &status=`searching`]]</div>
+                    <div class="stats-label">В поиске</div>
+                </div>
+                <div class="stats-card">
+                    <i class="fas fa-check-circle"></i>
+                    <div class="stats-number" id="foundReports">[[!getReportsCount? &status=`found`]]</div>
+                    <div class="stats-label">Найдено</div>
+                </div>
+                <div class="stats-card">
+                    <i class="fas fa-users"></i>
+                    <div class="stats-number" id="totalUsers">[[!getUsersCount]]</div>
+                    <div class="stats-label">Пользователей</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Бегущая строка -->
+        <div id="admin-ticker" class="admin-tab-content" style="display:none;" [[!isAdmin? &then=`` &else=`hidden`]]>
+            <div class="ticker-settings">
+                <div class="ticker-settings__heading">
+                    <div>
+                        <h4>Бегущая строка на главной и в ленте</h4>
+                        <p>Измените сообщение и скорость его движения. Чем меньше число, тем быстрее движется текст.</p>
+                    </div>
+                    <span class="ticker-settings__admin"><i class="fas fa-lock"></i> Только администратор</span>
+                </div>
+
+                <form id="tickerSettingsForm">
+                    <div class="form-group">
+                        <label for="tickerText">Текст строки</label>
+                        <textarea id="tickerText" name="ticker_text" class="form-control" rows="4" maxlength="600" required>[[++ticker_text:default=`⚠️ ВАЖНАЯ ИНФОРМАЦИЯ: Если вы видели человека с ориентировки, немедленно сообщите 112 · 📢 Новые методы поиска | Волонтеры требуются в каждый регион · 🆘 Будьте внимательны, каждая минута на счету`:htmlent]]</textarea>
+                        <div class="ticker-settings__meta"><span>Каждое сообщение вводите с новой строки</span><span id="tickerTextCount">0 / 600</span></div>
+                    </div>
+
+                    <div class="form-group ticker-settings__speed">
+                        <label for="tickerSpeed">Скорость анимации</label>
+                        <div class="ticker-settings__speed-control">
+                            <input id="tickerSpeed" name="ticker_speed" type="range" min="10" max="120" step="1" value="[[++ticker_speed:default=`42`]]">
+                            <output id="tickerSpeedValue" for="tickerSpeed">[[++ticker_speed:default=`42`]] сек.</output>
+                        </div>
+                        <div class="ticker-settings__scale"><span>Быстрее</span><span>Медленнее</span></div>
+                    </div>
+
+                    <div class="ticker-settings__actions">
+                        <button id="tickerSaveButton" type="submit" class="btn btn-primary"><i class="fas fa-save"></i> Сохранить</button>
+                        <span id="tickerSettingsStatus" class="ticker-settings__status" role="status" aria-live="polite"></span>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Новости на главной -->
+        <!-- Настройки -->
+        <div id="admin-settings" class="admin-tab-content" style="display:none;">
+            <div class="settings-form">
+                <h4>Общие настройки</h4>
+                <form id="adminSettingsForm">
+                    <div class="form-group">
+                        <label for="reportsPerPage">Заявок на странице</label>
+                        <input id="reportsPerPage" type="number" name="reports_per_page" value="[[++reports_per_page:default=`20`]]" min="1" max="100" step="1" class="form-control" required>
+                        <small class="admin-settings-hint">Допустимое значение: от 1 до 100. По умолчанию — 20.</small>
+                    </div>
+                    <div class="form-group">
+                        <label for="missingDirections">Регионы пропажи</label>
+                        <textarea id="missingDirections" name="missing_directions" class="form-control" rows="15" maxlength="10000" required></textarea>
+                        <small class="admin-settings-hint">Один регион на строку. Порядок строк определяет порядок в списке при создании и редактировании заявки.</small>
+                    </div>
+                    <div class="ticker-settings__actions">
+                        <button id="adminSettingsSaveButton" type="submit" class="btn btn-primary">Сохранить настройки</button>
+                        <span id="adminSettingsStatus" class="ticker-settings__status" role="status" aria-live="polite"></span>
+                    </div>
+                </form>
+                <div class="admin-cache-settings">
+                    <h4>Кэш сайта</h4>
+                    <p>Обновите кэш, если изменения на сайте не появились сразу.</p>
+                    <div class="ticker-settings__actions">
+                        <button id="clearSiteCacheButton" type="button" class="btn btn-secondary"><i class="fas fa-sync-alt"></i> Сбросить кэш сайта</button>
+                        <span id="clearSiteCacheStatus" class="ticker-settings__status" role="status" aria-live="polite"></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .admin-heading { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 20px; flex-wrap: wrap; }
+    .admin-heading h3 { margin: 0; }
+    .admin-refresh { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .admin-refresh .btn { display: inline-flex; align-items: center; gap: 8px; }
+    .admin-refresh .btn:disabled { opacity: .65; cursor: wait; }
+    #adminRefreshStatus { color: #516680; font-size: 13px; }
+    #adminRefreshStatus.is-error { color: #b42318; }
+    @media (max-width: 600px) {
+        .admin-heading, .admin-refresh, .admin-refresh .btn { width: 100%; }
+        .admin-refresh .btn { justify-content: center; }
+    }
+    .admin-subnav {
+        display: flex;
+        gap: 10px;
+        margin-bottom: 25px;
+        border-bottom: 1px solid #eef2f5;
+        padding-bottom: 10px;
+        flex-wrap: wrap;
+    }
+    .admin-subnav-btn {
+        background: none;
+        border: none;
+        padding: 10px 20px;
+        font-size: 14px;
+        font-weight: 600;
+        cursor: pointer;
+        color: #666;
+        border-radius: 30px;
+        transition: 0.2s;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+    .admin-subnav-btn:hover {
+        background: #eef2f8;
+    }
+    .admin-subnav-btn.active {
+        background: #FF6D00;
+        color: white;
+    }
+    .admin-filters {
+        display: flex;
+        gap: 15px;
+        margin-bottom: 25px;
+        flex-wrap: wrap;
+        align-items: center;
+    }
+    .admin-filter {
+        padding: 10px 16px;
+        border: 1px solid #ddd;
+        border-radius: 30px;
+        font-size: 14px;
+        background: white;
+        min-width: 150px;
+    }
+    .admin-filter:focus {
+        outline: none;
+        border-color: #FF6D00;
+    }
+    .stats-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 20px;
+        margin-bottom: 30px;
+    }
+    .stats-card {
+        background: #f8f9fa;
+        border-radius: 20px;
+        padding: 25px;
+        text-align: center;
+    }
+    .stats-card i {
+        font-size: 40px;
+        color: #FF6D00;
+        margin-bottom: 10px;
+    }
+    .stats-number {
+        font-size: 32px;
+        font-weight: bold;
+        color: #023E8A;
+    }
+    .stats-label {
+        font-size: 14px;
+        color: #666;
+    }
+    .pagination-container {
+        display: flex;
+        justify-content: center;
+        gap: 8px;
+        margin-top: 25px;
+        flex-wrap: wrap;
+    }
+    .pagination-btn {
+        padding: 8px 14px;
+        border: 1px solid #ddd;
+        background: white;
+        border-radius: 8px;
+        cursor: pointer;
+        transition: 0.2s;
+        font-size: 14px;
+        font-weight: 500;
+    }
+    .pagination-btn:hover {
+        background: #FF6D00;
+        color: white;
+        border-color: #FF6D00;
+    }
+    .pagination-btn.active {
+        background: #FF6D00;
+        color: white;
+        border-color: #FF6D00;
+    }
+    .ticker-settings {
+        max-width: 850px;
+        padding: 26px;
+        border: 1px solid #e4eaf0;
+        border-radius: 20px;
+        background: #f8fafc;
+    }
+    .ticker-settings__heading {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 20px;
+        margin-bottom: 24px;
+    }
+    .ticker-settings__heading h4 { margin-bottom: 7px; color: #023E8A; font-size: 20px; }
+    .ticker-settings__heading p { max-width: 600px; color: #667789; font-size: 14px; line-height: 1.5; }
+    .ticker-settings__admin {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        flex: 0 0 auto;
+        padding: 7px 11px;
+        border-radius: 999px;
+        background: #eaf3fb;
+        color: #24577f;
+        font-size: 12px;
+        font-weight: 700;
+    }
+    .ticker-settings textarea.form-control { width: 100%; min-height: 112px; resize: vertical; }
+    .settings-form textarea.form-control { width: 100%; box-sizing: border-box; min-height: 280px; resize: vertical; }
+    .admin-cache-settings { margin-top: 28px; padding-top: 24px; border-top: 1px solid #e6edf3; }
+    .admin-cache-settings p { margin-top: 8px; color: #667789; font-size: 14px; }
+    .ticker-settings__meta,
+    .ticker-settings__scale {
+        display: flex;
+        justify-content: space-between;
+        margin-top: 6px;
+        color: #7b8996;
+        font-size: 12px;
+    }
+    .ticker-settings__speed-control { display: flex; align-items: center; gap: 18px; }
+    .ticker-settings__speed-control input { flex: 1; accent-color: #FF6D00; }
+    .ticker-settings__speed-control output {
+        min-width: 78px;
+        padding: 7px 10px;
+        border-radius: 10px;
+        background: #fff;
+        color: #023E8A;
+        font-weight: 700;
+        text-align: center;
+    }
+    .ticker-settings__actions { display: flex; align-items: center; gap: 14px; margin-top: 24px; }
+    .ticker-settings__status { color: #536779; font-size: 14px; }
+    .ticker-settings__status.is-success { color: #137a46; }
+    .ticker-settings__status.is-error { color: #b6372d; }
+    .admin-settings-hint { display: block; margin-top: 6px; color: #7b8996; font-size: 12px; line-height: 1.4; }
+    @media (max-width: 768px) {
+        .admin-subnav-btn span {
+            display: none;
+        }
+        .ticker-settings { padding: 18px; }
+        .ticker-settings__heading { flex-direction: column; }
+    }
+</style>
+
+<script>
+// ========== ГЛОБАЛЬНЫЕ ФУНКЦИИ ==========
+
+// Загрузка заявок
+function loadReportsPage(page) {
+    const category = document.getElementById('filterCategory') ? document.getElementById('filterCategory').value : '';
+    const status = document.getElementById('filterStatus') ? document.getElementById('filterStatus').value : '';
+    const search = document.getElementById('filterSearch') ? document.getElementById('filterSearch').value : '';
+    
+    const formData = new URLSearchParams();
+    formData.append('action', 'get_all_reports');
+    formData.append('category', category);
+    formData.append('status', status);
+    formData.append('search', search);
+    formData.append('page', page);
+    
+    fetch(window.location.href, {
+        method: 'POST',
+        headers: { 'X-Requested-With': 'XMLHttpRequest', 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: formData.toString()
+    })
+    .then(response => response.json())
+    .then(data => {
+        const container = document.getElementById('allReportsList');
+        if (container && data.html) {
+            container.innerHTML = data.html;
+            // ПЕРЕПРИВЯЗЫВАЕМ ОБРАБОТЧИКИ ПОСЛЕ ЗАГРУЗКИ
+            bindPaginationEvents();
+        }
+    })
+    .catch(error => console.error('Error:', error));
+}
+
+// Привязка обработчиков к кнопкам пагинации
+function bindPaginationEvents() {
+    document.querySelectorAll('.pagination-btn').forEach(btn => {
+        // Удаляем старый обработчик, чтобы не было дублей
+        btn.removeEventListener('click', paginationClickHandler);
+        // Добавляем новый
+        btn.addEventListener('click', paginationClickHandler);
+    });
+}
+
+// Глобальная переменная для текущей страницы
+let currentReportsPage = 1;
+
+// Функция загрузки заявок с сохранением страницы
+function loadReportsPage(page) {
+    currentReportsPage = page || 1;
+    const category = document.getElementById('filterCategory') ? document.getElementById('filterCategory').value : '';
+    const status = document.getElementById('filterStatus') ? document.getElementById('filterStatus').value : '';
+    const search = document.getElementById('filterSearch') ? document.getElementById('filterSearch').value : '';
+    
+    const formData = new URLSearchParams();
+    formData.append('action', 'get_all_reports');
+    formData.append('category', category);
+    formData.append('status', status);
+    formData.append('search', search);
+    formData.append('page', currentReportsPage);
+    
+    fetch(window.location.href, {
+        method: 'POST',
+        headers: { 'X-Requested-With': 'XMLHttpRequest', 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: formData.toString()
+    })
+    .then(response => response.json())
+    .then(data => {
+        const container = document.getElementById('allReportsList');
+        if (container && data.html) {
+            container.innerHTML = data.html;
+            bindPaginationEvents();
+        }
+    })
+    .catch(error => console.error('Error:', error));
+}
+
+// Удаление заявки
+window.deleteReport = async function(id) {
+    if (!confirm('Вы уверены, что хотите удалить эту заявку? Действие необратимо.')) {
+        return;
+    }
+    
+    console.log('Deleting report:', id);
+    
+    try {
+        const response = await fetch('/assets/handlers/delete_report.php', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+            body: 'id=' + id
+        });
+        
+        const result = await response.json();
+        console.log('Response:', result);
+        alert(result.message);
+        if (result.success) {
+            // Перезагружаем текущую страницу
+            loadReportsPage(currentReportsPage);
+        }
+    } catch (error) {
+        console.error('Error:', error);
+        alert('Ошибка при удалении: ' + error.message);
+    }
+};
+
+// Обработчик клика по пагинации
+function paginationClickHandler(e) {
+    e.preventDefault();
+    const page = this.getAttribute('data-page');
+    if (page) {
+        loadReportsPage(parseInt(page));
+    }
+}
+
+// Загрузка пользователей
+function loadUsers() {
+    const search = document.getElementById('userSearch') ? document.getElementById('userSearch').value : '';
+    
+    const formData = new URLSearchParams();
+    formData.append('action', 'get_all_users');
+    formData.append('search', search);
+    
+    fetch(window.location.href, {
+        method: 'POST',
+        headers: { 'X-Requested-With': 'XMLHttpRequest', 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: formData.toString()
+    })
+    .then(response => response.json())
+    .then(data => {
+        const container = document.getElementById('usersList');
+        if (container && data.html) {
+            container.innerHTML = data.html;
+        }
+    })
+    .catch(error => console.error('Error:', error));
+}
+
+function updateTickerControls() {
+    const textInput = document.getElementById('tickerText');
+    const speedInput = document.getElementById('tickerSpeed');
+    const speedValue = document.getElementById('tickerSpeedValue');
+    const textCount = document.getElementById('tickerTextCount');
+    if (!textInput || !speedInput || !speedValue || !textCount) return;
+
+    speedValue.textContent = speedInput.value + ' сек.';
+    textCount.textContent = textInput.value.length + ' / 600';
+}
+
+async function loadTickerSettings() {
+    const form = document.getElementById('tickerSettingsForm');
+    if (!form) return;
+    try {
+        const response = await fetch('/assets/handlers/ticker_settings.php', {
+            credentials: 'same-origin',
+            headers: { 'X-Requested-With': 'XMLHttpRequest' }
+        });
+        const result = await response.json();
+        if (!response.ok || !result.success) throw new Error(result.message || 'Не удалось загрузить настройки');
+        form.elements.ticker_text.value = result.text;
+        form.elements.ticker_speed.value = result.speed;
+        updateTickerControls();
+    } catch (error) {
+        const status = document.getElementById('tickerSettingsStatus');
+        status.textContent = error.message;
+        status.className = 'ticker-settings__status is-error';
+    }
+}
+
+async function loadAdminSettings() {
+    const form = document.getElementById('adminSettingsForm');
+    const status = document.getElementById('adminSettingsStatus');
+    if (!form) return;
+    try {
+        const response = await fetch(window.location.href, {
+            method: 'POST',
+            credentials: 'same-origin',
+            headers: {
+                'Content-Type': 'application/x-www-form-urlencoded',
+                'X-Requested-With': 'XMLHttpRequest'
+            },
+            body: 'action=get_admin_settings'
+        });
+        const result = await response.json();
+        if (!response.ok || !result.success) throw new Error(result.message || 'Не удалось загрузить настройки');
+        form.elements.reports_per_page.value = result.reports_per_page;
+        form.elements.missing_directions.value = result.missing_directions;
+        status.textContent = '';
+        status.className = 'ticker-settings__status';
+    } catch (error) {
+        status.textContent = error.message;
+        status.className = 'ticker-settings__status is-error';
+    }
+}
+
+// Обновляем списки и статистику без перезагрузки страницы.
+async function refreshAdminData() {
+    const button = document.getElementById('adminRefreshButton');
+    const status = document.getElementById('adminRefreshStatus');
+    if (!button || button.disabled) return;
+    button.disabled = true;
+    status.className = '';
+    status.textContent = 'Обновляем…';
+    button.querySelector('i').classList.add('fa-spin');
+
+    const request = async function(params) {
+        const response = await fetch(window.location.href, {
+            method: 'POST',
+            credentials: 'same-origin',
+            cache: 'no-store',
+            headers: {
+                'X-Requested-With': 'XMLHttpRequest',
+                'Content-Type': 'application/x-www-form-urlencoded'
+            },
+            body: new URLSearchParams(params).toString()
+        });
+        if (!response.ok) throw new Error('Ошибка сервера: ' + response.status);
+        const data = await response.json();
+        if (!data.success) throw new Error(data.message || 'Не удалось обновить данные');
+        return data;
+    };
+
+    try {
+        const reports = {
+            action: 'get_all_reports',
+            category: document.getElementById('filterCategory').value,
+            status: document.getElementById('filterStatus').value,
+            search: document.getElementById('filterSearch').value,
+            page: currentReportsPage
+        };
+        const [reportData, userData, statistics] = await Promise.all([
+            request(reports),
+            request({ action: 'get_all_users', search: document.getElementById('userSearch').value }),
+            request({ action: 'get_statistics' })
+        ]);
+        document.getElementById('allReportsList').innerHTML = reportData.html;
+        bindPaginationEvents();
+        document.getElementById('usersList').innerHTML = userData.html;
+        document.getElementById('totalReports').textContent = statistics.total;
+        document.getElementById('searchingReports').textContent = statistics.searching;
+        document.getElementById('foundReports').textContent = statistics.found;
+        document.getElementById('totalUsers').textContent = statistics.users;
+        status.textContent = 'Данные обновлены';
+    } catch (error) {
+        status.textContent = error.message || 'Не удалось обновить данные';
+        status.className = 'is-error';
+    } finally {
+        button.disabled = false;
+        button.querySelector('i').classList.remove('fa-spin');
+    }
+}
+document.getElementById('adminRefreshButton').addEventListener('click', refreshAdminData);
+
+// ========== ПЕРЕКЛЮЧЕНИЕ ВКЛАДОК ==========
+document.querySelectorAll('.admin-subnav-btn').forEach(btn => {
+    btn.addEventListener('click', function() {
+        const tabId = this.getAttribute('data-admin-tab');
+        
+        // Обновляем активный класс
+        document.querySelectorAll('.admin-subnav-btn').forEach(b => b.classList.remove('active'));
+        this.classList.add('active');
+        
+        // Скрываем все вкладки
+        document.querySelectorAll('.admin-tab-content').forEach(tab => tab.style.display = 'none');
+        
+        // Показываем нужную
+        const activeTab = document.getElementById('admin-' + tabId);
+        if (activeTab) activeTab.style.display = 'block';
+        
+        // Загружаем данные при переключении
+        if (tabId === 'all-reports') {
+            loadReportsPage(1);
+        }
+        if (tabId === 'users') {
+            loadUsers();
+        }
+        if (tabId === 'ticker') {
+            loadTickerSettings();
+        }
+        if (tabId === 'settings') {
+            loadAdminSettings();
+        }
+    });
+});
+
+// ========== ФИЛЬТРЫ ДЛЯ ЗАЯВОК ==========
+const filterCategory = document.getElementById('filterCategory');
+const filterStatus = document.getElementById('filterStatus');
+const filterSearch = document.getElementById('filterSearch');
+const resetFilters = document.getElementById('resetFilters');
+
+if (filterCategory) {
+    filterCategory.addEventListener('change', function() { loadReportsPage(1); });
+}
+if (filterStatus) {
+    filterStatus.addEventListener('change', function() { loadReportsPage(1); });
+}
+if (filterSearch) {
+    let timeout;
+    filterSearch.addEventListener('input', function() {
+        clearTimeout(timeout);
+        timeout = setTimeout(function() { loadReportsPage(1); }, 500);
+    });
+}
+if (resetFilters) {
+    resetFilters.addEventListener('click', function() {
+        if (filterCategory) filterCategory.value = '';
+        if (filterStatus) filterStatus.value = '';
+        if (filterSearch) filterSearch.value = '';
+        loadReportsPage(1);
+    });
+}
+
+// ========== ФИЛЬТРЫ ДЛЯ ПОЛЬЗОВАТЕЛЕЙ ==========
+const resetUserFilters = document.getElementById('resetUserFilters');
+const userSearch = document.getElementById('userSearch');
+
+if (resetUserFilters) {
+    resetUserFilters.addEventListener('click', function() {
+        if (userSearch) userSearch.value = '';
+        loadUsers();
+    });
+}
+if (userSearch) {
+    let userTimeout;
+    userSearch.addEventListener('input', function() {
+        clearTimeout(userTimeout);
+        userTimeout = setTimeout(function() { loadUsers(); }, 500);
+    });
+}
+
+// ========== ИНИЦИАЛИЗАЦИЯ ==========
+function initAdminSettingsForms() {
+    bindPaginationEvents();
+    const tickerForm = document.getElementById('tickerSettingsForm');
+    if (tickerForm) {
+        const tickerText = document.getElementById('tickerText');
+        const tickerSpeed = document.getElementById('tickerSpeed');
+        tickerText.addEventListener('input', updateTickerControls);
+        tickerSpeed.addEventListener('input', updateTickerControls);
+        updateTickerControls();
+
+        tickerForm.addEventListener('submit', async function(event) {
+        event.preventDefault();
+        const button = document.getElementById('tickerSaveButton');
+        const status = document.getElementById('tickerSettingsStatus');
+        button.disabled = true;
+        status.textContent = 'Сохраняем…';
+        status.className = 'ticker-settings__status';
+
+        try {
+            const response = await fetch('/assets/handlers/ticker_settings.php', {
+                method: 'POST',
+                credentials: 'same-origin',
+                headers: {
+                    'Content-Type': 'application/x-www-form-urlencoded',
+                    'X-Requested-With': 'XMLHttpRequest'
+                },
+                body: new URLSearchParams(new FormData(tickerForm)).toString()
+            });
+            const result = await response.json();
+            if (!response.ok || !result.success) throw new Error(result.message || 'Не удалось сохранить настройки');
+            tickerText.value = result.text;
+            tickerSpeed.value = result.speed;
+            updateTickerControls();
+            status.textContent = result.message;
+            status.className = 'ticker-settings__status is-success';
+        } catch (error) {
+            status.textContent = error.message;
+            status.className = 'ticker-settings__status is-error';
+        } finally {
+            button.disabled = false;
+        }
+        });
+    }
+
+    const adminSettingsForm = document.getElementById('adminSettingsForm');
+    if (adminSettingsForm) {
+        adminSettingsForm.addEventListener('submit', async function(event) {
+        event.preventDefault();
+        const button = document.getElementById('adminSettingsSaveButton');
+        const status = document.getElementById('adminSettingsStatus');
+        button.disabled = true;
+        status.textContent = 'Сохраняем…';
+        status.className = 'ticker-settings__status';
+
+        try {
+            const formData = new URLSearchParams(new FormData(adminSettingsForm));
+            formData.set('action', 'save_admin_settings');
+            const response = await fetch(window.location.href, {
+                method: 'POST',
+                credentials: 'same-origin',
+                headers: {
+                    'Content-Type': 'application/x-www-form-urlencoded',
+                    'X-Requested-With': 'XMLHttpRequest'
+                },
+                body: formData.toString()
+            });
+            const result = await response.json();
+            if (!response.ok || !result.success) throw new Error(result.message || 'Не удалось сохранить настройки');
+            adminSettingsForm.elements.reports_per_page.value = result.reports_per_page;
+            adminSettingsForm.elements.missing_directions.value = result.missing_directions;
+            status.textContent = result.message;
+            status.className = 'ticker-settings__status is-success';
+            currentReportsPage = 1;
+            loadReportsPage(1);
+        } catch (error) {
+            status.textContent = error.message;
+            status.className = 'ticker-settings__status is-error';
+        } finally {
+            button.disabled = false;
+        }
+        });
+    }
+
+    const clearSiteCacheButton = document.getElementById('clearSiteCacheButton');
+    if (clearSiteCacheButton) {
+        clearSiteCacheButton.addEventListener('click', async function() {
+            const status = document.getElementById('clearSiteCacheStatus');
+            clearSiteCacheButton.disabled = true;
+            status.textContent = 'Сбрасываем кэш…';
+            status.className = 'ticker-settings__status';
+
+            try {
+                const response = await fetch(window.location.href, {
+                    method: 'POST',
+                    credentials: 'same-origin',
+                    headers: {
+                        'Content-Type': 'application/x-www-form-urlencoded',
+                        'X-Requested-With': 'XMLHttpRequest'
+                    },
+                    body: 'action=clear_site_cache'
+                });
+                const result = await response.json();
+                if (!response.ok || !result.success) throw new Error(result.message || 'Не удалось сбросить кэш сайта');
+                status.textContent = result.message;
+                status.className = 'ticker-settings__status is-success';
+            } catch (error) {
+                status.textContent = error.message;
+                status.className = 'ticker-settings__status is-error';
+            } finally {
+                clearSiteCacheButton.disabled = false;
+            }
+        });
+    }
+}
+
+if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initAdminSettingsForms);
+} else {
+    initAdminSettingsForms();
+}
+</script>

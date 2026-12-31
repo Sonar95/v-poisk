@@ -1,0 +1,63 @@
+<div class="lk-header">
+    <div class="lk-header__intro">
+        <span class="lk-header__eyebrow"><i class="fas fa-th-large" aria-hidden="true"></i> Личный кабинет</span>
+        <div class="lk-user">
+            <div class="lk-avatar" aria-hidden="true"><i class="fas fa-user"></i></div>
+            <div class="lk-user-info">
+                <div class="lk-user-info__heading">
+                    <h2>[[!+user.fullname:default=`Пользователь`]]</h2>
+                    [[!+user.is_admin:is=`1`:then=`<span class="admin-badge"><i class="fas fa-shield-alt" aria-hidden="true"></i> Администратор</span>`]]
+                </div>
+                <p><i class="fas fa-envelope" aria-hidden="true"></i> [[!+user.email]]</p>
+                <p><i class="fas fa-phone" aria-hidden="true"></i> [[!+user.phone:default=`Не указан`]]</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Статистика заявок -->
+    <div class="lk-stats" aria-label="Статистика заявок">
+        <div class="lk-stat lk-stat--total">
+            <i class="fas fa-folder-open lk-stat__icon" aria-hidden="true"></i>
+            <div class="number">[[!+user.stats.total:default=`0`]]</div>
+            <div class="label">Всего заявок</div>
+        </div>
+        <div class="lk-stat lk-stat--searching">
+            <i class="fas fa-search lk-stat__icon" aria-hidden="true"></i>
+            <div class="number">[[!+user.stats.searching:default=`0`]]</div>
+            <div class="label">В поиске</div>
+        </div>
+        <div class="lk-stat lk-stat--found">
+            <i class="fas fa-check-circle lk-stat__icon" aria-hidden="true"></i>
+            <div class="number">[[!+user.stats.found:default=`0`]]</div>
+            <div class="label">Найдено</div>
+        </div>
+        <div class="lk-stat lk-stat--moderation">
+            <i class="fas fa-clock lk-stat__icon" aria-hidden="true"></i>
+            <div class="number">[[!+user.stats.moderation:default=`0`]]</div>
+            <div class="label">На модерации</div>
+        </div>
+    </div>
+</div>
+
+<!-- Информация о лимите заявок -->
+<div class="lk-limit-card">
+    <div class="limit-info">
+        <div class="limit-progress">
+            <div class="limit-progress-bar" style="width: [[!+user.posts_percentage]]%"></div>
+        </div>
+        <div class="limit-stats">
+            <div class="limit-item">
+                <span class="limit-label">Использовано:</span>
+                <span class="limit-value">[[!+user.stats.used:default=`0`]] из [[!+user.post_limit:default=`3`]]</span>
+            </div>
+            <div class="limit-item">
+                <span class="limit-label">Осталось:</span>
+                <span class="limit-value [[!+user.stats.remaining:is=`0`:then=`limit-warning`]]">
+                    [[!+user.stats.remaining:default=`3`]]
+                    [[!+user.stats.remaining:is=`0`:then=`<i class="fas fa-exclamation-triangle"></i> лимит исчерпан`]]
+                </span>
+            </div>
+        </div>
+    </div>
+</div>
+

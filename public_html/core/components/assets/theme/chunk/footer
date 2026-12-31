@@ -1,0 +1,26 @@
+<footer class="footer">
+    <div class="container" style="display: flex; justify-content: space-between; flex-wrap:wrap; gap:20px;">
+        <div>© Поисковый портал "ППЛ"</div>
+        <div>Контакты: [[++emailsender]]</div>
+        <div>Мы в соцсетях: <i class="fab fa-vk"></i> <i class="fab fa-telegram"></i> <i class="fab fa-whatsapp"></i> <i class="fab fa-youtube"></i></div>
+    </div>
+</footer>
+
+<!-- Данные для карты -->
+<script>
+    // Данные для карты (точки на карте)
+    const pointsDB = [
+        { coords: [55.7558, 37.6176], type: 'adult', balloon: 'Москва, ЦАО' },
+        { coords: [55.7517, 37.6185], type: 'children', balloon: 'Ребенок пропал' },
+        { coords: [55.765, 37.564], type: 'svo', balloon: 'Пропал на СВО' },
+        { coords: [55.745, 37.645], type: 'oper', balloon: 'Активные поиски' },
+        { coords: [55.780, 37.600], type: 'children', balloon: 'Мальчик 7 лет' },
+        { coords: [55.710, 37.550], type: 'svo', balloon: 'Военнослужащий без вести' }
+    ];
+</script>
+
+<!-- Основной скрипт -->
+<script src="[[++assets_url]]theme/js/main.js"></script>
+
+</body>
+</html>
